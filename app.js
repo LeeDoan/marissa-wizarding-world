@@ -1,5 +1,6 @@
 const STORAGE_UNLOCKED = 'hogwarts_pass_unlocked_v1';
 const STORAGE_DATE = 'hogwarts_pass_date_v1';
+const STORAGE_SCRATCHED = 'hogwarts_pass_scratched_v1';
 
 const stageEnvelope = document.getElementById('stage-envelope');
 const stageCompanion = document.getElementById('stage-companion');
@@ -142,9 +143,79 @@ replayBtn.addEventListener('click', () => {
 
 // --- 3D TILT, FLIP & TAP-ANYWHERE SPARKS ON CARD ---
 ticketCard.addEventListener('click', (e) => {
+  if (e.target.closest('#scratchBox') && !scratchBox.classList.contains('scratched')) return;
   spawnSparks(e.clientX, e.clientY, 'lumos', 18);
   ticketCard.classList.toggle('flipped');
 });
+
+// --- GOLD-FOIL SCRATCH-OFF REVEAL ---
+const scratchBox = document.getElementById('scratchBox');
+const scratchCanvas = document.getElementById('scratchCanvas');
+const scratchFallbackBtn = document.getElementById('scratchFallbackBtn');
+const sCtx = scratchCanvas.getContext('2d');
+let isScratching = false;
+let scratchCount = 0;
+
+function initScratchFoil() {
+  if (localStorage.getItem(STORAGE_SCRATCHED) === '1') {
+    scratchBox.classList.add('scratched');
+    return;
+  }
+  const w = scratchBox.offsetWidth || 280;
+  const h = scratchBox.offsetHeight || 96;
+  scratchCanvas.width = w;
+  scratchCanvas.height = h;
+  const grad = sCtx.createLinearGradient(0, 0, w, h);
+  grad.addColorStop(0, '#bf953f');
+  grad.addColorStop(0.5, '#fcf6ba');
+  grad.addColorStop(1, '#aa771c');
+  sCtx.globalCompositeOperation = 'source-over';
+  sCtx.fillStyle = grad;
+  sCtx.fillRect(0, 0, w, h);
+  sCtx.fillStyle = '#24190c';
+  sCtx.font = 'bold 12px Cinzel, serif';
+  sCtx.textAlign = 'center';
+  sCtx.fillText('SCRATCH GOLD FOIL TO REVEAL', w / 2, h / 2 - 6);
+}
+
+function revealScratch() {
+  scratchBox.classList.add('scratched');
+  localStorage.setItem(STORAGE_SCRATCHED, '1');
+  playLumosChime(880, 1318.51);
+  const r = scratchBox.getBoundingClientRect();
+  spawnSparks(r.left + r.width / 2, r.top + r.height / 2, 'lumos', 38);
+}
+
+function scratchAt(clientX, clientY) {
+  const r = scratchCanvas.getBoundingClientRect();
+  const x = (clientX - r.left) * (scratchCanvas.width / r.width);
+  const y = (clientY - r.top) * (scratchCanvas.height / r.height);
+  sCtx.globalCompositeOperation = 'destination-out';
+  sCtx.beginPath();
+  sCtx.arc(x, y, 22, 0, Math.PI * 2);
+  sCtx.fill();
+  scratchCount += 1;
+  if (scratchCount > 24) revealScratch();
+}
+
+scratchCanvas.addEventListener('pointerdown', (e) => {
+  e.stopPropagation();
+  isScratching = true;
+  scratchAt(e.clientX, e.clientY);
+});
+scratchCanvas.addEventListener('pointermove', (e) => {
+  if (!isScratching) return;
+  e.stopPropagation();
+  scratchAt(e.clientX, e.clientY);
+});
+window.addEventListener('pointerup', () => { isScratching = false; });
+
+scratchFallbackBtn.addEventListener('click', (e) => {
+  e.stopPropagation();
+  revealScratch();
+});
+
+window.addEventListener('load', initScratchFoil);
 
 ticketCard.addEventListener('pointermove', (e) => {
   if (ticketCard.classList.contains('flipped')) return;

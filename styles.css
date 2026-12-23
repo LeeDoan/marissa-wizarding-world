@@ -316,7 +316,7 @@ html, body {
 .ticket-card {
   position: relative;
   width: 100%;
-  min-height: clamp(505px, 68dvh, 550px);
+  min-height: clamp(545px, 72dvh, 595px);
   transform-style: preserve-3d;
   transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
   transform: rotateX(var(--rx)) rotateY(var(--ry));
@@ -537,6 +537,140 @@ html, body {
   font-weight: 400;
   font-style: italic;
   color: #4b3a24;
+}
+
+.scratch-box {
+  position: relative;
+  border-radius: 10px;
+  padding: 6px 8px;
+  overflow: hidden;
+}
+
+#scratchCanvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 10px;
+  cursor: crosshair;
+  touch-action: none;
+  z-index: 3;
+}
+
+.scratch-fallback {
+  position: relative;
+  z-index: 4;
+  margin-top: 4px;
+  background: rgba(4, 14, 11, 0.72);
+  border: 1px solid rgba(252, 246, 186, 0.45);
+  color: var(--gold-2);
+  font-size: 0.66rem;
+  padding: 3px 9px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.scratch-box.scratched #scratchCanvas,
+.scratch-box.scratched .scratch-fallback {
+  display: none;
+}
+
+.boarding-barcode {
+  margin-top: 8px;
+  padding-top: 6px;
+  border-top: 1px solid rgba(203, 213, 225, 0.18);
+  text-align: center;
+}
+
+.barcode-bars {
+  height: 18px;
+  width: 100%;
+  border-radius: 3px;
+  background: repeating-linear-gradient(
+    90deg,
+    rgba(252, 246, 186, 0.75) 0 2px,
+    transparent 2px 5px,
+    rgba(252, 246, 186, 0.75) 5px 8px,
+    transparent 8px 10px,
+    rgba(252, 246, 186, 0.75) 10px 11px,
+    transparent 11px 15px
+  );
+  margin-bottom: 4px;
+}
+
+.boarding-barcode span {
+  display: block;
+  font-size: 0.56rem;
+  letter-spacing: 0.12em;
+  color: var(--silver);
+}
+
+.prophet-panel {
+  padding: 12px 16px;
+}
+
+.prophet-paper {
+  margin-top: 10px;
+  background: linear-gradient(160deg, #f0e4c4, #dfd0a8);
+  color: #1f170d;
+  border: 2px double #3d2c17;
+  border-radius: 8px;
+  padding: 12px;
+}
+
+.prophet-masthead {
+  font-family: 'Cinzel', serif;
+  font-weight: 700;
+  font-size: 1.15rem;
+  letter-spacing: 0.1em;
+  text-align: center;
+  border-bottom: 2px solid #2b1d0e;
+  padding-bottom: 2px;
+}
+
+.prophet-sub {
+  font-size: 0.56rem;
+  letter-spacing: 0.1em;
+  text-align: center;
+  border-bottom: 1px solid #2b1d0e;
+  padding: 3px 0;
+  margin: 0 0 8px;
+}
+
+.prophet-headline {
+  font-family: 'Cinzel', serif;
+  font-size: 0.88rem;
+  line-height: 1.25;
+  text-align: center;
+  margin: 0 0 8px;
+}
+
+.prophet-photo-frame {
+  overflow: hidden;
+  border: 1.5px solid #2b1d0e;
+  border-radius: 4px;
+  margin-bottom: 8px;
+}
+
+.prophet-moving-photo {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  filter: sepia(0.35) contrast(1.05);
+  animation: prophetMotion 8s ease-in-out infinite alternate;
+}
+
+@keyframes prophetMotion {
+  0% { transform: scale(1) translateX(0); }
+  100% { transform: scale(1.08) translateX(-8px); }
+}
+
+.prophet-copy {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.94rem;
+  line-height: 1.38;
+  margin: 0;
 }
 
 .supply-panel {
