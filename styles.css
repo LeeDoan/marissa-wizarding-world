@@ -151,10 +151,10 @@ html, body {
 
 .owl-postmark {
   position: absolute;
-  top: 16px;
-  right: 16px;
-  width: 58px;
-  height: 58px;
+  top: 12px;
+  right: 12px;
+  width: 52px;
+  height: 52px;
   border-radius: 50%;
   border: 1.5px dashed rgba(26, 71, 42, 0.55);
   display: flex;
@@ -374,9 +374,12 @@ html, body {
 .card-header {
   display: flex;
   justify-content: space-between;
-  font-size: 0.68rem;
-  letter-spacing: 0.12em;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
   color: var(--gold-2);
+  white-space: nowrap;
 }
 
 .card-title-block {
