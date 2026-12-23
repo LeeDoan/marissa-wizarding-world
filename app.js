@@ -1,5 +1,4 @@
 const STORAGE_UNLOCKED = 'hogwarts_pass_unlocked_v1';
-const STORAGE_DATE = 'hogwarts_pass_date_v1';
 const STORAGE_SCRATCHED = 'hogwarts_pass_scratched_v1';
 
 const stageEnvelope = document.getElementById('stage-envelope');
@@ -12,15 +11,14 @@ const backToLetterBtn = document.getElementById('backToLetterBtn');
 const ticketCard = document.getElementById('ticketCard');
 const replayBtn = document.getElementById('replayBtn');
 
-const tripDateInput = document.getElementById('tripDateInput');
-const saveDateBtn = document.getElementById('saveDateBtn');
-const countdownBadge = document.getElementById('countdownBadge');
 const owlSmsBtn = document.getElementById('owlSmsBtn');
 const owlEmailBtn = document.getElementById('owlEmailBtn');
 const copyOwlBtn = document.getElementById('copyOwlBtn');
 
 const LEE_PHONE = '+14077708771';
 const LEE_EMAIL = 'lee.n.doan@gmail.com';
+const OWL_MESSAGE =
+  'Owl Post from Marissa & Peter! We are ready to pick our Wizarding World of Harry Potter family day!';
 
 // --- WEB AUDIO API MAGICAL CHIME ---
 let audioCtx = null;
@@ -44,9 +42,7 @@ function playLumosChime(freqA = 784, freqB = 1174.66) {
       osc.start(start);
       osc.stop(start + 0.58);
     });
-  } catch (_) {
-    // Audio optional
-  }
+  } catch (_) {}
 }
 
 // --- CANVAS SPARK PARTICLES ---
@@ -104,24 +100,31 @@ function animateParticles() {
 }
 animateParticles();
 
-// --- STAGE TRANSITION (ENVELOPE -> PASS) ---
-async function openEnvelope(e) {
+// --- MOVING WIZARDING PORTRAIT SLIDESHOW ---
+const slides = document.querySelectorAll('.portrait-slide');
+let slideIdx = 0;
+if (slides.length > 1) {
+  setInterval(() => {
+    slides[slideIdx].classList.remove('active');
+    slideIdx = (slideIdx + 1) % slides.length;
+    slides[slideIdx].classList.add('active');
+  }, 5500);
+}
+
+// --- STAGE TRANSITIONS ---
+async function openEnvelope() {
   if (envelope.classList.contains('opened')) return;
   envelope.classList.add('opened');
-
   if (navigator.vibrate) navigator.vibrate([25, 20, 45]);
   playLumosChime(784, 1174.66);
   const rect = envelope.getBoundingClientRect();
   spawnSparks(rect.left + rect.width / 2, rect.top + rect.height / 2, 'lumos', 48);
 
-  // Request iOS gyroscope permission inside user gesture if available
   if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function') {
     try {
       const perm = await DeviceOrientationEvent.requestPermission();
       if (perm === 'granted') enableGyro();
-    } catch (_) {
-      // Fallback to touch/pointer tilt gracefully
-    }
+    } catch (_) {}
   } else {
     enableGyro();
   }
@@ -135,7 +138,7 @@ async function openEnvelope(e) {
 
 envelopeTrigger.addEventListener('click', openEnvelope);
 envelopeTrigger.addEventListener('keydown', (e) => {
-  if (e.key === 'Enter' || e.key === ' ') openEnvelope(e);
+  if (e.key === 'Enter' || e.key === ' ') openEnvelope();
 });
 
 revealGiftBtn.addEventListener('click', () => {
@@ -159,13 +162,42 @@ replayBtn.addEventListener('click', () => {
   stageEnvelope.classList.add('active');
 });
 
-// --- 3D TILT & TAP-ANYWHERE SPARKS ON TICKET CARD ---
+// --- 3D TILT & TAP SPARKS ---
 ticketCard.addEventListener('click', (e) => {
   if (e.target.closest('#scratchBox') && !scratchBox.classList.contains('scratched')) return;
   spawnSparks(e.clientX, e.clientY, 'lumos', 18);
 });
 
-// --- GOLD-FOIL SCRATCH-OFF REVEAL ---
+ticketCard.addEventListener('pointermove', (e) => {
+  const r = ticketCard.getBoundingClientRect();
+  const px = (e.clientX - r.left) / r.width;
+  const py = (e.clientY - r.top) / r.height;
+  const ry = (px - 0.5) * 14;
+  const rx = (0.5 - py) * 14;
+  document.documentElement.style.setProperty('--rx', `${rx.toFixed(2)}deg`);
+  document.documentElement.style.setProperty('--ry', `${ry.toFixed(2)}deg`);
+  document.documentElement.style.setProperty('--glare-x', `${(px * 100).toFixed(1)}%`);
+  document.documentElement.style.setProperty('--glare-y', `${(py * 100).toFixed(1)}%`);
+});
+
+ticketCard.addEventListener('pointerleave', () => {
+  document.documentElement.style.setProperty('--rx', '0deg');
+  document.documentElement.style.setProperty('--ry', '0deg');
+});
+
+function enableGyro() {
+  window.addEventListener('deviceorientation', (e) => {
+    if (e.gamma == null || e.beta == null) return;
+    const ry = Math.max(-12, Math.min(12, e.gamma * 0.4));
+    const rx = Math.max(-12, Math.min(12, (e.beta - 45) * 0.3));
+    document.documentElement.style.setProperty('--rx', `${rx.toFixed(2)}deg`);
+    document.documentElement.style.setProperty('--ry', `${ry.toFixed(2)}deg`);
+    document.documentElement.style.setProperty('--glare-x', `${50 + ry * 2.5}%`);
+    document.documentElement.style.setProperty('--glare-y', `${50 - rx * 2.5}%`);
+  });
+}
+
+// --- GOLD-FOIL SCRATCH-OFF ---
 const scratchBox = document.getElementById('scratchBox');
 const scratchCanvas = document.getElementById('scratchCanvas');
 const scratchFallbackBtn = document.getElementById('scratchFallbackBtn');
@@ -232,92 +264,25 @@ scratchFallbackBtn.addEventListener('click', (e) => {
   revealScratch();
 });
 
-window.addEventListener('load', initScratchFoil);
-
-ticketCard.addEventListener('pointermove', (e) => {
-  if (ticketCard.classList.contains('flipped')) return;
-  const r = ticketCard.getBoundingClientRect();
-  const px = (e.clientX - r.left) / r.width;
-  const py = (e.clientY - r.top) / r.height;
-  const ry = (px - 0.5) * 16;
-  const rx = (0.5 - py) * 16;
-  document.documentElement.style.setProperty('--rx', `${rx.toFixed(2)}deg`);
-  document.documentElement.style.setProperty('--ry', `${ry.toFixed(2)}deg`);
-  document.documentElement.style.setProperty('--glare-x', `${(px * 100).toFixed(1)}%`);
-  document.documentElement.style.setProperty('--glare-y', `${(py * 100).toFixed(1)}%`);
-});
-
-ticketCard.addEventListener('pointerleave', () => {
-  document.documentElement.style.setProperty('--rx', '0deg');
-  document.documentElement.style.setProperty('--ry', '0deg');
-});
-
-function enableGyro() {
-  window.addEventListener('deviceorientation', (e) => {
-    if (e.gamma == null || e.beta == null || ticketCard.classList.contains('flipped')) return;
-    const ry = Math.max(-12, Math.min(12, e.gamma * 0.4));
-    const rx = Math.max(-12, Math.min(12, (e.beta - 45) * 0.3));
-    document.documentElement.style.setProperty('--rx', `${rx.toFixed(2)}deg`);
-    document.documentElement.style.setProperty('--ry', `${ry.toFixed(2)}deg`);
-    document.documentElement.style.setProperty('--glare-x', `${50 + ry * 2.5}%`);
-    document.documentElement.style.setProperty('--glare-y', `${50 - rx * 2.5}%`);
-  });
-}
-
-// --- DATE PICKER, COUNTDOWN & OWL POST ---
-let currentOwlMessage = '';
-
-function updateDateUI(dateStr) {
-  if (!dateStr) {
-    countdownBadge.textContent = 'Flexible • Summer 2027+';
-    currentOwlMessage = 'Owl Post from Marissa & Peter! We are ready to pick our Wizarding World of Harry Potter date!';
-  } else {
-    const target = new Date(`${dateStr}T09:00:00`);
-    const diffDays = Math.ceil((target - new Date()) / (1000 * 60 * 60 * 24));
-    countdownBadge.textContent = diffDays > 0 ? `${diffDays} days away` : 'Trip Day!';
-    currentOwlMessage = `Owl Post from Marissa & Peter! We picked ${dateStr} for our Wizarding World of Harry Potter family day!`;
-  }
-
-  const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
-  const smsSep = isIOS ? '&body=' : '?body=';
-  owlSmsBtn.href = `sms:${LEE_PHONE}${smsSep}${encodeURIComponent(currentOwlMessage)}`;
-  owlEmailBtn.href = `mailto:${LEE_EMAIL}?subject=${encodeURIComponent('Owl Post: Wizarding World Family Date!')}&body=${encodeURIComponent(currentOwlMessage)}`;
-}
+// --- OWL POST LINKS ---
+const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
+owlSmsBtn.href = `sms:${LEE_PHONE}${isIOS ? '&body=' : '?body='}${encodeURIComponent(OWL_MESSAGE)}`;
+owlEmailBtn.href = `mailto:${LEE_EMAIL}?subject=${encodeURIComponent('Owl Post: Wizarding World Family Day!')}&body=${encodeURIComponent(OWL_MESSAGE)}`;
 
 copyOwlBtn.addEventListener('click', async () => {
   try {
-    await navigator.clipboard.writeText(currentOwlMessage);
-    copyOwlBtn.textContent = '✅ Copied! Ready to paste in Messages';
-    setTimeout(() => { copyOwlBtn.textContent = '📋 Copy Owl Post Message'; }, 2400);
+    await navigator.clipboard.writeText(OWL_MESSAGE);
+    copyOwlBtn.textContent = 'Copied to Clipboard';
+    setTimeout(() => { copyOwlBtn.textContent = 'Copy Owl Post Message'; }, 2400);
   } catch (_) {
-    copyOwlBtn.textContent = currentOwlMessage;
+    copyOwlBtn.textContent = OWL_MESSAGE;
   }
 });
 
-saveDateBtn.addEventListener('click', () => {
-  const val = tripDateInput.value;
-  if (!val) return;
-  localStorage.setItem(STORAGE_DATE, val);
-  updateDateUI(val);
-  const r = saveDateBtn.getBoundingClientRect();
-  spawnSparks(r.left + r.width / 2, r.top + r.height / 2, 'serpensortia', 28);
-});
-
-// --- HOGWARTS TRUNK FAB & POPUP MODALS ---
-const trunkFab = document.getElementById('trunkFab');
-const trunkMenu = document.getElementById('trunkMenu');
-
-trunkFab.addEventListener('click', () => {
-  const open = trunkMenu.classList.toggle('open');
-  trunkFab.setAttribute('aria-expanded', String(open));
-  trunkMenu.setAttribute('aria-hidden', String(!open));
-});
-
-document.querySelectorAll('.trunk-pill').forEach((pill) => {
-  pill.addEventListener('click', () => {
-    trunkMenu.classList.remove('open');
-    trunkFab.setAttribute('aria-expanded', 'false');
-    document.getElementById(pill.dataset.modal).classList.add('open');
+// --- BLENDED INSERT MODALS & FILTERS ---
+document.querySelectorAll('.insert-link').forEach((link) => {
+  link.addEventListener('click', () => {
+    document.getElementById(link.dataset.modal).classList.add('open');
   });
 });
 
@@ -353,15 +318,13 @@ document.querySelectorAll('.spell-btn').forEach((btn) => {
 });
 
 // --- INIT & SERVICE WORKER ---
-const savedDate = localStorage.getItem(STORAGE_DATE);
-if (savedDate) tripDateInput.value = savedDate;
-updateDateUI(savedDate);
-
 if (localStorage.getItem(STORAGE_UNLOCKED) === '1') {
   stageEnvelope.classList.remove('active');
   stageCompanion.classList.add('active');
   enableGyro();
 }
+
+window.addEventListener('load', initScratchFoil);
 
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {

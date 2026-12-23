@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Owl Post — Special Delivery for Marissa &amp; Family</title>
-  <meta name="description" content="A Christmas 2026 Wizarding World of Harry Potter keepsake voucher for Marissa, Peter &amp; Family." />
+  <title>Owl Post — Marissa, Peter &amp; Family</title>
+  <meta name="description" content="A Christmas 2026 Wizarding World of Harry Potter keepsake for Marissa, Peter &amp; Family." />
   <meta name="theme-color" content="#040E0B" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="Hogwarts Pass" />
+  <meta name="apple-mobile-web-app-title" content="Owl Post" />
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" href="icon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
@@ -22,22 +22,6 @@
 
   <!-- STAGE 1: THE SEALED OWL-POST ENVELOPE -->
   <main id="stage-envelope" class="stage active" aria-label="Sealed Hogwarts Envelope">
-    <div class="ambient-glow"></div>
-    <div class="hero-art-wrap">
-      <img src="assets/owl-castle.jpg" alt="Snowy owl delivering a Hogwarts letter above a candlelit castle" class="hero-art" />
-      <div class="snitch-float" aria-hidden="true">
-        <svg viewBox="0 0 64 28" width="54" height="24" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M24 14C16 4 6 3 2 8c5 2 11 4 22 6zM40 14c8-10 18-11 22-6-5 2-11 4-22 6z" fill="rgba(252,246,186,0.75)"/>
-          <circle cx="32" cy="15" r="7" fill="url(#snitchGrad)" stroke="#BF953F" stroke-width="1.2"/>
-          <defs>
-            <radialGradient id="snitchGrad" cx="35%" cy="35%" r="65%">
-              <stop offset="0%" stop-color="#FFFDE4"/>
-              <stop offset="100%" stop-color="#B38728"/>
-            </radialGradient>
-          </defs>
-        </svg>
-      </div>
-    </div>
     <p class="eyebrow">OWL POST • CHRISTMAS 2026</p>
 
     <div class="envelope-wrap" id="envelopeTrigger" role="button" tabindex="0" aria-label="Tap to break the wax seal and open your Hogwarts letter">
@@ -73,7 +57,7 @@
     <p class="prompt-hint" id="sealHint">Tap the wax seal to cast <em>Lumos</em> &amp; open</p>
   </main>
 
-  <!-- STAGE 2: BIG FULL-SCREEN HOGWARTS LETTER -->
+  <!-- STAGE 2: HOGWARTS LETTER + FAMILY PORTRAIT SLIDESHOW -->
   <section id="stage-letter" class="stage" aria-label="Hogwarts Acceptance Letter">
     <div class="big-parchment" id="bigParchment">
       <div class="hogwarts-letterhead">
@@ -84,29 +68,38 @@
 
       <p class="big-letter-body">
         <strong>Dear Marissa, Peter &amp; Family,</strong><br />
-        By order of the <em>Ministry of Gratitude</em>, you are cordially invited to a <strong>Wizarding World Family Day</strong> at Universal Orlando!
+        By order of the <em>Ministry of Gratitude</em>, you are cordially invited to a <strong>Wizarding World Family Day</strong> at Universal Orlando.
       </p>
+
+      <!-- MOVING WIZARDING PORTRAIT SLIDESHOW -->
+      <figure class="portrait-frame" aria-label="Hogwarts Family Portrait Slideshow">
+        <div class="portrait-stage">
+          <img src="assets/daily-prophet-family.jpg" alt="Marissa, Peter, McKynlee, Bryan, and Nicholas in Slytherin sweaters at Hogwarts" class="portrait-slide active" />
+          <img src="assets/daily-prophet-trevor.jpg" alt="Marissa, Trevor, McKynlee, and Bryan in Slytherin sweaters in the Great Hall" class="portrait-slide" />
+        </div>
+        <figcaption class="portrait-caption">THE ZAZALIARIS FAMILY • WINTER 2026</figcaption>
+      </figure>
 
       <p class="big-letter-body">
         Words cannot thank you enough for carrying our baby boy and giving our family the greatest gift imaginable. Whenever you’re ready after May 2027—so you can ride every coaster and enjoy every Butterbeer—park tickets for your whole crew are on us.
       </p>
 
       <p class="big-letter-body">
-        Nothing is locked in; just pick any date that works for your family and send us an Owl Post when you’re ready.
+        Nothing is locked in; just send us an Owl Post whenever your crew is ready.
       </p>
 
       <p class="big-letter-sign">With endless gratitude,<br /><span class="script-sig">Ryan &amp; Lee</span></p>
 
-      <button id="revealGiftBtn" class="reveal-gift-btn" type="button">Reveal Your Gift →</button>
+      <button id="revealGiftBtn" class="reveal-gift-btn" type="button">Open Your Park Tickets →</button>
     </div>
   </section>
 
-  <!-- STAGE 3: FAMILY PARK TICKETS + HOGWARTS TRUNK -->
+  <!-- STAGE 3: FAMILY PARK TICKETS & ENCLOSED INSERTS -->
   <section id="stage-companion" class="stage" aria-label="Wizarding World Family Park Tickets">
     <header class="top-bar">
       <button id="backToLetterBtn" class="ghost-btn" type="button">← Letter</button>
       <div class="brand-chip">SLYTHERIN EDITION • DEC 2026</div>
-      <button id="replayBtn" class="ghost-btn" type="button" title="Replay Envelope">Replay Seal</button>
+      <button id="replayBtn" class="ghost-btn" type="button">Replay Seal</button>
     </header>
 
     <div class="ticket-main">
@@ -116,7 +109,7 @@
             <div class="foil-glare"></div>
             <div class="card-border">
               <div class="card-header">
-                <span class="crest-badge">🐍 SLYTHERIN • LOYALTY</span>
+                <span class="crest-badge">SLYTHERIN • LOYALTY</span>
                 <span class="pass-no">NO. 9¾-1225</span>
               </div>
 
@@ -127,7 +120,7 @@
                   <h1>The Wizarding World<br />of Harry Potter</h1>
                   <p class="recipient-line">Marissa, Peter &amp; Crew</p>
                   <canvas id="scratchCanvas" aria-label="Scratch off gold foil to reveal destination"></canvas>
-                  <button id="scratchFallbackBtn" class="scratch-fallback" type="button">Swipe foil or tap to reveal ✨</button>
+                  <button id="scratchFallbackBtn" class="scratch-fallback" type="button">Swipe foil or tap to reveal</button>
                 </div>
               </div>
 
@@ -160,62 +153,32 @@
         </div>
       </div>
 
-      <!-- COUNTDOWN & CLAIM DATE -->
-      <div class="glass-panel">
-        <div class="panel-header">
-          <h2>Your Family Trip Date</h2>
-          <span id="countdownBadge" class="countdown-pill">Flexible • Summer 2027+</span>
+      <!-- SIMPLE SEND YOUR OWL PANEL (NO DATE FORM) -->
+      <div class="stationery-panel">
+        <h2>Send Your Owl When Ready</h2>
+        <p class="panel-note">Whenever you and Peter pick a day after May 2027, send word and we will book the family’s tickets.</p>
+        <div class="action-grid">
+          <a id="owlSmsBtn" class="emerald-btn" href="#">Text Lee</a>
+          <a id="owlEmailBtn" class="gold-outline-btn" href="#">Email Lee</a>
         </div>
-        <div class="date-row">
-          <input type="date" id="tripDateInput" min="2027-01-01" aria-label="Target trip date" />
-          <button id="saveDateBtn" class="gold-btn" type="button">Set Date</button>
-        </div>
-        <div class="action-row action-grid">
-          <a id="owlSmsBtn" class="emerald-btn" href="#">💬 Text Lee (Owl Post)</a>
-          <a id="owlEmailBtn" class="silver-btn" href="#">✉️ Email Lee</a>
-        </div>
-        <button id="copyOwlBtn" class="copy-btn" type="button">📋 Copy Owl Post Message</button>
+        <button id="copyOwlBtn" class="subtle-link-btn" type="button">Copy Owl Post Message</button>
+      </div>
+
+      <!-- BLENDED STATIONERY INSERTS (NO EMOJIS, NO APP BAR) -->
+      <div class="inserts-bar">
+        <button class="insert-link" data-modal="modalGuide" type="button">I. Crew Park Guide</button>
+        <span class="insert-sep" aria-hidden="true">•</span>
+        <button class="insert-link" data-modal="modalSpells" type="button">II. Family Spellbook</button>
       </div>
     </div>
 
-    <!-- HOGWARTS TRUNK FLOATING MEDALLION & FAN MENU -->
-    <div class="trunk-dock" id="trunkDock">
-      <div class="trunk-menu" id="trunkMenu" aria-hidden="true">
-        <button class="trunk-pill" data-modal="modalProphet" type="button">📰 Daily Prophet</button>
-        <button class="trunk-pill" data-modal="modalGuide" type="button">🗺️ Park Guide</button>
-        <button class="trunk-pill" data-modal="modalSpells" type="button">🪄 Spellbook</button>
-      </div>
-      <button id="trunkFab" class="trunk-fab" type="button" aria-expanded="false" aria-label="Open Hogwarts Trunk extras">
-        <span class="fab-icon">🧳</span>
-        <span class="fab-label">Trunk</span>
-      </button>
-    </div>
-
-    <!-- POPUP MODAL 1: THE DAILY PROPHET -->
-    <div class="modal-backdrop" id="modalProphet" role="dialog" aria-modal="true" aria-label="The Daily Prophet Special Edition">
-      <div class="modal-sheet modal-prophet">
-        <button class="modal-close" type="button" aria-label="Close">×</button>
-        <article class="prophet-paper">
-          <div class="prophet-masthead">THE DAILY PROPHET</div>
-          <p class="prophet-sub">THE WIZARDING WORLD’S PREMIER BROADSHEET • DEC 25, 2026</p>
-          <h3 class="prophet-headline">TAMPA BAY FAMILY INVITED TO DIAGON ALLEY &amp; HOGSMEADE!</h3>
-          <div class="prophet-photo-frame">
-            <img src="assets/daily-prophet-family.jpg" alt="Moving wizarding portrait of Marissa, Peter, and family at Hogwarts" class="prophet-moving-photo" />
-          </div>
-          <p class="prophet-copy">
-            <strong>MINISTRY OF GRATITUDE —</strong> Sources close to the Doan family confirm that <strong>Marissa, Peter &amp; their entire crew</strong> are invited to Universal Orlando’s Wizarding World whenever they pick a date after May 2027. Officials advise packing comfortable walking shoes and preparing for Butterbeer.
-          </p>
-        </article>
-      </div>
-    </div>
-
-    <!-- POPUP MODAL 2: CREW PARK GUIDE -->
+    <!-- MODAL: CREW PARK GUIDE (PARCHMENT SHEET) -->
     <div class="modal-backdrop" id="modalGuide" role="dialog" aria-modal="true" aria-label="Wizarding World Crew Guide">
-      <div class="modal-sheet modal-tall">
-        <button class="modal-close" type="button" aria-label="Close">×</button>
+      <div class="modal-sheet parchment-modal">
+        <button class="modal-close dark-close" type="button" aria-label="Close">×</button>
         <img src="assets/wizarding-map.jpg" alt="Illustrated Wizarding Village Map" class="guide-map-banner" />
-        <h2>Wizarding World Crew Guide</h2>
-        <p class="subcopy">Tailored for Marissa, Peter, the 12-year-old thrill seekers, and the younger crew.</p>
+        <h2 class="parchment-h2">Wizarding World Crew Guide</h2>
+        <p class="parchment-sub">Curated for Marissa, Peter, Trevor (12), Nicholas, McKynlee, and Bryan.</p>
         <div class="filter-chips" role="tablist">
           <button class="chip active" data-filter="all" type="button">All</button>
           <button class="chip" data-filter="thrill" type="button">12yo Thrills</button>
@@ -225,35 +188,35 @@
         <ul class="guide-list" id="guideList">
           <li class="guide-item" data-cat="thrill">
             <strong>Hagrid’s Magical Creatures Motorbike Adventure</strong>
-            <span>Islands of Adventure • Must-do coaster (note: Express Pass does not apply, so hit early or late!)</span>
+            <span>Islands of Adventure • Must-do coaster (note: Express Pass does not apply, so hit early or late).</span>
           </li>
           <li class="guide-item" data-cat="thrill">
             <strong>Harry Potter and the Escape from Gringotts</strong>
-            <span>Universal Studios • 3D coaster inside Gringotts Bank—watch the Ukrainian Ironbelly dragon breathe real fire roughly every 10 minutes outside!</span>
+            <span>Universal Studios • 3D coaster inside Gringotts Bank—watch the Ukrainian Ironbelly dragon breathe real fire roughly every 10 minutes outside.</span>
           </li>
           <li class="guide-item" data-cat="thrill">
             <strong>Harry Potter and the Forbidden Journey</strong>
             <span>Islands of Adventure • Soaring simulator inside Hogwarts Castle.</span>
           </li>
           <li class="guide-item" data-cat="allages">
-            <strong>The Hogwarts Express (Both Ways!)</strong>
-            <span>Connects King’s Cross &amp; Hogsmeade—each direction tells a different story, and don’t miss the Platform 9¾ brick-wall illusion in the queue.</span>
+            <strong>The Hogwarts Express (Both Ways)</strong>
+            <span>Connects King’s Cross &amp; Hogsmeade—each direction tells a different story, including the Platform 9¾ brick-wall illusion.</span>
           </li>
           <li class="guide-item" data-cat="allages">
             <strong>Ollivanders &amp; Interactive Wand Spots</strong>
-            <span>Cast spells at shop windows in Diagon Alley &amp; Hogsmeade (tip: Diagon Alley has two ceremony rooms for shorter waits).</span>
+            <span>Cast spells at shop windows in Diagon Alley &amp; Hogsmeade (Diagon Alley has two ceremony rooms for shorter waits).</span>
           </li>
           <li class="guide-item" data-cat="allages">
             <strong>Flight of the Hippogriff</strong>
-            <span>Gentle outdoor family coaster—great bridge ride for younger kids.</span>
+            <span>Gentle outdoor family coaster—ideal bridge ride for younger kids.</span>
           </li>
           <li class="guide-item" data-cat="chill">
             <strong>Knockturn Alley &amp; Borgin and Burkes</strong>
-            <span>Hidden dark-arts alley off Diagon Alley—cool, air-conditioned, and mandatory for a proud Slytherin!</span>
+            <span>Hidden dark-arts alley off Diagon Alley—cool, air-conditioned, and essential for a proud Slytherin.</span>
           </li>
           <li class="guide-item" data-cat="chill">
             <strong>Three Broomsticks &amp; Leaky Cauldron</strong>
-            <span>Air-conditioned sit-down lunch, fish &amp; chips, shepherd’s pie, and Frozen/Hot Butterbeer.</span>
+            <span>Air-conditioned sit-down lunch, fish &amp; chips, shepherd’s pie, and Frozen or Hot Butterbeer.</span>
           </li>
           <li class="guide-item" data-cat="chill">
             <strong>Florean Fortescue’s Ice-Cream Parlour</strong>
@@ -263,19 +226,19 @@
       </div>
     </div>
 
-    <!-- POPUP MODAL 3: SPELLBOOK GLASS TRAY -->
+    <!-- MODAL: FAMILY SPELLBOOK -->
     <div class="modal-backdrop modal-glass-bg" id="modalSpells" role="dialog" aria-modal="true" aria-label="Family Spellbook">
-      <div class="modal-sheet modal-tray center-text">
+      <div class="modal-sheet vault-modal center-text">
         <button class="modal-close" type="button" aria-label="Close">×</button>
         <h2>Family Spellbook</h2>
-        <p class="subcopy">Tap a spell to cast wand sparks over your tickets!</p>
+        <p class="subcopy">Tap a spell to cast wand sparks over your tickets.</p>
         <div class="spell-grid">
-          <button class="spell-btn" data-spell="lumos" data-name="✨ Lumos" type="button">✨ Lumos<small>Golden Starlight</small></button>
-          <button class="spell-btn" data-spell="serpensortia" data-name="🐍 Serpensortia" type="button">🐍 Serpensortia<small>Slytherin Emerald</small></button>
-          <button class="spell-btn" data-spell="expecto" data-name="🦌 Expecto Patronum" type="button">🦌 Expecto Patronum<small>Silver Mist</small></button>
-          <button class="spell-btn" data-spell="incendio" data-name="🔥 Incendio" type="button">🔥 Incendio<small>Dragon Ember</small></button>
+          <button class="spell-btn" data-spell="lumos" data-name="Lumos" type="button">Lumos<small>Golden Starlight</small></button>
+          <button class="spell-btn" data-spell="serpensortia" data-name="Serpensortia" type="button">Serpensortia<small>Slytherin Emerald</small></button>
+          <button class="spell-btn" data-spell="expecto" data-name="Expecto Patronum" type="button">Expecto Patronum<small>Silver Mist</small></button>
+          <button class="spell-btn" data-spell="incendio" data-name="Incendio" type="button">Incendio<small>Dragon Ember</small></button>
         </div>
-        <p id="spellStatus" class="spell-status">Tap any spell above to cast!</p>
+        <p id="spellStatus" class="spell-status">Tap any spell above to cast.</p>
       </div>
     </div>
   </section>

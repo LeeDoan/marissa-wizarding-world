@@ -1,4 +1,4 @@
-const CACHE_NAME = 'hogwarts-pass-v15';
+const CACHE_NAME = 'hogwarts-pass-v16';
 const ASSETS = [
   './',
   './index.html',
@@ -7,10 +7,10 @@ const ASSETS = [
   './manifest.json',
   './icon.svg',
   './apple-touch-icon.png',
-  './assets/owl-castle.jpg',
   './assets/slytherin-crest.jpg',
   './assets/wizarding-map.jpg',
-  './assets/daily-prophet-family.jpg'
+  './assets/daily-prophet-family.jpg',
+  './assets/daily-prophet-trevor.jpg'
 ];
 
 self.addEventListener('install', (event) => {
