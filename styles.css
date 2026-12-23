@@ -712,9 +712,10 @@ html, body {
 .prophet-moving-photo {
   display: block;
   width: 100%;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 4 / 3;
   object-fit: cover;
-  filter: sepia(0.35) contrast(1.05);
+  object-position: center;
+  filter: sepia(0.2) contrast(1.04);
   animation: prophetMotion 8s ease-in-out infinite alternate;
 }
 
