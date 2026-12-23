@@ -144,6 +144,35 @@ html, body {
   clip-path: polygon(0 0, 50% 48%, 100% 0, 100% 100%, 0 100%);
 }
 
+.owl-postmark {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  border: 1.5px dashed rgba(26, 71, 42, 0.55);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transform: rotate(-12deg);
+  color: rgba(26, 71, 42, 0.72);
+  font-family: 'Cinzel', serif;
+  pointer-events: none;
+}
+
+.owl-postmark span {
+  font-size: 0.48rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.owl-postmark small {
+  font-size: 0.4rem;
+  letter-spacing: 0.06em;
+}
+
 .env-address {
   text-align: center;
 }
@@ -462,6 +491,84 @@ html, body {
   flex-direction: column;
   justify-content: space-between;
   gap: 6px;
+}
+
+.hogwarts-letterhead {
+  text-align: center;
+  border-bottom: 1px solid rgba(26, 71, 42, 0.25);
+  padding-bottom: 6px;
+}
+
+.letter-school {
+  font-family: 'Cinzel', serif;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--emerald);
+  margin: 0;
+}
+
+.letter-motto {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 0.72rem;
+  color: #5c4527;
+  margin: 2px 0 4px;
+}
+
+.letter-headmasters {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--emerald);
+  margin: 0;
+  line-height: 1.25;
+}
+
+.letter-headmasters small {
+  font-weight: 400;
+  font-style: italic;
+  color: #4b3a24;
+}
+
+.supply-panel {
+  padding: 12px 16px;
+}
+
+.supply-summary {
+  font-family: 'Cinzel', serif;
+  font-size: 0.86rem;
+  color: var(--gold-2);
+  cursor: pointer;
+  list-style: none;
+}
+
+.supply-content {
+  margin-top: 10px;
+  font-size: 0.82rem;
+  color: #e2e8f0;
+  line-height: 1.45;
+}
+
+.supply-cat {
+  font-family: 'Cinzel', serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  color: var(--gold-2);
+  margin: 10px 0 4px;
+}
+
+.supply-content ul {
+  margin: 4px 0 8px;
+  padding-left: 18px;
+}
+
+.supply-notice {
+  font-size: 0.78rem;
+  color: var(--silver);
+  border-top: 1px dashed rgba(203, 213, 225, 0.25);
+  padding-top: 8px;
+  margin-bottom: 0;
 }
 
 .letter-heading {

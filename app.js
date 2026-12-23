@@ -140,8 +140,9 @@ replayBtn.addEventListener('click', () => {
   stageEnvelope.classList.add('active');
 });
 
-// --- 3D TILT & FLIP ON TICKET CARD ---
-ticketCard.addEventListener('click', () => {
+// --- 3D TILT, FLIP & TAP-ANYWHERE SPARKS ON CARD ---
+ticketCard.addEventListener('click', (e) => {
+  spawnSparks(e.clientX, e.clientY, 'lumos', 18);
   ticketCard.classList.toggle('flipped');
 });
 
