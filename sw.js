@@ -1,4 +1,4 @@
-const CACHE_NAME = 'hogwarts-pass-v16';
+const CACHE_NAME = 'hogwarts-pass-v17';
 const ASSETS = [
   './',
   './index.html',

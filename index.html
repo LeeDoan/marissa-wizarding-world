@@ -14,23 +14,149 @@
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,600&family=Pinyon+Script&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,600&family=Fredoka:wght@500;600;700&family=Pinyon+Script&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <canvas id="sparkCanvas" aria-hidden="true"></canvas>
 
-  <!-- STAGE 1: THE SEALED OWL-POST ENVELOPE -->
+  <!-- STAGE 1: THE SEALED OWL-POST ENVELOPE (RUSTIC / STORYBOOK VECTOR SCENE) -->
   <main id="stage-envelope" class="stage active" aria-label="Sealed Hogwarts Envelope">
-    <p class="eyebrow">OWL POST • CHRISTMAS 2026</p>
+    <!-- Kurzgesagt-inspired layered twilight & Hogwarts hills backdrop -->
+    <div class="rustic-backdrop" aria-hidden="true">
+      <svg class="backdrop-sky-svg" viewBox="0 0 430 780" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="moonGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#ffeaa7" stop-opacity="0.45" />
+            <stop offset="60%" stop-color="#ffd166" stop-opacity="0.12" />
+            <stop offset="100%" stop-color="#ffd166" stop-opacity="0" />
+          </radialGradient>
+          <linearGradient id="hillBack" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#194a3a" />
+            <stop offset="100%" stop-color="#0f3026" />
+          </linearGradient>
+          <linearGradient id="hillMid" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#123a2d" />
+            <stop offset="100%" stop-color="#092119" />
+          </linearGradient>
+          <linearGradient id="hillFront" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#0c2a20" />
+            <stop offset="100%" stop-color="#05140f" />
+          </linearGradient>
+        </defs>
+
+        <!-- Crescent Moon & Glow -->
+        <circle cx="338" cy="118" r="76" fill="url(#moonGlow)" />
+        <path d="M350 84a34 34 0 1 0 22 60 28 28 0 1 1-22-60Z" fill="#ffe699" />
+
+        <!-- Geometric 4-point Kurzgesagt Stars -->
+        <g class="star-twinkle star-a" fill="#fff3c4">
+          <path d="M68 92l3 9 9 3-9 3-3 9-3-9-9-3 9-3Z" />
+          <circle cx="145" cy="70" r="2.6" />
+          <circle cx="248" cy="96" r="2.2" />
+          <path d="M292 168l2.2 6.5 6.5 2.2-6.5 2.2-2.2 6.5-2.2-6.5-6.5-2.2 6.5-2.2Z" />
+        </g>
+        <g class="star-twinkle star-b" fill="#ffd97d">
+          <circle cx="96" cy="154" r="2.5" />
+          <path d="M196 122l2.5 7 7 2.5-7 2.5-2.5 7-2.5-7-7-2.5 7-2.5Z" />
+          <circle cx="382" cy="184" r="2.8" />
+        </g>
+
+        <!-- Distant Whimsical Castle Silhouette -->
+        <g transform="translate(232, 470)" fill="#13382c">
+          <rect x="26" y="42" width="66" height="58" rx="3" />
+          <rect x="10" y="54" width="24" height="46" rx="2" />
+          <rect x="84" y="50" width="24" height="50" rx="2" />
+          <rect x="46" y="18" width="26" height="46" rx="2" />
+          <!-- Pointed Turret Roofs -->
+          <polygon points="8,54 22,26 36,54" fill="#1b4d3c" />
+          <polygon points="43,18 59,-10 75,18" fill="#1b4d3c" />
+          <polygon points="82,50 96,22 110,50" fill="#1b4d3c" />
+          <!-- Warm Golden Castle Windows -->
+          <rect x="55" y="28" width="8" height="12" rx="4" fill="#ffd166" />
+          <rect x="18" y="64" width="6" height="9" rx="3" fill="#ffd166" />
+          <rect x="93" y="62" width="6" height="9" rx="3" fill="#ffd166" />
+          <rect x="44" y="62" width="7" height="11" rx="3.5" fill="#ffe699" />
+          <rect x="66" y="62" width="7" height="11" rx="3.5" fill="#ffe699" />
+        </g>
+
+        <!-- Layered Rounded Storybook Hills -->
+        <path d="M0 585 Q110 530 225 568 T430 555 L430 780 L0 780 Z" fill="url(#hillBack)" />
+        <path d="M0 632 Q145 585 280 626 T430 612 L430 780 L0 780 Z" fill="url(#hillMid)" />
+
+        <!-- Cute Stylized Pine Trees -->
+        <g fill="#0c2d22">
+          <polygon points="36,640 54,586 72,640" />
+          <polygon points="42,616 54,576 66,616" fill="#144233" />
+          <polygon points="74,648 88,606 102,648" />
+          <polygon points="348,636 368,576 388,636" />
+          <polygon points="354,610 368,566 382,610" fill="#144233" />
+          <polygon points="384,646 400,598 416,646" />
+        </g>
+
+        <path d="M0 688 Q125 654 245 685 T430 676 L430 780 L0 780 Z" fill="url(#hillFront)" />
+
+        <!-- Cozy Floating Fireflies -->
+        <circle class="firefly f1" cx="72" cy="490" r="3.5" fill="#ffe082" />
+        <circle class="firefly f2" cx="358" cy="440" r="3" fill="#a7f3d0" />
+        <circle class="firefly f3" cx="122" cy="605" r="3.2" fill="#ffe082" />
+        <circle class="firefly f4" cx="318" cy="590" r="3.5" fill="#ffe082" />
+      </svg>
+    </div>
+
+    <div class="eyebrow-pill">
+      <span class="pill-dot" aria-hidden="true"></span>
+      <span>OWL POST • CHRISTMAS 2026</span>
+    </div>
 
     <div class="envelope-wrap" id="envelopeTrigger" role="button" tabindex="0" aria-label="Tap to break the wax seal and open your Hogwarts letter">
       <div class="envelope" id="envelope">
+        <!-- Cute Duolingo/Kurzgesagt Cartoon Owl Perched on Envelope -->
+        <div class="cute-owl" aria-hidden="true">
+          <svg viewBox="0 0 110 105" width="96" height="92" xmlns="http://www.w3.org/2000/svg">
+            <!-- Little Feet gripping the envelope top -->
+            <path d="M40 90l-3 8M44 90v8M48 90l3 8" stroke="#f59e0b" stroke-width="3.5" stroke-linecap="round" />
+            <path d="M62 90l-3 8M66 90v8M70 90l3 8" stroke="#f59e0b" stroke-width="3.5" stroke-linecap="round" />
+            <!-- Owl Body -->
+            <ellipse cx="55" cy="56" rx="34" ry="36" fill="#9c6b43" stroke="#2a1b10" stroke-width="3.2" />
+            <!-- Ear Tufts -->
+            <path d="M27 32 L20 16 L38 24 Z" fill="#845632" stroke="#2a1b10" stroke-width="3" stroke-linejoin="round" />
+            <path d="M83 32 L90 16 L72 24 Z" fill="#845632" stroke="#2a1b10" stroke-width="3" stroke-linejoin="round" />
+            <!-- Warm Cream Belly -->
+            <ellipse cx="55" cy="68" rx="22" ry="20" fill="#f7e6c4" />
+            <!-- Cute Belly Feather Marks -->
+            <path d="M46 66q4 4 8 0M56 66q4 4 8 0M51 74q4 4 8 0" fill="none" stroke="#c9a97c" stroke-width="2.2" stroke-linecap="round" />
+            <!-- Folded Wings -->
+            <path d="M21 52c-6 14 0 28 11 32 3-10 1-24-11-32Z" fill="#7d4f2d" stroke="#2a1b10" stroke-width="3" stroke-linejoin="round" />
+            <path d="M89 52c6 14 0 28-11 32-3-10-1-24 11-32Z" fill="#7d4f2d" stroke="#2a1b10" stroke-width="3" stroke-linejoin="round" />
+            <!-- Eye Circles -->
+            <circle cx="42" cy="40" r="14" fill="#fffaf0" stroke="#2a1b10" stroke-width="3" />
+            <circle cx="68" cy="40" r="14" fill="#fffaf0" stroke="#2a1b10" stroke-width="3" />
+            <!-- Big Expressive Pupils -->
+            <circle class="owl-eye" cx="44" cy="40" r="6.5" fill="#1e293b" />
+            <circle class="owl-eye" cx="66" cy="40" r="6.5" fill="#1e293b" />
+            <circle cx="46.5" cy="37.5" r="2.3" fill="#ffffff" />
+            <circle cx="68.5" cy="37.5" r="2.3" fill="#ffffff" />
+            <!-- Rosy Cheeks -->
+            <ellipse cx="30" cy="49" rx="4.5" ry="2.8" fill="#f48fb1" opacity="0.65" />
+            <ellipse cx="80" cy="49" rx="4.5" ry="2.8" fill="#f48fb1" opacity="0.65" />
+            <!-- Cute Orange Beak -->
+            <polygon points="50,43 60,43 55,52" fill="#fbbf24" stroke="#2a1b10" stroke-width="2.6" stroke-linejoin="round" />
+            <!-- Cozy Slytherin Scarf -->
+            <path d="M27 56c16 8 40 8 56 0l-3 10c-16 7-34 7-50 0Z" fill="#1e6b3d" stroke="#2a1b10" stroke-width="2.8" stroke-linejoin="round" />
+            <path d="M40 59l-2 9M55 61v9M70 59l2 9" stroke="#ffd166" stroke-width="3.2" stroke-linecap="round" />
+            <!-- Scarf Tail -->
+            <path d="M68 64l10 20-10 3-8-21Z" fill="#1e6b3d" stroke="#2a1b10" stroke-width="2.6" stroke-linejoin="round" />
+            <path d="M67 76l8-2" stroke="#ffd166" stroke-width="3" stroke-linecap="round" />
+          </svg>
+        </div>
+
         <div class="env-back"></div>
         <div class="env-letter-peek">
           <span>HOGWARTS EXPRESS</span>
         </div>
         <div class="env-front">
+          <div class="env-stitch" aria-hidden="true"></div>
           <div class="owl-postmark" aria-hidden="true">
             <span>OWL POST</span>
             <small>HOGSMEADE</small>
@@ -38,23 +164,25 @@
           <div class="env-address">
             <span class="script-name">Marissa, Peter &amp; Family</span>
             <span class="address-sub">The Living Room Sofa • Tampa Bay, FL</span>
-            <span class="address-sub">No Postage Necessary • By Owl Post</span>
+            <span class="address-sub">Special Delivery • No Postage Needed</span>
           </div>
         </div>
         <div class="env-flap"></div>
         <div class="wax-seal" id="waxSeal">
           <div class="wax-inner" aria-hidden="true">
             <svg viewBox="0 0 36 36" width="26" height="26" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M23 8c-4.5-1.5-10 0-11 4.2-1 4.3 4.5 5.4 8 6.4 3.5 1 6 2.5 5 6-1 3.6-6.2 4.8-11 3.2" stroke="#FCF6BA" stroke-width="2.4" stroke-linecap="round"/>
-              <circle cx="22.5" cy="9.5" r="1.4" fill="#FCF6BA"/>
-              <path d="M13 27l-2.5 2.5M14.5 28l-1 3" stroke="#FCF6BA" stroke-width="1.5" stroke-linecap="round"/>
+              <path d="M23 8c-4.5-1.5-10 0-11 4.2-1 4.3 4.5 5.4 8 6.4 3.5 1 6 2.5 5 6-1 3.6-6.2 4.8-11 3.2" stroke="#FCF6BA" stroke-width="2.6" stroke-linecap="round"/>
+              <circle cx="22.5" cy="9.5" r="1.6" fill="#FCF6BA"/>
+              <path d="M13 27l-2.5 2.5M14.5 28l-1 3" stroke="#FCF6BA" stroke-width="1.6" stroke-linecap="round"/>
             </svg>
           </div>
         </div>
       </div>
-    </div>
 
-    <p class="prompt-hint" id="sealHint">Tap the wax seal to cast <em>Lumos</em> &amp; open</p>
+      <div class="tap-cta-pill" id="sealHint">
+        <span>Tap the Wax Seal to Open!</span>
+      </div>
+    </div>
   </main>
 
   <!-- STAGE 2: HOGWARTS LETTER + FAMILY PORTRAIT SLIDESHOW -->
