@@ -101,7 +101,7 @@
     </div>
   </section>
 
-  <!-- STAGE 3: FAMILY PARK TICKETS & COMPANION -->
+  <!-- STAGE 3: FAMILY PARK TICKETS + HOGWARTS TRUNK -->
   <section id="stage-companion" class="stage" aria-label="Wizarding World Family Park Tickets">
     <header class="top-bar">
       <button id="backToLetterBtn" class="ghost-btn" type="button">← Letter</button>
@@ -109,8 +109,7 @@
       <button id="replayBtn" class="ghost-btn" type="button" title="Replay Envelope">Replay Seal</button>
     </header>
 
-    <!-- TAB 1: PARK TICKETS & DATE PICKER -->
-    <div id="tab-ticket" class="tab-panel active">
+    <div class="ticket-main">
       <div class="card-scene">
         <div class="ticket-card" id="ticketCard" role="button" tabindex="0" aria-label="3D Wizarding World Park Tickets">
           <div class="card-face card-front">
@@ -179,9 +178,41 @@
       </div>
     </div>
 
-    <!-- TAB 2: FAMILY PARK GUIDE + DAILY PROPHET -->
-    <div id="tab-guide" class="tab-panel">
-      <div class="glass-panel">
+    <!-- HOGWARTS TRUNK FLOATING MEDALLION & FAN MENU -->
+    <div class="trunk-dock" id="trunkDock">
+      <div class="trunk-menu" id="trunkMenu" aria-hidden="true">
+        <button class="trunk-pill" data-modal="modalProphet" type="button">📰 Daily Prophet</button>
+        <button class="trunk-pill" data-modal="modalGuide" type="button">🗺️ Park Guide</button>
+        <button class="trunk-pill" data-modal="modalSpells" type="button">🪄 Spellbook</button>
+      </div>
+      <button id="trunkFab" class="trunk-fab" type="button" aria-expanded="false" aria-label="Open Hogwarts Trunk extras">
+        <span class="fab-icon">🧳</span>
+        <span class="fab-label">Trunk</span>
+      </button>
+    </div>
+
+    <!-- POPUP MODAL 1: THE DAILY PROPHET -->
+    <div class="modal-backdrop" id="modalProphet" role="dialog" aria-modal="true" aria-label="The Daily Prophet Special Edition">
+      <div class="modal-sheet modal-prophet">
+        <button class="modal-close" type="button" aria-label="Close">×</button>
+        <article class="prophet-paper">
+          <div class="prophet-masthead">THE DAILY PROPHET</div>
+          <p class="prophet-sub">THE WIZARDING WORLD’S PREMIER BROADSHEET • DEC 25, 2026</p>
+          <h3 class="prophet-headline">TAMPA BAY FAMILY INVITED TO DIAGON ALLEY &amp; HOGSMEADE!</h3>
+          <div class="prophet-photo-frame">
+            <img src="assets/owl-castle.jpg" alt="Moving wizarding photograph of Owl Post above Hogwarts" class="prophet-moving-photo" />
+          </div>
+          <p class="prophet-copy">
+            <strong>MINISTRY OF GRATITUDE —</strong> Sources close to the Doan family confirm that <strong>Marissa, Peter &amp; their entire crew</strong> are invited to Universal Orlando’s Wizarding World whenever they pick a date after May 2027. Officials advise packing comfortable walking shoes and preparing for Butterbeer.
+          </p>
+        </article>
+      </div>
+    </div>
+
+    <!-- POPUP MODAL 2: CREW PARK GUIDE -->
+    <div class="modal-backdrop" id="modalGuide" role="dialog" aria-modal="true" aria-label="Wizarding World Crew Guide">
+      <div class="modal-sheet modal-tall">
+        <button class="modal-close" type="button" aria-label="Close">×</button>
         <img src="assets/wizarding-map.jpg" alt="Illustrated Wizarding Village Map" class="guide-map-banner" />
         <h2>Wizarding World Crew Guide</h2>
         <p class="subcopy">Tailored for Marissa, Peter, the 12-year-old thrill seekers, and the younger crew.</p>
@@ -230,28 +261,14 @@
           </li>
         </ul>
       </div>
-
-      <details class="glass-panel prophet-panel">
-        <summary class="supply-summary">📰 The Daily Prophet — Special Edition</summary>
-        <article class="prophet-paper">
-          <div class="prophet-masthead">THE DAILY PROPHET</div>
-          <p class="prophet-sub">THE WIZARDING WORLD’S PREMIER BROADSHEET • DEC 25, 2026</p>
-          <h3 class="prophet-headline">TAMPA BAY FAMILY INVITED TO DIAGON ALLEY &amp; HOGSMEADE!</h3>
-          <div class="prophet-photo-frame">
-            <img src="assets/owl-castle.jpg" alt="Moving wizarding photograph of Owl Post above Hogwarts" class="prophet-moving-photo" />
-          </div>
-          <p class="prophet-copy">
-            <strong>MINISTRY OF GRATITUDE —</strong> Sources close to the Doan family confirm that <strong>Marissa, Peter &amp; their entire crew</strong> are invited to Universal Orlando’s Wizarding World whenever they pick a date after May 2027. Officials advise packing comfortable walking shoes and preparing for Butterbeer.
-          </p>
-        </article>
-      </details>
     </div>
 
-    <!-- TAB 3: KID-FRIENDLY SPELLBOOK -->
-    <div id="tab-spells" class="tab-panel">
-      <div class="glass-panel center-text">
+    <!-- POPUP MODAL 3: SPELLBOOK GLASS TRAY -->
+    <div class="modal-backdrop modal-glass-bg" id="modalSpells" role="dialog" aria-modal="true" aria-label="Family Spellbook">
+      <div class="modal-sheet modal-tray center-text">
+        <button class="modal-close" type="button" aria-label="Close">×</button>
         <h2>Family Spellbook</h2>
-        <p class="subcopy">Tap a spell to cast wand sparks while waiting in park queues.</p>
+        <p class="subcopy">Tap a spell to cast wand sparks over your tickets!</p>
         <div class="spell-grid">
           <button class="spell-btn" data-spell="lumos" data-name="✨ Lumos" type="button">✨ Lumos<small>Golden Starlight</small></button>
           <button class="spell-btn" data-spell="serpensortia" data-name="🐍 Serpensortia" type="button">🐍 Serpensortia<small>Slytherin Emerald</small></button>
@@ -261,13 +278,6 @@
         <p id="spellStatus" class="spell-status">Tap any spell above to cast!</p>
       </div>
     </div>
-
-    <!-- BOTTOM NAVIGATION -->
-    <nav class="bottom-nav" aria-label="Companion Navigation">
-      <button class="nav-item active" data-tab="tab-ticket" type="button">🎫 Tickets</button>
-      <button class="nav-item" data-tab="tab-guide" type="button">🗺️ Park Guide</button>
-      <button class="nav-item" data-tab="tab-spells" type="button">🪄 Spellbook</button>
-    </nav>
   </section>
 
   <script src="app.js"></script>

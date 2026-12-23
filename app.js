@@ -303,13 +303,29 @@ saveDateBtn.addEventListener('click', () => {
   spawnSparks(r.left + r.width / 2, r.top + r.height / 2, 'serpensortia', 28);
 });
 
-// --- TABS & GUIDE FILTERS ---
-document.querySelectorAll('.nav-item').forEach((btn) => {
-  btn.addEventListener('click', () => {
-    document.querySelectorAll('.nav-item').forEach((b) => b.classList.remove('active'));
-    document.querySelectorAll('.tab-panel').forEach((p) => p.classList.remove('active'));
-    btn.classList.add('active');
-    document.getElementById(btn.dataset.tab).classList.add('active');
+// --- HOGWARTS TRUNK FAB & POPUP MODALS ---
+const trunkFab = document.getElementById('trunkFab');
+const trunkMenu = document.getElementById('trunkMenu');
+
+trunkFab.addEventListener('click', () => {
+  const open = trunkMenu.classList.toggle('open');
+  trunkFab.setAttribute('aria-expanded', String(open));
+  trunkMenu.setAttribute('aria-hidden', String(!open));
+});
+
+document.querySelectorAll('.trunk-pill').forEach((pill) => {
+  pill.addEventListener('click', () => {
+    trunkMenu.classList.remove('open');
+    trunkFab.setAttribute('aria-expanded', 'false');
+    document.getElementById(pill.dataset.modal).classList.add('open');
+  });
+});
+
+document.querySelectorAll('.modal-backdrop').forEach((backdrop) => {
+  backdrop.addEventListener('click', (e) => {
+    if (e.target === backdrop || e.target.classList.contains('modal-close')) {
+      backdrop.classList.remove('open');
+    }
   });
 });
 
