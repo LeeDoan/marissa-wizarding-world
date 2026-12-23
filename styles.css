@@ -264,7 +264,56 @@ html, body {
   opacity: 0.9;
 }
 
-/* STAGE 2 & 3: COMPANION */
+/* STAGE 2: BIG FULL-SCREEN LETTER */
+#stage-letter.active {
+  justify-content: center;
+  padding-bottom: max(28px, env(safe-area-inset-bottom));
+}
+
+.big-parchment {
+  width: 100%;
+  max-width: 460px;
+  background: linear-gradient(160deg, var(--parchment), var(--parchment-dark));
+  color: var(--ink);
+  border: 2px solid var(--gold-1);
+  border-radius: 16px;
+  padding: 24px 22px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.big-letter-body {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.22rem;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.big-letter-sign {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.12rem;
+  margin: 4px 0 0;
+}
+
+.reveal-gift-btn {
+  margin-top: 6px;
+  width: 100%;
+  background: linear-gradient(135deg, var(--emerald), var(--emerald-bright));
+  color: var(--gold-2);
+  border: 1.5px solid var(--gold-1);
+  border-radius: 12px;
+  padding: 14px 16px;
+  font-family: 'Cinzel', serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+}
+
+/* STAGE 3: COMPANION */
 #stage-companion.active {
   justify-content: flex-start;
 }
@@ -316,7 +365,7 @@ html, body {
 .ticket-card {
   position: relative;
   width: 100%;
-  min-height: clamp(545px, 72dvh, 595px);
+  min-height: clamp(470px, 64dvh, 520px);
   transform-style: preserve-3d;
   transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
   transform: rotateX(var(--rx)) rotateY(var(--ry));

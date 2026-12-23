@@ -73,18 +73,46 @@
     <p class="prompt-hint" id="sealHint">Tap the wax seal to cast <em>Lumos</em> &amp; open</p>
   </main>
 
-  <!-- STAGE 2 & 3: THE 3D SLYTHERIN PARK TICKETS & COMPANION -->
+  <!-- STAGE 2: BIG FULL-SCREEN HOGWARTS LETTER -->
+  <section id="stage-letter" class="stage" aria-label="Hogwarts Acceptance Letter">
+    <div class="big-parchment" id="bigParchment">
+      <div class="hogwarts-letterhead">
+        <p class="letter-school">HOGWARTS SCHOOL of WITCHCRAFT and WIZARDRY</p>
+        <p class="letter-motto">Draco Dormiens Nunquam Titillandus</p>
+        <p class="letter-headmasters">Intended Parents: Ryan &amp; Lee Doan<br /><small>Order of Merlin, First Class • Chief Warlocks of NYC</small></p>
+      </div>
+
+      <p class="big-letter-body">
+        <strong>Dear Marissa, Peter &amp; Family,</strong><br />
+        By order of the <em>Ministry of Gratitude</em>, you are cordially invited to a <strong>Wizarding World Family Day</strong> at Universal Orlando!
+      </p>
+
+      <p class="big-letter-body">
+        Words cannot thank you enough for carrying our baby boy and giving our family the greatest gift imaginable. Whenever you’re ready after May 2027—so you can ride every coaster and enjoy every Butterbeer—park tickets for your whole crew are on us.
+      </p>
+
+      <p class="big-letter-body">
+        Nothing is locked in; just pick any date that works for your family and send us an Owl Post when you’re ready.
+      </p>
+
+      <p class="big-letter-sign">With endless gratitude,<br /><span class="script-sig">Ryan &amp; Lee</span></p>
+
+      <button id="revealGiftBtn" class="reveal-gift-btn" type="button">Reveal Your Gift →</button>
+    </div>
+  </section>
+
+  <!-- STAGE 3: FAMILY PARK TICKETS & COMPANION -->
   <section id="stage-companion" class="stage" aria-label="Wizarding World Family Park Tickets">
     <header class="top-bar">
-      <div class="brand-chip">SLYTHERIN VAULT PASS • EST. DEC 2026</div>
+      <button id="backToLetterBtn" class="ghost-btn" type="button">← Letter</button>
+      <div class="brand-chip">SLYTHERIN EDITION • DEC 2026</div>
       <button id="replayBtn" class="ghost-btn" type="button" title="Replay Envelope">Replay Seal</button>
     </header>
 
-    <!-- TAB 1: THE 3D GOLDEN TICKET -->
+    <!-- TAB 1: PARK TICKETS & DATE PICKER -->
     <div id="tab-ticket" class="tab-panel active">
       <div class="card-scene">
-        <div class="ticket-card flipped" id="ticketCard" role="button" tabindex="0" aria-label="Hogwarts Christmas Letter. Tap to flip for your 3D Wizarding World Park Tickets.">
-          <!-- FRONT: EMERALD & GOLD FOIL PASS -->
+        <div class="ticket-card" id="ticketCard" role="button" tabindex="0" aria-label="3D Wizarding World Park Tickets">
           <div class="card-face card-front">
             <div class="foil-glare"></div>
             <div class="card-border">
@@ -126,65 +154,12 @@
               </div>
 
               <div class="card-footer">
-                <span>FROM RYAN &amp; LEE</span>
-                <span class="flip-cue">Tap to read letter ↻</span>
+                <span>FROM RYAN &amp; LEE — WITH LOVE</span>
               </div>
-            </div>
-          </div>
-
-          <!-- BACK: PERSONAL CHRISTMAS LETTER (DEFAULT VIEW) -->
-          <div class="card-face card-back">
-            <div class="parchment-sheet" id="parchmentSheet">
-              <div class="hogwarts-letterhead">
-                <p class="letter-school">HOGWARTS SCHOOL of WITCHCRAFT and WIZARDRY</p>
-                <p class="letter-motto">Draco Dormiens Nunquam Titillandus</p>
-                <p class="letter-headmasters">Intended Parents: Ryan &amp; Lee Doan<br /><small>Order of Merlin, First Class • Chief Warlocks of NYC</small></p>
-              </div>
-              <p class="letter-body">
-                <strong>Dear Marissa, Peter &amp; Family,</strong><br />
-                By order of the <em>Ministry of Gratitude</em>, you are cordially invited to a <strong>Wizarding World Family Day</strong> at Universal Orlando!
-              </p>
-              <p class="letter-body">
-                Words cannot thank you enough for carrying our baby boy and giving our family the greatest gift imaginable. Whenever you’re ready after May 2027—so you can ride every coaster and enjoy every Butterbeer—this trip is on us. Nothing is locked in; just send us an Owl Post whenever your crew picks a date!
-              </p>
-              <p class="letter-sign">Yours sincerely,<br /><span class="script-sig">Ryan &amp; Lee</span></p>
-              <span class="flip-cue dark">Tap to reveal your Park Tickets ↻</span>
             </div>
           </div>
         </div>
       </div>
-
-      <!-- PAGE 2: PLAIN-ENGLISH FLEXIBLE DETAILS -->
-      <details class="glass-panel supply-panel">
-        <summary class="supply-summary">📜 Page 2: What’s Included (Flexible &amp; On Us)</summary>
-        <div class="supply-content">
-          <p class="supply-cat">THE SHORT VERSION</p>
-          <p>Nothing is locked in—this is simply our way of treating your whole family to a fun day together whenever the timing feels right after May 2027.</p>
-          <p class="supply-cat">WHAT WE’D LOVE TO COVER</p>
-          <ul>
-            <li><strong>Park Tickets for Everyone:</strong> Whichever Wizarding World parks you want to visit (Diagon Alley, Hogsmeade, the Hogwarts Express, or Epic Universe).</li>
-            <li><strong>Wands, Lunch &amp; Treats:</strong> Interactive wands for the kids, family lunch, and plenty of Butterbeer.</li>
-            <li><strong>Zero Rush:</strong> Pick any date that works for you and Peter—there is no expiration date.</li>
-          </ul>
-          <p class="supply-notice"><strong>Helpful Note:</strong> Just wear comfortable walking shoes and bring your Slytherin pride—we’ll handle the tickets once you pick a date!</p>
-        </div>
-      </details>
-
-      <!-- DAILY PROPHET SPECIAL EDITION -->
-      <details class="glass-panel prophet-panel">
-        <summary class="supply-summary">📰 The Daily Prophet — Special Edition</summary>
-        <article class="prophet-paper">
-          <div class="prophet-masthead">THE DAILY PROPHET</div>
-          <p class="prophet-sub">THE WIZARDING WORLD’S PREMIER BROADSHEET • DEC 25, 2026</p>
-          <h3 class="prophet-headline">TAMPA BAY FAMILY INVITED TO DIAGON ALLEY &amp; HOGSMEADE!</h3>
-          <div class="prophet-photo-frame">
-            <img src="assets/owl-castle.jpg" alt="Moving wizarding photograph of Owl Post above Hogwarts" class="prophet-moving-photo" />
-          </div>
-          <p class="prophet-copy">
-            <strong>MINISTRY OF GRATITUDE —</strong> Sources close to the Doan family confirm that <strong>Marissa, Peter &amp; their entire crew</strong> have been reserved an all-expenses-paid excursion to Universal Orlando’s Wizarding World. Officials advise packing comfortable walking shoes and preparing for Butterbeer once May 2027’s newest arrival makes his grand debut.
-          </p>
-        </article>
-      </details>
 
       <!-- COUNTDOWN & CLAIM DATE -->
       <div class="glass-panel">
@@ -204,7 +179,7 @@
       </div>
     </div>
 
-    <!-- TAB 2: FAMILY PARK GUIDE -->
+    <!-- TAB 2: FAMILY PARK GUIDE + DAILY PROPHET -->
     <div id="tab-guide" class="tab-panel">
       <div class="glass-panel">
         <img src="assets/wizarding-map.jpg" alt="Illustrated Wizarding Village Map" class="guide-map-banner" />
@@ -255,6 +230,21 @@
           </li>
         </ul>
       </div>
+
+      <details class="glass-panel prophet-panel">
+        <summary class="supply-summary">📰 The Daily Prophet — Special Edition</summary>
+        <article class="prophet-paper">
+          <div class="prophet-masthead">THE DAILY PROPHET</div>
+          <p class="prophet-sub">THE WIZARDING WORLD’S PREMIER BROADSHEET • DEC 25, 2026</p>
+          <h3 class="prophet-headline">TAMPA BAY FAMILY INVITED TO DIAGON ALLEY &amp; HOGSMEADE!</h3>
+          <div class="prophet-photo-frame">
+            <img src="assets/owl-castle.jpg" alt="Moving wizarding photograph of Owl Post above Hogwarts" class="prophet-moving-photo" />
+          </div>
+          <p class="prophet-copy">
+            <strong>MINISTRY OF GRATITUDE —</strong> Sources close to the Doan family confirm that <strong>Marissa, Peter &amp; their entire crew</strong> are invited to Universal Orlando’s Wizarding World whenever they pick a date after May 2027. Officials advise packing comfortable walking shoes and preparing for Butterbeer.
+          </p>
+        </article>
+      </details>
     </div>
 
     <!-- TAB 3: KID-FRIENDLY SPELLBOOK -->
@@ -274,7 +264,7 @@
 
     <!-- BOTTOM NAVIGATION -->
     <nav class="bottom-nav" aria-label="Companion Navigation">
-      <button class="nav-item active" data-tab="tab-ticket" type="button">🎫 Ticket</button>
+      <button class="nav-item active" data-tab="tab-ticket" type="button">🎫 Tickets</button>
       <button class="nav-item" data-tab="tab-guide" type="button">🗺️ Park Guide</button>
       <button class="nav-item" data-tab="tab-spells" type="button">🪄 Spellbook</button>
     </nav>

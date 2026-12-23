@@ -3,9 +3,12 @@ const STORAGE_DATE = 'hogwarts_pass_date_v1';
 const STORAGE_SCRATCHED = 'hogwarts_pass_scratched_v1';
 
 const stageEnvelope = document.getElementById('stage-envelope');
+const stageLetter = document.getElementById('stage-letter');
 const stageCompanion = document.getElementById('stage-companion');
 const envelopeTrigger = document.getElementById('envelopeTrigger');
 const envelope = document.getElementById('envelope');
+const revealGiftBtn = document.getElementById('revealGiftBtn');
+const backToLetterBtn = document.getElementById('backToLetterBtn');
 const ticketCard = document.getElementById('ticketCard');
 const replayBtn = document.getElementById('replayBtn');
 
@@ -126,7 +129,7 @@ async function openEnvelope(e) {
   localStorage.setItem(STORAGE_UNLOCKED, '1');
   setTimeout(() => {
     stageEnvelope.classList.remove('active');
-    stageCompanion.classList.add('active');
+    stageLetter.classList.add('active');
   }, 950);
 }
 
@@ -135,17 +138,31 @@ envelopeTrigger.addEventListener('keydown', (e) => {
   if (e.key === 'Enter' || e.key === ' ') openEnvelope(e);
 });
 
+revealGiftBtn.addEventListener('click', () => {
+  playLumosChime(880, 1318.51);
+  const r = revealGiftBtn.getBoundingClientRect();
+  spawnSparks(r.left + r.width / 2, r.top + r.height / 2, 'lumos', 38);
+  stageLetter.classList.remove('active');
+  stageCompanion.classList.add('active');
+  initScratchFoil();
+});
+
+backToLetterBtn.addEventListener('click', () => {
+  stageCompanion.classList.remove('active');
+  stageLetter.classList.add('active');
+});
+
 replayBtn.addEventListener('click', () => {
   envelope.classList.remove('opened');
+  stageLetter.classList.remove('active');
   stageCompanion.classList.remove('active');
   stageEnvelope.classList.add('active');
 });
 
-// --- 3D TILT, FLIP & TAP-ANYWHERE SPARKS ON CARD ---
+// --- 3D TILT & TAP-ANYWHERE SPARKS ON TICKET CARD ---
 ticketCard.addEventListener('click', (e) => {
   if (e.target.closest('#scratchBox') && !scratchBox.classList.contains('scratched')) return;
   spawnSparks(e.clientX, e.clientY, 'lumos', 18);
-  ticketCard.classList.toggle('flipped');
 });
 
 // --- GOLD-FOIL SCRATCH-OFF REVEAL ---
