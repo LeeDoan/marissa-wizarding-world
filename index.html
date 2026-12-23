@@ -11,7 +11,7 @@
   <meta name="apple-mobile-web-app-title" content="Hogwarts Pass" />
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" href="icon.svg" type="image/svg+xml" />
-  <link rel="apple-touch-icon" href="icon.svg" />
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,600&family=Pinyon+Script&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -34,12 +34,19 @@
         <div class="env-front">
           <div class="env-address">
             <span class="script-name">Marissa, Peter &amp; Family</span>
-            <span class="address-sub">Tampa Bay, Florida • By Owl Post</span>
+            <span class="address-sub">The Living Room Sofa • Tampa Bay, FL</span>
+            <span class="address-sub">No Postage Necessary • By Owl Post</span>
           </div>
         </div>
         <div class="env-flap"></div>
         <div class="wax-seal" id="waxSeal">
-          <div class="wax-inner">S</div>
+          <div class="wax-inner" aria-hidden="true">
+            <svg viewBox="0 0 36 36" width="26" height="26" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M23 8c-4.5-1.5-10 0-11 4.2-1 4.3 4.5 5.4 8 6.4 3.5 1 6 2.5 5 6-1 3.6-6.2 4.8-11 3.2" stroke="#FCF6BA" stroke-width="2.4" stroke-linecap="round"/>
+              <circle cx="22.5" cy="9.5" r="1.4" fill="#FCF6BA"/>
+              <path d="M13 27l-2.5 2.5M14.5 28l-1 3" stroke="#FCF6BA" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </div>
         </div>
       </div>
     </div>
@@ -63,12 +70,12 @@
             <div class="foil-glare"></div>
             <div class="card-border">
               <div class="card-header">
-                <span class="crest-badge">🐍 SLYTHERIN EDITION</span>
-                <span class="pass-no">NO. 2026-1225</span>
+                <span class="crest-badge">🐍 SLYTHERIN • AMBITION &amp; LOYALTY</span>
+                <span class="pass-no">NO. 9¾-1225</span>
               </div>
 
               <div class="card-title-block">
-                <p class="card-kicker">ADMIT ONE FAMILY • UNIVERSAL ORLANDO</p>
+                <p class="card-kicker">KING’S CROSS ⇄ HOGSMEADE • UNIVERSAL ORLANDO</p>
                 <h1>The Wizarding World<br />of Harry Potter</h1>
                 <p class="recipient-line">Marissa, Peter &amp; Crew</p>
               </div>
@@ -104,9 +111,9 @@
           <!-- BACK: PERSONAL CHRISTMAS LETTER -->
           <div class="card-face card-back">
             <div class="parchment-sheet">
-              <p class="letter-heading">MERRY CHRISTMAS, MARISSA &amp; FAMILY</p>
+              <p class="letter-heading">HOGWARTS SPECIAL DISPENSATION • CHRISTMAS 2026</p>
               <p class="letter-body">
-                Thank you from the bottom of our hearts for carrying our baby boy and giving our family the greatest gift imaginable.
+                Dear Marissa, Peter &amp; Family — thank you from the bottom of our hearts for carrying our baby boy and giving our family the greatest gift imaginable.
               </p>
               <p class="letter-body">
                 Since you deserve to ride every single coaster and sip every Butterbeer without restrictions, this pass has <strong>zero expiration date</strong>. Whenever you, Peter, and the kids are ready after May 2027, pick your date and send us an Owl Post—the whole day is on us.
@@ -128,9 +135,11 @@
           <input type="date" id="tripDateInput" min="2027-01-01" aria-label="Target trip date" />
           <button id="saveDateBtn" class="gold-btn" type="button">Set Date</button>
         </div>
-        <div class="action-row">
-          <a id="owlSmsBtn" class="emerald-btn" href="#">Send Owl Post (Text Ryan &amp; Lee)</a>
+        <div class="action-row action-grid">
+          <a id="owlSmsBtn" class="emerald-btn" href="#">💬 Text Lee (Owl Post)</a>
+          <a id="owlEmailBtn" class="silver-btn" href="#">✉️ Email Lee</a>
         </div>
+        <button id="copyOwlBtn" class="copy-btn" type="button">📋 Copy Owl Post Message</button>
       </div>
     </div>
 
@@ -152,7 +161,7 @@
           </li>
           <li class="guide-item" data-cat="thrill">
             <strong>Harry Potter and the Escape from Gringotts</strong>
-            <span>Universal Studios • 3D coaster inside Gringotts Bank with fire-breathing dragon outside.</span>
+            <span>Universal Studios • 3D coaster inside Gringotts Bank—watch the Ukrainian Ironbelly dragon breathe real fire roughly every 10 minutes outside!</span>
           </li>
           <li class="guide-item" data-cat="thrill">
             <strong>Harry Potter and the Forbidden Journey</strong>
@@ -160,15 +169,19 @@
           </li>
           <li class="guide-item" data-cat="allages">
             <strong>The Hogwarts Express (Both Ways!)</strong>
-            <span>Connects King’s Cross &amp; Hogsmeade—each direction tells a different story.</span>
+            <span>Connects King’s Cross &amp; Hogsmeade—each direction tells a different story, and don’t miss the Platform 9¾ brick-wall illusion in the queue.</span>
           </li>
           <li class="guide-item" data-cat="allages">
             <strong>Ollivanders &amp; Interactive Wand Spots</strong>
-            <span>Cast spells at shop windows in Diagon Alley &amp; Hogsmeade with your family wands.</span>
+            <span>Cast spells at shop windows in Diagon Alley &amp; Hogsmeade (tip: Diagon Alley has two ceremony rooms for shorter waits).</span>
           </li>
           <li class="guide-item" data-cat="allages">
             <strong>Flight of the Hippogriff</strong>
             <span>Gentle outdoor family coaster—great bridge ride for younger kids.</span>
+          </li>
+          <li class="guide-item" data-cat="chill">
+            <strong>Knockturn Alley &amp; Borgin and Burkes</strong>
+            <span>Hidden dark-arts alley off Diagon Alley—cool, air-conditioned, and mandatory for a proud Slytherin!</span>
           </li>
           <li class="guide-item" data-cat="chill">
             <strong>Three Broomsticks &amp; Leaky Cauldron</strong>
@@ -188,10 +201,10 @@
         <h2>Family Spellbook</h2>
         <p class="subcopy">Tap a spell to cast wand sparks while waiting in park queues.</p>
         <div class="spell-grid">
-          <button class="spell-btn" data-spell="lumos" type="button">✨ Lumos<small>Golden Starlight</small></button>
-          <button class="spell-btn" data-spell="serpensortia" type="button">🐍 Serpensortia<small>Slytherin Emerald</small></button>
-          <button class="spell-btn" data-spell="expecto" type="button">🦌 Expecto Patronum<small>Silver Mist</small></button>
-          <button class="spell-btn" data-spell="incendio" type="button">🔥 Incendio<small>Dragon Ember</small></button>
+          <button class="spell-btn" data-spell="lumos" data-name="✨ Lumos" type="button">✨ Lumos<small>Golden Starlight</small></button>
+          <button class="spell-btn" data-spell="serpensortia" data-name="🐍 Serpensortia" type="button">🐍 Serpensortia<small>Slytherin Emerald</small></button>
+          <button class="spell-btn" data-spell="expecto" data-name="🦌 Expecto Patronum" type="button">🦌 Expecto Patronum<small>Silver Mist</small></button>
+          <button class="spell-btn" data-spell="incendio" data-name="🔥 Incendio" type="button">🔥 Incendio<small>Dragon Ember</small></button>
         </div>
         <p id="spellStatus" class="spell-status">Tap any spell above to cast!</p>
       </div>

@@ -12,6 +12,38 @@ const tripDateInput = document.getElementById('tripDateInput');
 const saveDateBtn = document.getElementById('saveDateBtn');
 const countdownBadge = document.getElementById('countdownBadge');
 const owlSmsBtn = document.getElementById('owlSmsBtn');
+const owlEmailBtn = document.getElementById('owlEmailBtn');
+const copyOwlBtn = document.getElementById('copyOwlBtn');
+
+const LEE_PHONE = '+14077708771';
+const LEE_EMAIL = 'lee.n.doan@gmail.com';
+
+// --- WEB AUDIO API MAGICAL CHIME ---
+let audioCtx = null;
+function playLumosChime(freqA = 784, freqB = 1174.66) {
+  try {
+    const Ctx = window.AudioContext || window.webkitAudioContext;
+    if (!Ctx) return;
+    if (!audioCtx) audioCtx = new Ctx();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    [freqA, freqB].forEach((freq, idx) => {
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      const start = audioCtx.currentTime + idx * 0.09;
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, start);
+      gain.gain.setValueAtTime(0.001, start);
+      gain.gain.exponentialRampToValueAtTime(0.08, start + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.55);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(start);
+      osc.stop(start + 0.58);
+    });
+  } catch (_) {
+    // Audio optional
+  }
+}
 
 // --- CANVAS SPARK PARTICLES ---
 const canvas = document.getElementById('sparkCanvas');
@@ -74,6 +106,7 @@ async function openEnvelope(e) {
   envelope.classList.add('opened');
 
   if (navigator.vibrate) navigator.vibrate([25, 20, 45]);
+  playLumosChime(784, 1174.66);
   const rect = envelope.getBoundingClientRect();
   spawnSparks(rect.left + rect.width / 2, rect.top + rect.height / 2, 'lumos', 48);
 
@@ -143,18 +176,34 @@ function enableGyro() {
 }
 
 // --- DATE PICKER, COUNTDOWN & OWL POST ---
+let currentOwlMessage = '';
+
 function updateDateUI(dateStr) {
   if (!dateStr) {
     countdownBadge.textContent = 'Flexible • Summer 2027+';
-    owlSmsBtn.href = 'sms:?&body=' + encodeURIComponent('Owl Post from Marissa & Peter! We are ready to pick our Wizarding World of Harry Potter date!');
-    return;
+    currentOwlMessage = 'Owl Post from Marissa & Peter! We are ready to pick our Wizarding World of Harry Potter date!';
+  } else {
+    const target = new Date(`${dateStr}T09:00:00`);
+    const diffDays = Math.ceil((target - new Date()) / (1000 * 60 * 60 * 24));
+    countdownBadge.textContent = diffDays > 0 ? `${diffDays} days away` : 'Trip Day!';
+    currentOwlMessage = `Owl Post from Marissa & Peter! We picked ${dateStr} for our Wizarding World of Harry Potter family day!`;
   }
-  const target = new Date(`${dateStr}T09:00:00`);
-  const diffDays = Math.ceil((target - new Date()) / (1000 * 60 * 60 * 24));
-  countdownBadge.textContent = diffDays > 0 ? `${diffDays} days away` : 'Trip Day!';
-  const msg = `Owl Post from Marissa & Peter! We picked ${dateStr} for our Wizarding World of Harry Potter family day!`;
-  owlSmsBtn.href = 'sms:?&body=' + encodeURIComponent(msg);
+
+  const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
+  const smsSep = isIOS ? '&body=' : '?body=';
+  owlSmsBtn.href = `sms:${LEE_PHONE}${smsSep}${encodeURIComponent(currentOwlMessage)}`;
+  owlEmailBtn.href = `mailto:${LEE_EMAIL}?subject=${encodeURIComponent('Owl Post: Wizarding World Family Date!')}&body=${encodeURIComponent(currentOwlMessage)}`;
 }
+
+copyOwlBtn.addEventListener('click', async () => {
+  try {
+    await navigator.clipboard.writeText(currentOwlMessage);
+    copyOwlBtn.textContent = '✅ Copied! Ready to paste in Messages';
+    setTimeout(() => { copyOwlBtn.textContent = '📋 Copy Owl Post Message'; }, 2400);
+  } catch (_) {
+    copyOwlBtn.textContent = currentOwlMessage;
+  }
+});
 
 saveDateBtn.addEventListener('click', () => {
   const val = tripDateInput.value;
@@ -192,7 +241,9 @@ document.querySelectorAll('.spell-btn').forEach((btn) => {
   btn.addEventListener('click', () => {
     const r = btn.getBoundingClientRect();
     spawnSparks(r.left + r.width / 2, r.top + r.height / 2, btn.dataset.spell, 42);
-    spellStatus.textContent = `Cast ${btn.textContent.split('\n')[0]}!`;
+    if (navigator.vibrate) navigator.vibrate(25);
+    playLumosChime(880, 1318.51);
+    spellStatus.textContent = `Cast ${btn.dataset.name}!`;
   });
 });
 
