@@ -4,7 +4,7 @@ A mobile-first Progressive Web App (PWA) built for **Marissa, Peter & Family** a
 
 ## Features
 - **Stage 1:** Tactile Owl-Post parchment envelope & Slytherin wax seal reveal with wand-spark particles.
-- **Stage 2:** 3D tilt-reactive Emerald & Gold VIP Pass (supports mobile gyroscope + touch) that flips to reveal Ryan & Lee's personal Christmas letter.
+- **Stage 2:** 3D tilt-reactive Emerald & Gold Park Tickets Pass (supports mobile gyroscope + touch) that flips to reveal Ryan & Lee's personal Christmas letter.
 - **Stage 3 (Offline PWA Companion):**
   - Post-May 2027 trip date picker & live countdown
   - One-tap **Send Owl Post** SMS/text launcher
