@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Owl Post — Special Delivery for Marissa &amp; Family</title>
+  <meta name="description" content="A Christmas 2026 Wizarding World of Harry Potter keepsake voucher for Marissa, Peter &amp; Family." />
+  <meta name="theme-color" content="#040E0B" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Hogwarts Pass" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="icon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,600&family=Pinyon+Script&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <canvas id="sparkCanvas" aria-hidden="true"></canvas>
+
+  <!-- STAGE 1: THE SEALED OWL-POST ENVELOPE -->
+  <main id="stage-envelope" class="stage active" aria-label="Sealed Hogwarts Envelope">
+    <div class="ambient-glow"></div>
+    <p class="eyebrow">OWL POST • CHRISTMAS 2026</p>
+
+    <div class="envelope-wrap" id="envelopeTrigger" role="button" tabindex="0" aria-label="Tap to break the wax seal and open your Hogwarts letter">
+      <div class="envelope" id="envelope">
+        <div class="env-back"></div>
+        <div class="env-letter-peek">
+          <span>HOGWARTS EXPRESS</span>
+        </div>
+        <div class="env-front">
+          <div class="env-address">
+            <span class="script-name">Marissa, Peter &amp; Family</span>
+            <span class="address-sub">Tampa Bay, Florida • By Owl Post</span>
+          </div>
+        </div>
+        <div class="env-flap"></div>
+        <div class="wax-seal" id="waxSeal">
+          <div class="wax-inner">S</div>
+        </div>
+      </div>
+    </div>
+
+    <p class="prompt-hint" id="sealHint">Tap the wax seal to cast <em>Lumos</em> &amp; open</p>
+  </main>
+
+  <!-- STAGE 2 & 3: THE 3D SLYTHERIN VIP PASS & COMPANION -->
+  <section id="stage-companion" class="stage" aria-label="Wizarding World Family Pass">
+    <header class="top-bar">
+      <div class="brand-chip">SLYTHERIN VAULT PASS • EST. DEC 2026</div>
+      <button id="replayBtn" class="ghost-btn" type="button" title="Replay Envelope">Replay Seal</button>
+    </header>
+
+    <!-- TAB 1: THE 3D GOLDEN TICKET -->
+    <div id="tab-ticket" class="tab-panel active">
+      <div class="card-scene">
+        <div class="ticket-card" id="ticketCard" role="button" tabindex="0" aria-label="3D Wizarding World Ticket. Tap to flip for your personal letter.">
+          <!-- FRONT: EMERALD & GOLD FOIL PASS -->
+          <div class="card-face card-front">
+            <div class="foil-glare"></div>
+            <div class="card-border">
+              <div class="card-header">
+                <span class="crest-badge">🐍 SLYTHERIN EDITION</span>
+                <span class="pass-no">NO. 2026-1225</span>
+              </div>
+
+              <div class="card-title-block">
+                <p class="card-kicker">ADMIT ONE FAMILY • UNIVERSAL ORLANDO</p>
+                <h1>The Wizarding World<br />of Harry Potter</h1>
+                <p class="recipient-line">Marissa, Peter &amp; Crew</p>
+              </div>
+
+              <div class="perforation"></div>
+
+              <div class="card-details">
+                <div class="detail-row">
+                  <span class="label">EXPERIENCE</span>
+                  <span class="value">1-Day, 2-Park “Park-to-Park”</span>
+                </div>
+                <div class="detail-row">
+                  <span class="label">INCLUDES</span>
+                  <span class="value">Diagon Alley • Hogsmeade • Hogwarts Express</span>
+                </div>
+                <div class="detail-row">
+                  <span class="label">BONUS MAGIC</span>
+                  <span class="value">2 Interactive Wands &amp; Butterbeer Lunch</span>
+                </div>
+                <div class="detail-row">
+                  <span class="label">VALIDITY</span>
+                  <span class="value gold-text">Any Date You Choose (Summer 2027+)</span>
+                </div>
+              </div>
+
+              <div class="card-footer">
+                <span>FROM RYAN &amp; LEE — WITH LOVE</span>
+                <span class="flip-cue">Tap card to read letter ↻</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- BACK: PERSONAL CHRISTMAS LETTER -->
+          <div class="card-face card-back">
+            <div class="parchment-sheet">
+              <p class="letter-heading">MERRY CHRISTMAS, MARISSA &amp; FAMILY</p>
+              <p class="letter-body">
+                Thank you from the bottom of our hearts for carrying our baby boy and giving our family the greatest gift imaginable.
+              </p>
+              <p class="letter-body">
+                Since you deserve to ride every single coaster and sip every Butterbeer without restrictions, this pass has <strong>zero expiration date</strong>. Whenever you, Peter, and the kids are ready after May 2027, pick your date and send us an Owl Post—the whole day is on us.
+              </p>
+              <p class="letter-sign">With endless gratitude,<br /><span class="script-sig">Ryan &amp; Lee</span></p>
+              <span class="flip-cue dark">Tap card to flip back ↻</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- COUNTDOWN & CLAIM DATE -->
+      <div class="glass-panel">
+        <div class="panel-header">
+          <h2>Your Family Trip Date</h2>
+          <span id="countdownBadge" class="countdown-pill">Flexible • Summer 2027+</span>
+        </div>
+        <div class="date-row">
+          <input type="date" id="tripDateInput" min="2027-01-01" aria-label="Target trip date" />
+          <button id="saveDateBtn" class="gold-btn" type="button">Set Date</button>
+        </div>
+        <div class="action-row">
+          <a id="owlSmsBtn" class="emerald-btn" href="#">Send Owl Post (Text Ryan &amp; Lee)</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 2: FAMILY PARK GUIDE -->
+    <div id="tab-guide" class="tab-panel">
+      <div class="glass-panel">
+        <h2>Wizarding World Crew Guide</h2>
+        <p class="subcopy">Tailored for Marissa, Peter, the 12-year-old thrill seekers, and the younger crew.</p>
+        <div class="filter-chips" role="tablist">
+          <button class="chip active" data-filter="all" type="button">All</button>
+          <button class="chip" data-filter="thrill" type="button">12yo Thrills</button>
+          <button class="chip" data-filter="allages" type="button">All Ages</button>
+          <button class="chip" data-filter="chill" type="button">Snacks &amp; AC</button>
+        </div>
+        <ul class="guide-list" id="guideList">
+          <li class="guide-item" data-cat="thrill">
+            <strong>Hagrid’s Magical Creatures Motorbike Adventure</strong>
+            <span>Islands of Adventure • Must-do coaster (note: Express Pass does not apply, so hit early or late!)</span>
+          </li>
+          <li class="guide-item" data-cat="thrill">
+            <strong>Harry Potter and the Escape from Gringotts</strong>
+            <span>Universal Studios • 3D coaster inside Gringotts Bank with fire-breathing dragon outside.</span>
+          </li>
+          <li class="guide-item" data-cat="thrill">
+            <strong>Harry Potter and the Forbidden Journey</strong>
+            <span>Islands of Adventure • Soaring simulator inside Hogwarts Castle.</span>
+          </li>
+          <li class="guide-item" data-cat="allages">
+            <strong>The Hogwarts Express (Both Ways!)</strong>
+            <span>Connects King’s Cross &amp; Hogsmeade—each direction tells a different story.</span>
+          </li>
+          <li class="guide-item" data-cat="allages">
+            <strong>Ollivanders &amp; Interactive Wand Spots</strong>
+            <span>Cast spells at shop windows in Diagon Alley &amp; Hogsmeade with your family wands.</span>
+          </li>
+          <li class="guide-item" data-cat="allages">
+            <strong>Flight of the Hippogriff</strong>
+            <span>Gentle outdoor family coaster—great bridge ride for younger kids.</span>
+          </li>
+          <li class="guide-item" data-cat="chill">
+            <strong>Three Broomsticks &amp; Leaky Cauldron</strong>
+            <span>Air-conditioned sit-down lunch, fish &amp; chips, shepherd’s pie, and Frozen/Hot Butterbeer.</span>
+          </li>
+          <li class="guide-item" data-cat="chill">
+            <strong>Florean Fortescue’s Ice-Cream Parlour</strong>
+            <span>Diagon Alley • Butterbeer soft-serve &amp; Clotted Cream scoops in the shade.</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- TAB 3: KID-FRIENDLY SPELLBOOK -->
+    <div id="tab-spells" class="tab-panel">
+      <div class="glass-panel center-text">
+        <h2>Family Spellbook</h2>
+        <p class="subcopy">Tap a spell to cast wand sparks while waiting in park queues.</p>
+        <div class="spell-grid">
+          <button class="spell-btn" data-spell="lumos" type="button">✨ Lumos<small>Golden Starlight</small></button>
+          <button class="spell-btn" data-spell="serpensortia" type="button">🐍 Serpensortia<small>Slytherin Emerald</small></button>
+          <button class="spell-btn" data-spell="expecto" type="button">🦌 Expecto Patronum<small>Silver Mist</small></button>
+          <button class="spell-btn" data-spell="incendio" type="button">🔥 Incendio<small>Dragon Ember</small></button>
+        </div>
+        <p id="spellStatus" class="spell-status">Tap any spell above to cast!</p>
+      </div>
+    </div>
+
+    <!-- BOTTOM NAVIGATION -->
+    <nav class="bottom-nav" aria-label="Companion Navigation">
+      <button class="nav-item active" data-tab="tab-ticket" type="button">🎫 Ticket</button>
+      <button class="nav-item" data-tab="tab-guide" type="button">🗺️ Park Guide</button>
+      <button class="nav-item" data-tab="tab-spells" type="button">🪄 Spellbook</button>
+    </nav>
+  </section>
+
+  <script src="app.js"></script>
+</body>
+</html>
