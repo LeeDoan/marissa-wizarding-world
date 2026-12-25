@@ -1,18 +1,21 @@
-const CACHE_NAME = 'hogwarts-pass-v31';
+const CACHE_NAME = 'hogwarts-pass-v32';
 const ASSETS = [
   './',
   './index.html',
-  './styles.css?v=31',
-  './app.js?v=31',
+  './styles.css?v=32',
+  './app.js?v=32',
   './manifest.json',
   './icon.svg',
   './apple-touch-icon.png',
   './assets/hogwarts-bg.jpg',
   './assets/doan-crest.jpg',
   './assets/slytherin-crest.jpg',
-  './assets/daily-prophet-family.jpg',
-  './assets/daily-prophet-trevor.jpg',
-  './assets/daily-prophet-all6.jpg'
+  './assets/portrait-greathall-all6.jpg',
+  './assets/portrait-platform.jpg',
+  './assets/portrait-broomsticks.jpg',
+  './assets/portrait-quidditch.jpg',
+  './assets/portrait-ollivanders.jpg',
+  './assets/portrait-honeydukes.jpg'
 ];
 
 self.addEventListener('install', (event) => {

@@ -170,6 +170,7 @@ function animateParticles() {
 
 // --- SWIPEABLE + AUTO-SCROLLING WIZARDING PORTRAIT CAROUSEL ---
 const portraitStage = document.getElementById('portraitStage');
+const portraitCaption = document.getElementById('portraitCaption');
 const slides = document.querySelectorAll('.portrait-slide');
 const portraitDots = document.querySelectorAll('.portrait-dot');
 let slideIdx = 0;
@@ -185,6 +186,9 @@ function showSlide(nextIdx) {
   }
   slideIdx = target;
   slides[slideIdx].classList.add('active');
+  if (portraitCaption && slides[slideIdx].dataset.caption) {
+    portraitCaption.textContent = slides[slideIdx].dataset.caption;
+  }
   if (portraitDots[slideIdx]) {
     portraitDots[slideIdx].classList.add('active');
     portraitDots[slideIdx].setAttribute('aria-selected', 'true');

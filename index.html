@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,600&family=Fredoka:wght@500;600;700&family=Pinyon+Script&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=31" />
+  <link rel="stylesheet" href="styles.css?v=32" />
 </head>
 <body>
   <canvas id="sparkCanvas" aria-hidden="true"></canvas>
@@ -277,17 +277,23 @@
           <div class="scroll-inner-frame" aria-hidden="true"></div>
 
           <figure class="portrait-frame" aria-label="Hogwarts Family Portrait Slideshow" aria-roledescription="carousel">
-            <div class="portrait-stage" id="portraitStage" tabindex="0" aria-label="Swipe left or right to browse family portraits">
-              <img src="assets/daily-prophet-family.jpg" alt="Marissa, Peter, McKynlee, Bryan, and Nicholas in Slytherin sweaters at Hogwarts" class="portrait-slide active" draggable="false" />
-              <img src="assets/daily-prophet-trevor.jpg" alt="Marissa, Trevor, McKynlee, and Bryan in Slytherin sweaters in the Great Hall" class="portrait-slide" draggable="false" />
-              <img src="assets/daily-prophet-all6.jpg" alt="Marissa, Peter, Trevor, Nicholas, McKynlee, and Bryan in Slytherin Christmas sweaters at Hogwarts" class="portrait-slide" draggable="false" />
+            <div class="portrait-stage" id="portraitStage" tabindex="0" aria-label="Swipe left or right to browse 6 family portraits">
+              <img src="assets/portrait-greathall-all6.jpg" data-caption="THE GREAT HALL • CHRISTMAS 2026" alt="Marissa, Peter, Trevor, McKynlee, Bryan, and Nicholas in Slytherin Christmas sweaters in the Hogwarts Great Hall" class="portrait-slide active" draggable="false" />
+              <img src="assets/portrait-platform.jpg" data-caption="PLATFORM 9¾ • HOGWARTS EXPRESS" alt="The whole family in Hogwarts robes at Platform 9¾ beside the Hogwarts Express with a snowy owl" class="portrait-slide" draggable="false" />
+              <img src="assets/portrait-broomsticks.jpg" data-caption="THE THREE BROOMSTICKS • BUTTERBEER" alt="Marissa and Peter toasting frothy Butterbeers inside The Three Broomsticks" class="portrait-slide" draggable="false" />
+              <img src="assets/portrait-quidditch.jpg" data-caption="SLYTHERIN QUIDDITCH SEEKER" alt="Trevor in Slytherin Quidditch robes holding a broomstick with a glowing Golden Snitch" class="portrait-slide" draggable="false" />
+              <img src="assets/portrait-ollivanders.jpg" data-caption="OLLIVANDERS WAND SHOP" alt="McKynlee and Bryan casting magical sparks with their wands inside Ollivanders" class="portrait-slide" draggable="false" />
+              <img src="assets/portrait-honeydukes.jpg" data-caption="HONEYDUKES SWEETSHOP • HOGSMEADE" alt="Bryan and Nicholas smiling outside snowy Honeydukes with a Chocolate Frog and jar of sweets" class="portrait-slide" draggable="false" />
             </div>
             <div class="portrait-controls">
-              <figcaption class="portrait-caption">THE ZAZALIARIS FAMILY • 2026</figcaption>
+              <figcaption class="portrait-caption" id="portraitCaption">THE GREAT HALL • CHRISTMAS 2026</figcaption>
               <div class="portrait-dots" id="portraitDots" role="tablist" aria-label="Select family portrait">
-                <button class="portrait-dot active" type="button" role="tab" aria-selected="true" aria-label="Portrait 1 of 3"></button>
-                <button class="portrait-dot" type="button" role="tab" aria-selected="false" aria-label="Portrait 2 of 3"></button>
-                <button class="portrait-dot" type="button" role="tab" aria-selected="false" aria-label="Portrait 3 of 3"></button>
+                <button class="portrait-dot active" type="button" role="tab" aria-selected="true" aria-label="Portrait 1 of 6: The Great Hall"></button>
+                <button class="portrait-dot" type="button" role="tab" aria-selected="false" aria-label="Portrait 2 of 6: Platform 9¾"></button>
+                <button class="portrait-dot" type="button" role="tab" aria-selected="false" aria-label="Portrait 3 of 6: The Three Broomsticks"></button>
+                <button class="portrait-dot" type="button" role="tab" aria-selected="false" aria-label="Portrait 4 of 6: Quidditch Pitch"></button>
+                <button class="portrait-dot" type="button" role="tab" aria-selected="false" aria-label="Portrait 5 of 6: Ollivanders"></button>
+                <button class="portrait-dot" type="button" role="tab" aria-selected="false" aria-label="Portrait 6 of 6: Honeydukes"></button>
               </div>
             </div>
           </figure>
@@ -478,6 +484,6 @@
     </div>
   </section>
 
-  <script src="app.js?v=31"></script>
+  <script src="app.js?v=32"></script>
 </body>
 </html>
