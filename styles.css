@@ -13,6 +13,28 @@
   --ry: 0deg;
   --glare-x: 50%;
   --glare-y: 50%;
+
+  /* Unified Apple HIG + Material Design 3 Tokens */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.5rem;
+  --text-2xl: 1.875rem;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+
+  --touch-min: 44px;
 }
 
 * {
@@ -48,7 +70,7 @@ html, body {
   max-width: 100vw;
   overflow-x: hidden;
   min-height: 100dvh;
-  padding: max(20px, env(safe-area-inset-top)) 16px max(34px, env(safe-area-inset-bottom));
+  padding: max(var(--space-6), env(safe-area-inset-top)) var(--space-4) max(var(--space-8), env(safe-area-inset-bottom));
 }
 
 .stage.active {
@@ -110,23 +132,23 @@ html, body {
   z-index: 2;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 8px 16px;
-  margin-bottom: 58px;
-  border-radius: 999px;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-4);
+  margin-bottom: calc(var(--space-8) * 2);
+  border-radius: var(--radius-pill);
   background: rgba(15, 45, 35, 0.9);
   border: 2.5px solid #ffd166;
   box-shadow: 0 4px 0 #1b3d2f, 0 10px 22px rgba(0, 0, 0, 0.35);
   font-family: 'Fredoka', sans-serif;
   font-weight: 600;
-  font-size: 0.82rem;
+  font-size: var(--text-xs);
   letter-spacing: 0.1em;
   color: #fff3c4;
 }
 
 .pill-dot {
-  width: 8px;
-  height: 8px;
+  width: var(--space-2);
+  height: var(--space-2);
   border-radius: 50%;
   background: #ffd166;
   box-shadow: 0 0 8px #ffd166;
@@ -145,7 +167,7 @@ html, body {
 .cute-owl {
   position: absolute;
   top: -66px;
-  left: 12px;
+  left: var(--space-3);
   z-index: 6;
   pointer-events: none;
   filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.35));
@@ -168,7 +190,7 @@ html, body {
   height: 218px;
   background: linear-gradient(155deg, #f7e9c6, #e5cb94);
   border: 3px solid #2a1b10;
-  border-radius: 18px;
+  border-radius: var(--radius-lg);
   box-shadow: 0 10px 0 #8a6c3e, 0 24px 48px rgba(0, 0, 0, 0.55);
   transition: transform 0.22s ease, box-shadow 0.22s ease;
 }
@@ -185,17 +207,17 @@ html, body {
 
 .env-letter-peek {
   position: absolute;
-  inset: 14px;
+  inset: var(--space-3);
   background: #fffaf0;
   border: 2px solid #2a1b10;
-  border-radius: 10px;
+  border-radius: var(--radius-sm);
   display: flex;
   align-items: flex-start;
   justify-content: center;
-  padding-top: 14px;
+  padding-top: var(--space-3);
   font-family: 'Fredoka', sans-serif;
   font-weight: 700;
-  font-size: 0.78rem;
+  font-size: var(--text-xs);
   letter-spacing: 0.14em;
   color: var(--emerald);
   transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.2s;
@@ -206,27 +228,27 @@ html, body {
   position: absolute;
   inset: 0;
   background: linear-gradient(170deg, #faefd2 0%, #e7cf9b 100%);
-  border-radius: 14px;
+  border-radius: var(--radius-md);
   z-index: 2;
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  padding: 16px 20px;
+  padding: var(--space-4) var(--space-6);
   clip-path: polygon(0 0, 50% 42%, 100% 0, 100% 100%, 0 100%);
 }
 
 .env-stitch {
   position: absolute;
-  inset: 8px;
+  inset: var(--space-2);
   border: 2px dashed rgba(94, 65, 34, 0.28);
-  border-radius: 10px;
+  border-radius: var(--radius-sm);
   pointer-events: none;
 }
 
 .owl-postmark {
   position: absolute;
-  top: 14px;
-  right: 14px;
+  top: calc(var(--space-8) + var(--space-4));
+  right: var(--space-4);
   width: 54px;
   height: 54px;
   border-radius: 50%;
@@ -244,14 +266,18 @@ html, body {
 }
 
 .owl-postmark span {
-  font-size: 0.5rem;
+  font-size: var(--text-xs);
+  transform: scale(0.68);
   letter-spacing: 0.06em;
+  white-space: nowrap;
 }
 
 .owl-postmark small {
-  font-size: 0.42rem;
+  font-size: var(--text-xs);
+  transform: scale(0.58);
   font-weight: 600;
   letter-spacing: 0.04em;
+  white-space: nowrap;
 }
 
 .env-address {
@@ -263,7 +289,7 @@ html, body {
 .script-name {
   display: block;
   font-family: 'Pinyon Script', cursive;
-  font-size: 2rem;
+  font-size: var(--text-2xl);
   color: #164e2c;
   line-height: 1.05;
 }
@@ -272,10 +298,10 @@ html, body {
   display: block;
   font-family: 'Fredoka', sans-serif;
   font-weight: 500;
-  font-size: 0.78rem;
+  font-size: var(--text-xs);
   color: #5c4328;
   letter-spacing: 0.02em;
-  margin-top: 3px;
+  margin-top: var(--space-1);
 }
 
 .env-flap {
@@ -332,15 +358,19 @@ html, body {
 }
 
 .tap-cta-pill {
-  margin-top: 30px;
-  padding: 12px 24px;
-  border-radius: 999px;
+  margin-top: var(--space-8);
+  padding: var(--space-3) var(--space-6);
+  min-height: var(--touch-min);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-pill);
   background: linear-gradient(180deg, #ffe27a 0%, #f4b942 100%);
   border: 3px solid #2a1b10;
   box-shadow: 0 6px 0 #9c6d19, 0 14px 28px rgba(0, 0, 0, 0.4);
   font-family: 'Fredoka', sans-serif;
   font-weight: 700;
-  font-size: 0.96rem;
+  font-size: var(--text-base);
   letter-spacing: 0.02em;
   color: #2a1b10;
   transition: transform 0.16s ease, box-shadow 0.16s ease;
@@ -354,7 +384,7 @@ html, body {
 /* STAGE 2: BIG LETTER + FAMILY PORTRAIT SLIDESHOW */
 #stage-letter.active {
   justify-content: flex-start;
-  padding-top: max(22px, env(safe-area-inset-top));
+  padding-top: max(var(--space-6), env(safe-area-inset-top));
 }
 
 .big-parchment {
@@ -363,23 +393,23 @@ html, body {
   background: linear-gradient(160deg, var(--parchment), var(--parchment-dark));
   color: var(--ink);
   border: 2px solid var(--gold-1);
-  border-radius: 14px;
-  padding: 22px 20px;
+  border-radius: var(--radius-lg);
+  padding: var(--space-6) var(--space-4);
   box-shadow: 0 26px 64px rgba(0, 0, 0, 0.72);
   display: flex;
   flex-direction: column;
-  gap: 13px;
+  gap: var(--space-3);
 }
 
 .hogwarts-letterhead {
   text-align: center;
   border-bottom: 1px solid rgba(26, 71, 42, 0.28);
-  padding-bottom: 8px;
+  padding-bottom: var(--space-2);
 }
 
 .letter-school {
   font-family: 'Cinzel', serif;
-  font-size: 0.78rem;
+  font-size: var(--text-xs);
   font-weight: 700;
   letter-spacing: 0.08em;
   color: var(--emerald);
@@ -389,14 +419,14 @@ html, body {
 .letter-motto {
   font-family: 'Cormorant Garamond', serif;
   font-style: italic;
-  font-size: 0.78rem;
+  font-size: var(--text-xs);
   color: #5c4527;
-  margin: 2px 0 4px;
+  margin: var(--space-1) 0;
 }
 
 .letter-headmasters {
   font-family: 'Cormorant Garamond', serif;
-  font-size: 0.82rem;
+  font-size: var(--text-sm);
   font-weight: 600;
   color: var(--emerald);
   margin: 0;
@@ -411,18 +441,18 @@ html, body {
 
 .big-letter-body {
   font-family: 'Cormorant Garamond', serif;
-  font-size: 1.18rem;
+  font-size: var(--text-lg);
   line-height: 1.48;
   margin: 0;
 }
 
 /* PORTRAIT SLIDESHOW INSIDE LETTER */
 .portrait-frame {
-  margin: 4px 0;
+  margin: var(--space-1) 0;
   background: #23180b;
   border: 2px solid var(--gold-1);
-  border-radius: 8px;
-  padding: 6px 6px 4px;
+  border-radius: var(--radius-sm);
+  padding: var(--space-2) var(--space-2) var(--space-1);
   box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
 }
 
@@ -431,7 +461,7 @@ html, body {
   width: 100%;
   aspect-ratio: 4 / 3;
   overflow: hidden;
-  border-radius: 4px;
+  border-radius: var(--radius-sm);
 }
 
 .portrait-slide {
@@ -457,35 +487,36 @@ html, body {
 
 .portrait-caption {
   font-family: 'Cinzel', serif;
-  font-size: 0.62rem;
-  letter-spacing: 0.16em;
+  font-size: var(--text-xs);
+  letter-spacing: 0.14em;
   color: var(--gold-2);
   text-align: center;
-  padding: 5px 0 2px;
+  padding: var(--space-1) 0;
 }
 
 .big-letter-sign {
   font-family: 'Cormorant Garamond', serif;
-  font-size: 1.08rem;
-  margin: 2px 0 0;
+  font-size: var(--text-lg);
+  margin: var(--space-1) 0 0;
 }
 
 .script-sig {
   font-family: 'Pinyon Script', cursive;
-  font-size: 1.9rem;
+  font-size: var(--text-2xl);
   color: var(--emerald);
 }
 
 .reveal-gift-btn {
-  margin-top: 4px;
+  margin-top: var(--space-1);
   width: 100%;
+  min-height: var(--touch-min);
   background: linear-gradient(135deg, var(--emerald), var(--emerald-bright));
   color: var(--gold-2);
   border: 1.5px solid var(--gold-1);
-  border-radius: 10px;
-  padding: 13px 16px;
+  border-radius: var(--radius-md);
+  padding: var(--space-3) var(--space-4);
   font-family: 'Cinzel', serif;
-  font-size: 0.9rem;
+  font-size: var(--text-sm);
   font-weight: 700;
   letter-spacing: 0.08em;
   cursor: pointer;
@@ -502,26 +533,34 @@ html, body {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 14px;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
 }
 
 .brand-chip {
   font-family: 'Cinzel', serif;
-  font-size: 0.64rem;
-  letter-spacing: 0.14em;
+  font-size: var(--text-xs);
+  letter-spacing: 0.1em;
   color: var(--gold-2);
+  text-align: center;
 }
 
 .ghost-btn {
   background: transparent;
   border: 1px solid rgba(191, 149, 63, 0.45);
   color: var(--gold-2);
-  border-radius: 999px;
-  padding: 5px 11px;
+  border-radius: var(--radius-pill);
+  padding: var(--space-2) var(--space-3);
+  min-height: var(--touch-min);
+  min-width: var(--touch-min);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   font-family: 'Cinzel', serif;
-  font-size: 0.64rem;
+  font-size: var(--text-xs);
   letter-spacing: 0.06em;
   cursor: pointer;
+  white-space: nowrap;
 }
 
 .ticket-main {
@@ -529,7 +568,13 @@ html, body {
   max-width: 460px;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: var(--space-4);
+}
+
+.supporting-pane {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
 }
 
 /* 3D FOIL TICKET */
@@ -540,6 +585,7 @@ html, body {
 
 .ticket-card {
   position: relative;
+  display: grid;
   width: 100%;
   min-height: clamp(470px, 64dvh, 520px);
   transform-style: preserve-3d;
@@ -549,10 +595,9 @@ html, body {
 }
 
 .card-face {
-  position: absolute;
-  inset: 0;
+  grid-area: 1 / 1;
   backface-visibility: hidden;
-  border-radius: 16px;
+  border-radius: var(--radius-lg);
   overflow: hidden;
 }
 
@@ -560,7 +605,7 @@ html, body {
   background: linear-gradient(145deg, #0a3c29 0%, #041c13 55%, #020e09 100%);
   border: 1.5px solid rgba(191, 149, 63, 0.78);
   box-shadow: 0 24px 50px rgba(0, 0, 0, 0.68);
-  padding: 12px;
+  padding: var(--space-3);
 }
 
 .foil-glare {
@@ -574,28 +619,29 @@ html, body {
 .card-border {
   height: 100%;
   border: 1px solid rgba(252, 246, 186, 0.35);
-  border-radius: 10px;
-  padding: 16px;
+  border-radius: var(--radius-md);
+  padding: var(--space-4);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  gap: var(--space-2);
 }
 
 .card-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-2);
   font-family: 'Cinzel', serif;
-  font-size: 0.62rem;
-  letter-spacing: 0.1em;
+  font-size: var(--text-xs);
+  letter-spacing: 0.08em;
   color: var(--gold-2);
-  white-space: nowrap;
+  flex-wrap: wrap;
 }
 
 .card-title-block {
   text-align: center;
-  margin: 8px 0;
+  margin: var(--space-2) 0;
 }
 
 .ticket-crest-img {
@@ -605,28 +651,28 @@ html, body {
   object-fit: cover;
   border: 1.5px solid rgba(252, 246, 186, 0.75);
   box-shadow: 0 0 18px rgba(191, 149, 63, 0.35);
-  margin: 0 auto 8px;
+  margin: 0 auto var(--space-2);
   display: block;
 }
 
 .card-kicker {
   font-family: 'Cinzel', serif;
-  font-size: 0.64rem;
-  letter-spacing: 0.14em;
+  font-size: var(--text-xs);
+  letter-spacing: 0.12em;
   color: var(--silver);
-  margin: 0 0 6px;
+  margin: 0 0 var(--space-2);
 }
 
 .scratch-box {
   position: relative;
-  border-radius: 10px;
-  padding: 6px 8px;
+  border-radius: var(--radius-md);
+  padding: var(--space-2);
   overflow: hidden;
 }
 
 .card-title-block h1 {
   font-family: 'Cinzel', serif;
-  font-size: 1.4rem;
+  font-size: var(--text-xl);
   line-height: 1.2;
   margin: 0;
   background: linear-gradient(135deg, var(--gold-1), var(--gold-2), var(--gold-3));
@@ -637,9 +683,9 @@ html, body {
 
 .recipient-line {
   font-family: 'Pinyon Script', cursive;
-  font-size: 1.75rem;
+  font-size: var(--text-2xl);
   color: #f8fafc;
-  margin: 6px 0 0;
+  margin: var(--space-2) 0 0;
 }
 
 #scratchCanvas {
@@ -647,7 +693,7 @@ html, body {
   inset: 0;
   width: 100%;
   height: 100%;
-  border-radius: 10px;
+  border-radius: var(--radius-md);
   cursor: crosshair;
   touch-action: none;
   z-index: 3;
@@ -656,15 +702,19 @@ html, body {
 .scratch-fallback {
   position: relative;
   z-index: 4;
-  margin-top: 4px;
+  margin-top: var(--space-2);
   background: rgba(4, 14, 11, 0.78);
   border: 1px solid rgba(252, 246, 186, 0.5);
   color: var(--gold-2);
   font-family: 'Cinzel', serif;
-  font-size: 0.62rem;
+  font-size: var(--text-xs);
   letter-spacing: 0.06em;
-  padding: 4px 10px;
-  border-radius: 999px;
+  padding: var(--space-2) var(--space-3);
+  min-height: var(--touch-min);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-pill);
   cursor: pointer;
 }
 
@@ -676,7 +726,7 @@ html, body {
 .perforation {
   position: relative;
   border-top: 1px dashed rgba(203, 213, 225, 0.4);
-  margin: 10px 0;
+  margin: var(--space-3) 0;
 }
 
 .perforation::before,
@@ -697,20 +747,20 @@ html, body {
 .card-details {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--space-2);
 }
 
 .detail-row {
   display: flex;
   justify-content: space-between;
-  gap: 10px;
-  font-size: 0.76rem;
+  gap: var(--space-3);
+  font-size: var(--text-sm);
 }
 
 .detail-row .label {
   color: var(--silver);
   font-family: 'Cinzel', serif;
-  font-size: 0.62rem;
+  font-size: var(--text-xs);
   letter-spacing: 0.08em;
   flex-shrink: 0;
 }
@@ -728,53 +778,56 @@ html, body {
 .card-footer {
   text-align: center;
   font-family: 'Cinzel', serif;
-  font-size: 0.6rem;
-  letter-spacing: 0.14em;
+  font-size: var(--text-xs);
+  letter-spacing: 0.12em;
   color: var(--silver);
-  padding-top: 8px;
+  padding-top: var(--space-2);
 }
 
 /* STATIONERY ACTION PANEL (NO SAAS CHROME) */
 .stationery-panel {
   background: rgba(7, 24, 18, 0.85);
   border: 1px solid rgba(191, 149, 63, 0.55);
-  border-radius: 14px;
-  padding: 18px 16px;
+  border-radius: var(--radius-lg);
+  padding: var(--space-6) var(--space-4);
   text-align: center;
 }
 
 .stationery-panel h2 {
   font-family: 'Cinzel', serif;
-  font-size: 1rem;
+  font-size: var(--text-base);
   letter-spacing: 0.08em;
   color: var(--gold-2);
-  margin: 0 0 6px;
+  margin: 0 0 var(--space-2);
 }
 
 .panel-note {
   font-family: 'Cormorant Garamond', serif;
-  font-size: 1.05rem;
+  font-size: var(--text-lg);
   line-height: 1.38;
   color: #e2e8f0;
-  margin: 0 0 14px;
+  margin: 0 0 var(--space-4);
 }
 
 .action-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 10px;
-  margin-bottom: 10px;
+  gap: var(--space-3);
+  margin-bottom: var(--space-2);
 }
 
 .emerald-btn,
 .gold-outline-btn {
-  display: block;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   text-align: center;
   text-decoration: none;
-  border-radius: 10px;
-  padding: 11px 12px;
+  border-radius: var(--radius-md);
+  padding: var(--space-3);
+  min-height: var(--touch-min);
   font-family: 'Cinzel', serif;
-  font-size: 0.78rem;
+  font-size: var(--text-sm);
   font-weight: 700;
   letter-spacing: 0.06em;
   white-space: nowrap;
@@ -797,7 +850,12 @@ html, body {
   border: none;
   color: var(--silver);
   font-family: 'Cormorant Garamond', serif;
-  font-size: 0.96rem;
+  font-size: var(--text-base);
+  min-height: var(--touch-min);
+  padding: var(--space-2) var(--space-3);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   text-decoration: underline;
   text-underline-offset: 3px;
   cursor: pointer;
@@ -808,8 +866,8 @@ html, body {
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: 12px;
-  padding: 4px 0 8px;
+  gap: var(--space-3);
+  padding: var(--space-1) 0 var(--space-2);
 }
 
 .insert-link {
@@ -817,10 +875,14 @@ html, body {
   border: none;
   color: var(--gold-2);
   font-family: 'Cinzel', serif;
-  font-size: 0.74rem;
+  font-size: var(--text-xs);
   letter-spacing: 0.08em;
   cursor: pointer;
-  padding: 6px 4px;
+  padding: var(--space-2) var(--space-3);
+  min-height: var(--touch-min);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .insert-sep {
@@ -837,7 +899,7 @@ html, body {
   display: none;
   align-items: flex-end;
   justify-content: center;
-  padding: 16px 14px max(20px, env(safe-area-inset-bottom));
+  padding: var(--space-4) var(--space-4) max(var(--space-6), env(safe-area-inset-bottom));
   z-index: 60;
 }
 
@@ -854,8 +916,8 @@ html, body {
   position: relative;
   width: 100%;
   max-width: 460px;
-  border-radius: 16px;
-  padding: 20px 16px 18px;
+  border-radius: var(--radius-lg);
+  padding: var(--space-6) var(--space-4);
   max-height: 88dvh;
   overflow-y: auto;
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.8);
@@ -878,14 +940,16 @@ html, body {
   top: 0;
   float: right;
   z-index: 5;
-  width: 30px;
-  height: 30px;
+  width: var(--touch-min);
+  height: var(--touch-min);
   border-radius: 50%;
   background: rgba(4, 14, 11, 0.85);
   border: 1px solid rgba(252, 246, 186, 0.5);
   color: var(--gold-2);
-  font-size: 1.15rem;
+  font-size: var(--text-xl);
   line-height: 1;
+  display: grid;
+  place-items: center;
   cursor: pointer;
 }
 
@@ -898,41 +962,45 @@ html, body {
   height: auto;
   aspect-ratio: 16 / 9;
   object-fit: cover;
-  border-radius: 10px;
+  border-radius: var(--radius-md);
   border: 1.5px solid var(--gold-1);
-  margin-bottom: 12px;
+  margin-bottom: var(--space-3);
   display: block;
 }
 
 .parchment-h2 {
   font-family: 'Cinzel', serif;
-  font-size: 1.05rem;
+  font-size: var(--text-lg);
   color: var(--emerald);
   margin: 0;
 }
 
 .parchment-sub {
   font-family: 'Cormorant Garamond', serif;
-  font-size: 0.98rem;
+  font-size: var(--text-base);
   color: #4b3a24;
-  margin: 4px 0 12px;
+  margin: var(--space-1) 0 var(--space-3);
 }
 
 .filter-chips {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
-  margin-bottom: 12px;
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
 }
 
 .chip {
   background: rgba(26, 71, 42, 0.08);
   border: 1px solid rgba(26, 71, 42, 0.3);
   color: var(--emerald);
-  border-radius: 999px;
-  padding: 5px 11px;
+  border-radius: var(--radius-pill);
+  padding: var(--space-2) var(--space-3);
+  min-height: var(--touch-min);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   font-family: 'Cinzel', serif;
-  font-size: 0.66rem;
+  font-size: var(--text-xs);
   font-weight: 700;
   cursor: pointer;
 }
@@ -949,17 +1017,17 @@ html, body {
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 9px;
+  gap: var(--space-2);
 }
 
 .guide-item {
   background: rgba(255, 255, 255, 0.45);
   border-left: 3px solid var(--emerald);
-  padding: 9px 11px;
-  border-radius: 6px;
+  padding: var(--space-3);
+  border-radius: var(--radius-sm);
   display: flex;
   flex-direction: column;
-  gap: 3px;
+  gap: var(--space-1);
 }
 
 .guide-item.hidden {
@@ -968,13 +1036,13 @@ html, body {
 
 .guide-item strong {
   font-family: 'Cinzel', serif;
-  font-size: 0.78rem;
+  font-size: var(--text-sm);
   color: var(--emerald);
 }
 
 .guide-item span {
   font-family: 'Cormorant Garamond', serif;
-  font-size: 0.96rem;
+  font-size: var(--text-base);
   line-height: 1.32;
   color: var(--ink);
 }
@@ -983,50 +1051,81 @@ html, body {
 
 .vault-modal h2 {
   font-family: 'Cinzel', serif;
-  font-size: 1.05rem;
+  font-size: var(--text-lg);
   color: var(--gold-2);
   margin: 0;
 }
 
 .subcopy {
   font-family: 'Cormorant Garamond', serif;
-  font-size: 1rem;
+  font-size: var(--text-base);
   color: var(--silver);
-  margin: 6px 0 12px;
+  margin: var(--space-2) 0 var(--space-3);
 }
 
 .spell-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 10px;
-  margin: 14px 0;
+  gap: var(--space-3);
+  margin: var(--space-4) 0;
 }
 
 .spell-btn {
   background: rgba(26, 71, 42, 0.45);
   border: 1px solid rgba(191, 149, 63, 0.55);
   color: var(--gold-2);
-  border-radius: 10px;
-  padding: 13px 10px;
+  border-radius: var(--radius-md);
+  padding: var(--space-3);
+  min-height: var(--touch-min);
   font-family: 'Cinzel', serif;
-  font-size: 0.78rem;
+  font-size: var(--text-sm);
   font-weight: 700;
   cursor: pointer;
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
 }
 
 .spell-btn small {
   font-family: 'Cormorant Garamond', serif;
   font-weight: 400;
-  font-size: 0.85rem;
+  font-size: var(--text-sm);
   color: var(--silver);
 }
 
 .spell-status {
   font-family: 'Cormorant Garamond', serif;
-  font-size: 1rem;
+  font-size: var(--text-base);
   color: var(--gold-2);
-  margin: 6px 0 0;
+  margin: var(--space-2) 0 0;
+}
+
+/* M3 EXPANDED (≥ 840px): 2-PANE SUPPORTING PANE LAYOUT ON STAGE 3 */
+@media (min-width: 840px) {
+  .stage {
+    padding: max(var(--space-8), env(safe-area-inset-top)) var(--space-8) max(var(--space-8), env(safe-area-inset-bottom));
+  }
+
+  .top-bar {
+    max-width: 960px;
+    margin-bottom: var(--space-6);
+  }
+
+  .ticket-main {
+    max-width: 960px;
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: var(--space-6);
+    align-items: start;
+  }
+
+  .supporting-pane {
+    gap: var(--space-6);
+  }
+
+  .modal-backdrop {
+    align-items: center;
+  }
 }
