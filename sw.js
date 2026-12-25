@@ -1,4 +1,4 @@
-const CACHE_NAME = 'hogwarts-pass-v21';
+const CACHE_NAME = 'hogwarts-pass-v22';
 const ASSETS = [
   './',
   './index.html',
@@ -8,7 +8,6 @@ const ASSETS = [
   './icon.svg',
   './apple-touch-icon.png',
   './assets/slytherin-crest.jpg',
-  './assets/wizarding-map.jpg',
   './assets/daily-prophet-family.jpg',
   './assets/daily-prophet-trevor.jpg'
 ];
@@ -29,15 +28,23 @@ self.addEventListener('activate', (event) => {
   self.clients.claim();
 });
 
-// Network-first when online so updates appear immediately; offline falls back to cache
+// Network-first for GET requests; only cache valid responses; offline fallback for navigations
 self.addEventListener('fetch', (event) => {
+  if (event.request.method !== 'GET') return;
   event.respondWith(
     fetch(event.request)
       .then((res) => {
-        const copy = res.clone();
-        caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+        if (res && res.ok) {
+          const copy = res.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+        }
         return res;
       })
-      .catch(() => caches.match(event.request))
+      .catch(() =>
+        caches.match(event.request).then((cached) => {
+          if (cached) return cached;
+          if (event.request.mode === 'navigate') return caches.match('./index.html');
+        })
+      )
   );
 });

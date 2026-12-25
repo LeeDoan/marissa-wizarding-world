@@ -8,6 +8,7 @@ const ticketCard = document.getElementById('ticketCard');
 const replayBtn = document.getElementById('replayBtn');
 
 const owlSmsBtn = document.getElementById('owlSmsBtn');
+const snitchOrbit = document.getElementById('snitchOrbit');
 const goldenSnitch = document.getElementById('goldenSnitch');
 const snitchToast = document.getElementById('snitchToast');
 const openSortingBtn = document.getElementById('openSortingBtn');
@@ -18,10 +19,13 @@ const sortingBody = document.getElementById('sortingBody');
 const sortingSub = document.getElementById('sortingSub');
 const triviaBody = document.getElementById('triviaBody');
 const triviaSub = document.getElementById('triviaSub');
+const triviaLive = document.getElementById('triviaLive');
 
 const LEE_PHONE = '+14077708771';
 const OWL_MESSAGE =
   'Owl Post from Marissa & Peter! We are ready to pick our Wizarding World of Harry Potter family day!';
+
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // --- WEB AUDIO API MAGICAL CHIME ---
 let audioCtx = null;
@@ -48,10 +52,11 @@ function playLumosChime(freqA = 784, freqB = 1174.66) {
   } catch (_) {}
 }
 
-// --- CANVAS SPARK PARTICLES ---
+// --- CANVAS SPARK PARTICLES (IDLE-PAUSED) ---
 const canvas = document.getElementById('sparkCanvas');
 const ctx = canvas.getContext('2d');
 let particles = [];
+let animFrameId = null;
 
 function resizeCanvas() {
   canvas.width = window.innerWidth;
@@ -63,6 +68,7 @@ resizeCanvas();
 const GOLD_PALETTE = ['#fcf6ba', '#bf953f', '#ffffff'];
 
 function spawnSparks(x, y, count = 34) {
+  if (prefersReducedMotion) return;
   for (let i = 0; i < count; i++) {
     const angle = Math.random() * Math.PI * 2;
     const speed = 1.5 + Math.random() * 4.5;
@@ -75,6 +81,9 @@ function spawnSparks(x, y, count = 34) {
       size: 2 + Math.random() * 3.5,
       color: GOLD_PALETTE[i % GOLD_PALETTE.length]
     });
+  }
+  if (!animFrameId) {
+    animFrameId = requestAnimationFrame(animateParticles);
   }
 }
 
@@ -93,9 +102,12 @@ function animateParticles() {
     ctx.fill();
   }
   ctx.globalAlpha = 1;
-  requestAnimationFrame(animateParticles);
+  if (particles.length > 0) {
+    animFrameId = requestAnimationFrame(animateParticles);
+  } else {
+    animFrameId = null;
+  }
 }
-animateParticles();
 
 // --- MOVING WIZARDING PORTRAIT SLIDESHOW ---
 const slides = document.querySelectorAll('.portrait-slide');
@@ -117,12 +129,12 @@ async function openEnvelope() {
   const rect = envelope.getBoundingClientRect();
   spawnSparks(rect.left + rect.width / 2, rect.top + rect.height / 2, 48);
 
-  if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function') {
+  if (!prefersReducedMotion && typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function') {
     try {
       const perm = await DeviceOrientationEvent.requestPermission();
       if (perm === 'granted') enableGyro();
     } catch (_) {}
-  } else {
+  } else if (!prefersReducedMotion) {
     enableGyro();
   }
 
@@ -130,18 +142,23 @@ async function openEnvelope() {
   setTimeout(() => {
     stageEnvelope.classList.remove('active');
     stageKeepsake.classList.add('active');
-  }, 950);
+    stageKeepsake.focus({ preventScroll: true });
+  }, prefersReducedMotion ? 100 : 950);
 }
 
 envelopeTrigger.addEventListener('click', openEnvelope);
 envelopeTrigger.addEventListener('keydown', (e) => {
-  if (e.key === 'Enter' || e.key === ' ') openEnvelope();
+  if (e.key === 'Enter' || e.key === ' ') {
+    e.preventDefault();
+    openEnvelope();
+  }
 });
 
 replayBtn.addEventListener('click', () => {
   envelope.classList.remove('opened');
   stageKeepsake.classList.remove('active');
   stageEnvelope.classList.add('active');
+  envelopeTrigger.focus({ preventScroll: true });
 });
 
 // --- 3D TILT & TAP SPARKS ---
@@ -149,24 +166,35 @@ ticketCard.addEventListener('click', (e) => {
   spawnSparks(e.clientX, e.clientY, 18);
 });
 
-ticketCard.addEventListener('pointermove', (e) => {
-  const r = ticketCard.getBoundingClientRect();
-  const px = (e.clientX - r.left) / r.width;
-  const py = (e.clientY - r.top) / r.height;
-  const ry = (px - 0.5) * 14;
-  const rx = (0.5 - py) * 14;
-  document.documentElement.style.setProperty('--rx', `${rx.toFixed(2)}deg`);
-  document.documentElement.style.setProperty('--ry', `${ry.toFixed(2)}deg`);
-  document.documentElement.style.setProperty('--glare-x', `${(px * 100).toFixed(1)}%`);
-  document.documentElement.style.setProperty('--glare-y', `${(py * 100).toFixed(1)}%`);
+ticketCard.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter' || e.key === ' ') {
+    e.preventDefault();
+    const r = ticketCard.getBoundingClientRect();
+    spawnSparks(r.left + r.width / 2, r.top + r.height / 2, 24);
+  }
 });
 
-ticketCard.addEventListener('pointerleave', () => {
-  document.documentElement.style.setProperty('--rx', '0deg');
-  document.documentElement.style.setProperty('--ry', '0deg');
-});
+if (!prefersReducedMotion) {
+  ticketCard.addEventListener('pointermove', (e) => {
+    const r = ticketCard.getBoundingClientRect();
+    const px = (e.clientX - r.left) / r.width;
+    const py = (e.clientY - r.top) / r.height;
+    const ry = (px - 0.5) * 14;
+    const rx = (0.5 - py) * 14;
+    document.documentElement.style.setProperty('--rx', `${rx.toFixed(2)}deg`);
+    document.documentElement.style.setProperty('--ry', `${ry.toFixed(2)}deg`);
+    document.documentElement.style.setProperty('--glare-x', `${(px * 100).toFixed(1)}%`);
+    document.documentElement.style.setProperty('--glare-y', `${(py * 100).toFixed(1)}%`);
+  });
+
+  ticketCard.addEventListener('pointerleave', () => {
+    document.documentElement.style.setProperty('--rx', '0deg');
+    document.documentElement.style.setProperty('--ry', '0deg');
+  });
+}
 
 function enableGyro() {
+  if (prefersReducedMotion) return;
   window.addEventListener('deviceorientation', (e) => {
     if (e.gamma == null || e.beta == null) return;
     const ry = Math.max(-12, Math.min(12, e.gamma * 0.4));
@@ -178,13 +206,17 @@ function enableGyro() {
   });
 }
 
-// --- OWL POST LINK ---
-const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
+// --- OWL POST LINK (iOS + iPadOS SAFE) ---
+const isIOS =
+  /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+  (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 owlSmsBtn.href = `sms:${LEE_PHONE}${isIOS ? '&body=' : '?body='}${encodeURIComponent(OWL_MESSAGE)}`;
 
 // --- FLYING GOLDEN SNITCH ---
 let snitchCatches = 0;
 let snitchTimer = null;
+let snitchPauseTimer = null;
+
 goldenSnitch.addEventListener('click', (e) => {
   e.stopPropagation();
   snitchCatches += 1;
@@ -193,35 +225,96 @@ goldenSnitch.addEventListener('click', (e) => {
   spawnSparks(r.left + r.width / 2, r.top + r.height / 2, 48);
   if (navigator.vibrate) navigator.vibrate([20, 20, 35]);
 
+  snitchOrbit.classList.add('paused');
   goldenSnitch.classList.add('caught');
-  setTimeout(() => goldenSnitch.classList.remove('caught'), 280);
+  clearTimeout(snitchPauseTimer);
+  snitchPauseTimer = setTimeout(() => {
+    goldenSnitch.classList.remove('caught');
+    snitchOrbit.classList.remove('paused');
+  }, 500);
 
-  snitchToast.textContent =
-    snitchCatches === 1
-      ? 'Caught the Snitch! +150 Points'
-      : `Caught ${snitchCatches}x! +${snitchCatches * 150} Points`;
+  if (snitchCatches === 1) {
+    snitchToast.textContent = 'Caught the Snitch! +150 Points';
+  } else if (snitchCatches === 3) {
+    snitchToast.textContent = 'Seeker! 3 Catches • +450 Points';
+  } else {
+    snitchToast.textContent = `Caught ${snitchCatches}x! +${snitchCatches * 150} Points`;
+  }
   snitchToast.classList.add('show');
   clearTimeout(snitchTimer);
-  snitchTimer = setTimeout(() => snitchToast.classList.remove('show'), 2200);
+  snitchTimer = setTimeout(() => snitchToast.classList.remove('show'), 2400);
 });
 
-// --- MODAL BACKDROP CLOSE ---
+// --- ACCESSIBLE MODAL MANAGEMENT (FOCUS TRAP + ESCAPE) ---
+let activeModal = null;
+let lastFocusedEl = null;
+
+function openModal(modal) {
+  lastFocusedEl = document.activeElement;
+  activeModal = modal;
+  modal.classList.add('open');
+  const firstFocus = modal.querySelector('.quiz-opt-btn, .modal-close');
+  if (firstFocus) firstFocus.focus();
+}
+
+function closeModal(modal) {
+  if (!modal) return;
+  modal.classList.remove('open');
+  activeModal = null;
+  if (lastFocusedEl && typeof lastFocusedEl.focus === 'function') {
+    lastFocusedEl.focus();
+    lastFocusedEl = null;
+  }
+}
+
 [modalSorting, modalTrivia].forEach((modal) => {
   modal.addEventListener('click', (e) => {
     if (e.target === modal || e.target.classList.contains('modal-close')) {
-      modal.classList.remove('open');
+      closeModal(modal);
     }
   });
 });
 
-// --- GAME 1: THE SORTING HAT (3-TAP HOUSE QUIZ) ---
+document.addEventListener('keydown', (e) => {
+  if (!activeModal) return;
+  if (e.key === 'Escape') {
+    e.preventDefault();
+    closeModal(activeModal);
+    return;
+  }
+  if (e.key === 'Tab') {
+    const focusables = [...activeModal.querySelectorAll('button:not(:disabled), [href], [tabindex]:not([tabindex="-1"])')];
+    if (focusables.length === 0) return;
+    const first = focusables[0];
+    const last = focusables[focusables.length - 1];
+    if (e.shiftKey && document.activeElement === first) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && document.activeElement === last) {
+      e.preventDefault();
+      first.focus();
+    }
+  }
+});
+
+// --- UTILITY: SHUFFLE ---
+function shuffle(arr) {
+  const copy = [...arr];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+// --- GAME 1: THE SORTING HAT (3-TAP HOUSE QUIZ + TIE-BREAKER) ---
 const SORTING_QUESTIONS = [
   {
-    q: 'First stop in Hogsmeade—what are you ordering?',
+    q: 'First magical treat of the day—what are you ordering?',
     opts: [
       { label: 'Frozen Butterbeer', house: 'Gryffindor' },
-      { label: 'Hot Butterbeer in the shade', house: 'Slytherin' },
-      { label: 'Butterbeer Soft-Serve', house: 'Hufflepuff' },
+      { label: 'Classic Cold Butterbeer', house: 'Slytherin' },
+      { label: 'Butterbeer Ice Cream (Diagon Alley)', house: 'Hufflepuff' },
       { label: 'Pumpkin Juice & Chocolate Frog', house: 'Ravenclaw' }
     ]
   },
@@ -230,7 +323,7 @@ const SORTING_QUESTIONS = [
     opts: [
       { label: 'Hagrid’s Motorbike Adventure', house: 'Gryffindor' },
       { label: 'Escape from Gringotts', house: 'Slytherin' },
-      { label: 'The Hogwarts Express', house: 'Hufflepuff' },
+      { label: 'Battle at the Ministry (Epic Universe)', house: 'Hufflepuff' },
       { label: 'Forbidden Journey inside the Castle', house: 'Ravenclaw' }
     ]
   },
@@ -240,20 +333,79 @@ const SORTING_QUESTIONS = [
       { label: 'Fawkes the Phoenix', house: 'Gryffindor' },
       { label: 'A proud Slytherin Serpent', house: 'Slytherin' },
       { label: 'A mischievous Niffler', house: 'Hufflepuff' },
-      { label: 'Hedwig the Snowy Owl', house: 'Ravenclaw' }
+      { label: 'Buckbeak the Hippogriff', house: 'Ravenclaw' }
     ]
   }
 ];
 
-const HOUSE_BLURBS = {
-  Slytherin: 'Ambition, loyalty, and style—straight to the front of the Gringotts line and Knockturn Alley!',
-  Gryffindor: 'Pure coaster courage—you are leading the crew straight onto Hagrid’s Motorbike!',
-  Hufflepuff: 'Warmth, loyalty, and snack mastery—you know where every Butterbeer cart is hiding.',
-  Ravenclaw: 'Clever and curious—you will spot every hidden spell window in Diagon Alley.'
+const TIEBREAKER_TRAITS = {
+  Gryffindor: 'Daring courage & coaster bravery',
+  Slytherin: 'Bold ambition & sharp style',
+  Hufflepuff: 'Fierce loyalty & snack mastery',
+  Ravenclaw: 'Clever wit & curiosity'
+};
+
+const HOUSE_META = {
+  Slytherin: {
+    blurb: 'Ambition, cunning, and style—straight to the front of Gringotts and Knockturn Alley!',
+    crest: 'M18 4 L30 9 V18 C30 25 24 30 18 32 C12 30 6 25 6 18 V9 Z'
+  },
+  Gryffindor: {
+    blurb: 'Pure coaster courage—you are leading the crew straight onto Hagrid’s Motorbike!',
+    crest: 'M18 4 L30 9 V18 C30 25 24 30 18 32 C12 30 6 25 6 18 V9 Z'
+  },
+  Hufflepuff: {
+    blurb: 'Warmth, loyalty, and snack mastery—you know where every Butterbeer cart is hiding.',
+    crest: 'M18 4 L30 9 V18 C30 25 24 30 18 32 C12 30 6 25 6 18 V9 Z'
+  },
+  Ravenclaw: {
+    blurb: 'Clever and curious—you will spot every hidden wand spot in Diagon Alley.',
+    crest: 'M18 4 L30 9 V18 C30 25 24 30 18 32 C12 30 6 25 6 18 V9 Z'
+  }
 };
 
 let sortStep = 0;
 let sortScores = {};
+let sortLocked = false;
+
+function renderHouseResult(winner) {
+  sortingSub.textContent = 'The Hat has spoken!';
+  const meta = HOUSE_META[winner];
+  sortingBody.innerHTML = `
+    <div class="house-result" data-house="${winner}">
+      <svg class="house-crest" viewBox="0 0 36 36" width="38" height="38" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="${meta.crest}" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="2" />
+        <text x="18" y="22" text-anchor="middle" fill="currentColor" font-family="Cinzel, serif" font-size="12" font-weight="700">${winner[0]}</text>
+      </svg>
+      <p class="house-name">${winner}!</p>
+      <p class="house-desc">${meta.blurb}</p>
+      <button id="sortAgainBtn" class="emerald-btn" type="button">Sort Someone Else</button>
+    </div>
+  `;
+  const r = modalSorting.getBoundingClientRect();
+  spawnSparks(r.left + r.width / 2, r.top + r.height / 2, 42);
+  const againBtn = document.getElementById('sortAgainBtn');
+  againBtn.addEventListener('click', startSorting);
+  againBtn.focus();
+}
+
+function renderTieBreaker(tiedHouses) {
+  sortingSub.textContent = 'A Hatstall! Pick one final trait:';
+  sortingBody.innerHTML = `<p class="quiz-question">The Sorting Hat is torn—which spirit fits you best?</p><div class="quiz-options"></div>`;
+  const list = sortingBody.querySelector('.quiz-options');
+  tiedHouses.forEach((house) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'quiz-opt-btn';
+    btn.textContent = TIEBREAKER_TRAITS[house];
+    btn.addEventListener('click', () => {
+      playLumosChime(880, 1318.51);
+      renderHouseResult(house);
+    });
+    list.appendChild(btn);
+  });
+  list.querySelector('.quiz-opt-btn')?.focus();
+}
 
 function renderSorting() {
   if (sortStep < SORTING_QUESTIONS.length) {
@@ -261,72 +413,79 @@ function renderSorting() {
     sortingSub.textContent = `Question ${sortStep + 1} of ${SORTING_QUESTIONS.length}`;
     sortingBody.innerHTML = `<p class="quiz-question">${item.q}</p><div class="quiz-options"></div>`;
     const list = sortingBody.querySelector('.quiz-options');
-    item.opts.forEach((opt) => {
+    shuffle(item.opts).forEach((opt) => {
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'quiz-opt-btn';
       btn.textContent = opt.label;
       btn.addEventListener('click', () => {
+        if (sortLocked) return;
+        sortLocked = true;
         sortScores[opt.house] = (sortScores[opt.house] || 0) + 1;
         sortStep += 1;
         playLumosChime(784, 1046.5);
-        renderSorting();
+        setTimeout(() => {
+          sortLocked = false;
+          renderSorting();
+        }, 180);
       });
       list.appendChild(btn);
     });
+    list.querySelector('.quiz-opt-btn')?.focus();
   } else {
-    const winner = Object.entries(sortScores).sort((a, b) => b[1] - a[1])[0]?.[0] || 'Slytherin';
-    sortingSub.textContent = 'The Hat has spoken!';
-    sortingBody.innerHTML = `
-      <div class="house-result">
-        <p class="house-name">${winner}!</p>
-        <p class="house-desc">${HOUSE_BLURBS[winner]}</p>
-        <button id="sortAgainBtn" class="emerald-btn" type="button">Sort Someone Else</button>
-      </div>
-    `;
-    const r = modalSorting.getBoundingClientRect();
-    spawnSparks(r.left + r.width / 2, r.top + r.height / 2, 42);
-    document.getElementById('sortAgainBtn').addEventListener('click', startSorting);
+    const maxScore = Math.max(...Object.values(sortScores));
+    const tied = Object.keys(sortScores).filter((h) => sortScores[h] === maxScore);
+    if (tied.length > 1) {
+      renderTieBreaker(tied);
+    } else {
+      renderHouseResult(tied[0] || 'Slytherin');
+    }
   }
 }
 
 function startSorting() {
   sortStep = 0;
   sortScores = {};
+  sortLocked = false;
   renderSorting();
 }
 
 openSortingBtn.addEventListener('click', () => {
   startSorting();
-  modalSorting.classList.add('open');
+  openModal(modalSorting);
 });
 
-// --- GAME 2: HOGWARTS EXPRESS TRIVIA (5-QUESTION SPRINT) ---
+// --- GAME 2: HOGWARTS EXPRESS TRIVIA (5-QUESTION SPRINT + PARK FACTS) ---
 const TRIVIA_QUESTIONS = [
   {
     q: 'Which London train platform takes witches and wizards to Hogwarts?',
     opts: ['Platform 9¾', 'Platform 7½', 'Platform 10'],
-    answer: 0
+    answer: 0,
+    fact: 'At Universal Orlando, a Park-to-Park ticket lets you ride the Hogwarts Express between Diagon Alley and Hogsmeade!'
   },
   {
     q: 'What dragon breathes real fire atop Gringotts Bank in Diagon Alley?',
     opts: ['Hungarian Horntail', 'Ukrainian Ironbelly', 'Welsh Green'],
-    answer: 1
+    answer: 1,
+    fact: 'Every 10–15 minutes in Diagon Alley, that 60-foot dragon actually breathes real fire.'
   },
   {
     q: 'Which drink is served cold, frozen, or hot in Hogsmeade?',
     opts: ['Polyjuice Punch', 'Butterbeer', 'Felix Fizz'],
-    answer: 1
+    answer: 1,
+    fact: 'Pro tip: You can also grab Butterbeer soft-serve ice cream at Florean Fortescue’s in Diagon Alley!'
   },
   {
     q: 'What is the name of Harry Potter’s loyal snowy owl?',
     opts: ['Errol', 'Pigwidgeon', 'Hedwig'],
-    answer: 2
+    answer: 2,
+    fact: 'Look up inside Owlery in Hogsmeade—real animated owls perch in the rafters above you.'
   },
   {
-    q: 'Which Hogwarts House is known for ambition, loyalty, and emerald green?',
+    q: 'Which Hogwarts House is known for ambition, cunning, and emerald green?',
     opts: ['Slytherin', 'Ravenclaw', 'Hufflepuff'],
-    answer: 0
+    answer: 0,
+    fact: 'Proud Slytherins should explore Knockturn Alley—it is cool, air-conditioned, and full of dark-arts magic!'
   }
 ];
 
@@ -337,8 +496,11 @@ function renderTrivia() {
   if (triviaStep < TRIVIA_QUESTIONS.length) {
     const item = TRIVIA_QUESTIONS[triviaStep];
     triviaSub.textContent = `Question ${triviaStep + 1} of ${TRIVIA_QUESTIONS.length} • Score: ${triviaScore}`;
-    triviaBody.innerHTML = `<p class="quiz-question">${item.q}</p><div class="quiz-options"></div>`;
+    triviaLive.textContent = '';
+    triviaBody.innerHTML = `<p class="quiz-question">${item.q}</p><div class="quiz-options"></div><div id="triviaFeedback"></div>`;
     const list = triviaBody.querySelector('.quiz-options');
+    const feedbackEl = document.getElementById('triviaFeedback');
+
     item.opts.forEach((opt, idx) => {
       const btn = document.createElement('button');
       btn.type = 'button';
@@ -347,39 +509,59 @@ function renderTrivia() {
       btn.addEventListener('click', () => {
         const allBtns = list.querySelectorAll('.quiz-opt-btn');
         allBtns.forEach((b) => (b.disabled = true));
-        if (idx === item.answer) {
+        const isCorrect = idx === item.answer;
+        if (isCorrect) {
           btn.classList.add('correct');
           triviaScore += 1;
           playLumosChime(880, 1318.51);
           const r = btn.getBoundingClientRect();
           spawnSparks(r.left + r.width / 2, r.top + r.height / 2, 24);
+          triviaLive.textContent = `Correct! ${item.fact}`;
         } else {
           btn.classList.add('wrong');
           allBtns[item.answer].classList.add('correct');
+          playLumosChime(330, 261.63);
+          triviaLive.textContent = `Not quite—the answer is ${item.opts[item.answer]}. ${item.fact}`;
         }
-        setTimeout(() => {
+
+        const nextLabel = triviaStep + 1 < TRIVIA_QUESTIONS.length ? 'Next Question →' : 'See Final Score →';
+        feedbackEl.innerHTML = `
+          <p class="trivia-fact">${item.fact}</p>
+          <button id="triviaNextBtn" class="emerald-btn" type="button">${nextLabel}</button>
+        `;
+        const nextBtn = document.getElementById('triviaNextBtn');
+        nextBtn.addEventListener('click', () => {
           triviaStep += 1;
           renderTrivia();
-        }, 700);
+        });
+        nextBtn.focus();
       });
       list.appendChild(btn);
     });
+    list.querySelector('.quiz-opt-btn')?.focus();
   } else {
     triviaSub.textContent = 'All aboard the Hogwarts Express!';
-    const msg =
-      triviaScore === 5
-        ? 'Perfect 5 out of 5—Professor McGonagall is impressed!'
-        : `You scored ${triviaScore} out of 5—ready for Diagon Alley!`;
+    let rank = 'First-Year Explorer';
+    let msg = `You scored ${triviaScore} out of 5—plenty of magic awaits in Diagon Alley!`;
+    if (triviaScore === 5) {
+      rank = 'O.W.L. Outstanding!';
+      msg = 'Perfect 5 out of 5—Professor McGonagall is impressed!';
+    } else if (triviaScore >= 3) {
+      rank = 'Exceeds Expectations!';
+      msg = `You scored ${triviaScore} out of 5—ready for Diagon Alley and Hogsmeade!`;
+    }
     triviaBody.innerHTML = `
       <div class="house-result">
-        <p class="house-name">${triviaScore} / 5</p>
+        <p class="house-name">${triviaScore} / 5 • ${rank}</p>
         <p class="house-desc">${msg}</p>
         <button id="triviaAgainBtn" class="emerald-btn" type="button">Play Again</button>
       </div>
     `;
     const r = modalTrivia.getBoundingClientRect();
     spawnSparks(r.left + r.width / 2, r.top + r.height / 2, 42);
-    document.getElementById('triviaAgainBtn').addEventListener('click', startTrivia);
+    const againBtn = document.getElementById('triviaAgainBtn');
+    againBtn.addEventListener('click', startTrivia);
+    againBtn.focus();
   }
 }
 
@@ -391,7 +573,7 @@ function startTrivia() {
 
 openTriviaBtn.addEventListener('click', () => {
   startTrivia();
-  modalTrivia.classList.add('open');
+  openModal(modalTrivia);
 });
 
 // --- INIT & SERVICE WORKER ---
