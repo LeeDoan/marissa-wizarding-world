@@ -125,34 +125,34 @@ html, body {
 }
 
 .delivery-owl-carrier.flying {
-  animation: owlDeliverAcross 2.35s cubic-bezier(0.32, 0.04, 0.36, 1) forwards;
+  animation: owlDeliverFromRight 2.35s cubic-bezier(0.32, 0.04, 0.36, 1) forwards;
 }
 
-@keyframes owlDeliverAcross {
+@keyframes owlDeliverFromRight {
   0% {
-    transform: translate(-62vw, -18vh) scale(0.76) rotate(8deg);
+    transform: translate(62vw, -18vh) scale(0.76) rotate(-8deg);
     opacity: 0;
   }
   12% {
     opacity: 1;
   }
   44% {
-    transform: translate(-4vw, -3vh) scale(1.04) rotate(2deg);
+    transform: translate(4vw, -3vh) scale(1.04) rotate(-2deg);
     opacity: 1;
   }
   54% {
-    transform: translate(0vw, 1vh) scale(1.06) rotate(-3deg);
+    transform: translate(0vw, 1vh) scale(1.06) rotate(3deg);
     opacity: 1;
   }
   66% {
-    transform: translate(12vw, -7vh) scale(1) rotate(-10deg);
+    transform: translate(-12vw, -7vh) scale(1) rotate(10deg);
     opacity: 1;
   }
   92% {
     opacity: 1;
   }
   100% {
-    transform: translate(66vw, -26vh) scale(0.72) rotate(-16deg);
+    transform: translate(-66vw, -26vh) scale(0.72) rotate(16deg);
     opacity: 0;
   }
 }
@@ -336,39 +336,13 @@ html, body {
   pointer-events: none;
 }
 
-.owl-postmark {
+.hp-postage-stamp {
   position: absolute;
-  top: calc(var(--space-8) + var(--space-4));
-  right: var(--space-4);
-  width: 54px;
-  height: 54px;
-  border-radius: 50%;
-  border: 2px dashed rgba(30, 107, 61, 0.65);
-  background: rgba(255, 250, 240, 0.45);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  transform: rotate(-10deg);
-  color: #164e2c;
-  font-family: 'Fredoka', sans-serif;
-  font-weight: 700;
+  top: 42px;
+  right: var(--space-3);
+  z-index: 2;
   pointer-events: none;
-}
-
-.owl-postmark span {
-  font-size: var(--text-xs);
-  transform: scale(0.68);
-  letter-spacing: 0.06em;
-  white-space: nowrap;
-}
-
-.owl-postmark small {
-  font-size: var(--text-xs);
-  transform: scale(0.58);
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  white-space: nowrap;
+  filter: drop-shadow(0 2px 4px rgba(42, 27, 16, 0.28));
 }
 
 .env-address {
@@ -531,16 +505,32 @@ html, body {
   justify-content: flex-start;
 }
 
-/* ANIMATED SCENIC HOGWARTS TWILIGHT BACKDROP */
+/* EVER-PRESENT FULL-BLEED HOGWARTS BACKDROP + ANIMATED FX OVERLAY */
 .hogwarts-scenic-bg {
   position: fixed;
   inset: 0;
   z-index: 0;
   pointer-events: none;
   overflow: hidden;
+  background: #070d1f;
+}
+
+.hogwarts-bg-photo {
+  position: absolute;
+  inset: -2%;
+  background: url('assets/hogwarts-bg.jpg') center center / cover no-repeat;
+  animation: hogwartsSlowBreathe 34s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+@keyframes hogwartsSlowBreathe {
+  0% { transform: scale(1); }
+  100% { transform: scale(1.04); }
 }
 
 .hogwarts-scene-svg {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   display: block;
@@ -549,7 +539,12 @@ html, body {
 .hogwarts-scenic-vignette {
   position: absolute;
   inset: 0;
-  background: radial-gradient(ellipse at 50% 38%, rgba(6, 11, 26, 0.08) 0%, rgba(6, 11, 26, 0.34) 72%, rgba(4, 8, 20, 0.58) 100%);
+  background: radial-gradient(ellipse at 50% 42%, rgba(6, 11, 26, 0.06) 0%, rgba(6, 11, 26, 0.24) 68%, rgba(4, 8, 20, 0.46) 100%);
+  transition: background 0.65s ease;
+}
+
+body.keepsake-open .hogwarts-scenic-vignette {
+  background: radial-gradient(ellipse at 50% 40%, rgba(6, 11, 26, 0.28) 0%, rgba(6, 11, 26, 0.44) 70%, rgba(4, 8, 20, 0.62) 100%);
 }
 
 .hw-stars-a {
@@ -1783,6 +1778,7 @@ html, body {
   .snitch-orbit,
   .snitch-wing-l,
   .snitch-wing-r,
+  .hogwarts-bg-photo,
   .hw-stars-a,
   .hw-stars-b,
   .hw-cloud-a,

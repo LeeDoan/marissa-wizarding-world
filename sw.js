@@ -1,12 +1,13 @@
-const CACHE_NAME = 'hogwarts-pass-v29';
+const CACHE_NAME = 'hogwarts-pass-v30';
 const ASSETS = [
   './',
   './index.html',
-  './styles.css',
-  './app.js',
+  './styles.css?v=30',
+  './app.js?v=30',
   './manifest.json',
   './icon.svg',
   './apple-touch-icon.png',
+  './assets/hogwarts-bg.jpg',
   './assets/slytherin-crest.jpg',
   './assets/daily-prophet-family.jpg',
   './assets/daily-prophet-trevor.jpg',
@@ -33,7 +34,7 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
   event.respondWith(
-    fetch(event.request)
+    fetch(event.request, { cache: 'no-cache' })
       .then((res) => {
         if (res && res.ok) {
           const copy = res.clone();

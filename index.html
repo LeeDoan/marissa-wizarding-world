@@ -15,274 +15,80 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,600&family=Fredoka:wght@500;600;700&family=Pinyon+Script&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=30" />
 </head>
 <body>
   <canvas id="sparkCanvas" aria-hidden="true"></canvas>
 
-  <!-- UNIFIED ANIMATED SCENIC HOGWARTS TWILIGHT BACKDROP (SHARED ACROSS ALL STAGES) -->
+  <!-- UNIFIED EVER-PRESENT FULL-BLEED HOGWARTS BACKDROP + LIVE ANIMATIONS -->
   <div class="hogwarts-scenic-bg" aria-hidden="true">
+    <div class="hogwarts-bg-photo"></div>
     <svg class="hogwarts-scene-svg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
       <defs>
-        <linearGradient id="hwSky" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#060b1a" />
-          <stop offset="32%" stop-color="#0f1f42" />
-          <stop offset="62%" stop-color="#1b3561" />
-          <stop offset="82%" stop-color="#223e66" />
-          <stop offset="100%" stop-color="#0a162b" />
-        </linearGradient>
-        <radialGradient id="hwMoonHalo" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stop-color="#fff4c2" stop-opacity="0.52" />
-          <stop offset="45%" stop-color="#ffd97d" stop-opacity="0.18" />
-          <stop offset="100%" stop-color="#ffd97d" stop-opacity="0" />
-        </radialGradient>
-        <radialGradient id="hwCastleAura" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stop-color="#ffcf70" stop-opacity="0.22" />
-          <stop offset="65%" stop-color="#60a5fa" stop-opacity="0.06" />
-          <stop offset="100%" stop-color="#0f1f42" stop-opacity="0" />
-        </radialGradient>
-        <linearGradient id="hwMountainFar" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#162a4f" />
-          <stop offset="100%" stop-color="#0d1b36" />
-        </linearGradient>
-        <linearGradient id="hwCliff" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#13223e" />
-          <stop offset="100%" stop-color="#091224" />
-        </linearGradient>
-        <linearGradient id="hwLake" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#0d203f" />
-          <stop offset="50%" stop-color="#09162e" />
-          <stop offset="100%" stop-color="#050c1b" />
-        </linearGradient>
-        <linearGradient id="hwPine" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#0e2238" />
-          <stop offset="100%" stop-color="#060f1c" />
-        </linearGradient>
         <linearGradient id="broomTrail" x1="0" y1="0" x2="1" y2="0">
           <stop offset="0%" stop-color="#ffeaa7" stop-opacity="0" />
-          <stop offset="100%" stop-color="#ffeaa7" stop-opacity="0.7" />
+          <stop offset="100%" stop-color="#ffeaa7" stop-opacity="0.78" />
         </linearGradient>
         <linearGradient id="broomTrailRev" x1="1" y1="0" x2="0" y2="0">
           <stop offset="0%" stop-color="#ffeaa7" stop-opacity="0" />
-          <stop offset="100%" stop-color="#ffeaa7" stop-opacity="0.7" />
+          <stop offset="100%" stop-color="#ffeaa7" stop-opacity="0.78" />
         </linearGradient>
       </defs>
 
-      <!-- STARLIT TWILIGHT SKY -->
-      <rect width="1440" height="900" fill="url(#hwSky)" />
-
-      <!-- MOON & GLOW -->
-      <circle cx="855" cy="118" r="145" fill="url(#hwMoonHalo)" />
-      <circle cx="855" cy="118" r="42" fill="#fff5cc" opacity="0.95" />
-      <circle cx="870" cy="108" r="36" fill="#102145" opacity="0.16" />
-
-      <!-- TWINKLING STARS & CONSTELLATIONS -->
+      <!-- TWINKLING STARLIGHT ACCENTS IN UPPER SKY -->
       <g class="hw-stars-a" fill="#fff7d6">
         <path d="M120 82l2.5 7 7 2.5-7 2.5-2.5 7-2.5-7-7-2.5 7-2.5Z" />
         <circle cx="245" cy="58" r="2.2" />
-        <circle cx="388" cy="112" r="2" />
         <path d="M555 64l3 8 8 3-8 3-3 8-3-8-8-3 8-3Z" />
         <circle cx="672" cy="48" r="2.4" />
-        <circle cx="764" cy="84" r="1.9" />
         <path d="M982 72l2.8 7.5 7.5 2.8-7.5 2.8-2.8 7.5-2.8-7.5-7.5-2.8 7.5-2.8Z" />
-        <circle cx="1140" cy="60" r="2.3" />
         <path d="M1318 96l3 8 8 3-8 3-3 8-3-8-8-3 8-3Z" />
-        <circle cx="1385" cy="168" r="2" />
-        <circle cx="84" cy="210" r="2.1" />
       </g>
       <g class="hw-stars-b" fill="#ffd97d">
-        <circle cx="184" cy="148" r="2.2" />
         <path d="M312 72l2.2 6 6 2.2-6 2.2-2.2 6-2.2-6-6-2.2 6-2.2Z" />
-        <circle cx="468" cy="62" r="2" />
         <circle cx="614" cy="126" r="2.3" />
         <path d="M726 142l2 5.5 5.5 2-5.5 2-2 5.5-2-5.5-5.5-2 5.5-2Z" />
-        <circle cx="932" cy="154" r="2.2" />
         <circle cx="1058" cy="128" r="2.5" />
         <path d="M1224 146l2.4 6.5 6.5 2.4-6.5 2.4-2.4 6.5-2.4-6.5-6.5-2.4 6.5-2.4Z" />
-        <circle cx="1364" cy="54" r="2.2" />
       </g>
 
-      <!-- SOFT DRIFTING NIGHT CLOUDS -->
-      <g class="hw-cloud-a" fill="#2c4b7c" opacity="0.28">
-        <ellipse cx="260" cy="195" rx="135" ry="24" />
-        <ellipse cx="325" cy="186" rx="85" ry="18" />
-        <ellipse cx="1120" cy="210" rx="155" ry="26" />
-        <ellipse cx="1050" cy="200" rx="90" ry="18" />
-      </g>
-      <g class="hw-cloud-b" fill="#3a5e94" opacity="0.2">
-        <ellipse cx="740" cy="168" rx="140" ry="20" />
-        <ellipse cx="810" cy="160" rx="78" ry="15" />
-      </g>
-
-      <!-- DISTANT SCOTTISH HIGHLAND MOUNTAINS -->
-      <path d="M0 540 L150 405 L310 492 L495 368 L670 465 L865 372 L1060 456 L1245 362 L1440 468 L1440 700 L0 700 Z" fill="url(#hwMountainFar)" />
-      <path d="M150 405 L182 434 L162 430 L146 438 L124 428 Z" fill="#dbeafe" opacity="0.2" />
-      <path d="M495 368 L534 398 L508 394 L490 404 L464 392 Z" fill="#dbeafe" opacity="0.22" />
-      <path d="M1245 362 L1284 394 L1256 388 L1238 398 L1212 386 Z" fill="#dbeafe" opacity="0.22" />
-
-      <!-- QUIDDITCH PITCH GOAL HOOPS ON RIGHT RIDGE -->
-      <g transform="translate(1155, 382)" stroke="#1e3a5f" stroke-width="3" fill="none" opacity="0.88">
-        <line x1="0" y1="20" x2="0" y2="85" />
-        <ellipse cx="0" cy="12" rx="8" ry="10" stroke="#ffd97d" stroke-width="2" opacity="0.7" />
-        <line x1="28" y1="6" x2="28" y2="85" />
-        <ellipse cx="28" cy="-2" rx="9" ry="11" stroke="#ffd97d" stroke-width="2" opacity="0.8" />
-        <line x1="56" y1="24" x2="56" y2="85" />
-        <ellipse cx="56" cy="16" rx="8" ry="10" stroke="#ffd97d" stroke-width="2" opacity="0.7" />
-      </g>
-
-      <!-- GLOWING AURA BEHIND HOGWARTS CASTLE -->
-      <ellipse cx="725" cy="405" rx="290" ry="150" fill="url(#hwCastleAura)" />
-
-      <!-- STONE VIADUCT BRIDGE + GLOWING HOGWARTS EXPRESS (LEFT SIDE) -->
-      <g transform="translate(0, 488)">
-        <g class="hw-train">
-          <circle class="steam-puff sp1" cx="122" cy="-20" r="7" fill="#e2e8f0" opacity="0.55" />
-          <circle class="steam-puff sp2" cx="104" cy="-28" r="10" fill="#e2e8f0" opacity="0.4" />
-          <circle class="steam-puff sp3" cx="82" cy="-35" r="13" fill="#e2e8f0" opacity="0.26" />
-          <rect x="20" y="-12" width="38" height="12" rx="2" fill="#7f1d1d" />
-          <rect x="25" y="-9" width="7" height="5" rx="1" fill="#fde68a" />
-          <rect x="35" y="-9" width="7" height="5" rx="1" fill="#fde68a" />
-          <rect x="45" y="-9" width="7" height="5" rx="1" fill="#fde68a" />
-          <rect x="62" y="-12" width="38" height="12" rx="2" fill="#7f1d1d" />
-          <rect x="67" y="-9" width="7" height="5" rx="1" fill="#fde68a" />
-          <rect x="77" y="-9" width="7" height="5" rx="1" fill="#fde68a" />
-          <rect x="87" y="-9" width="7" height="5" rx="1" fill="#fde68a" />
-          <path d="M104 -12 h26 l4 4 v8 h-30 Z" fill="#1e293b" />
-          <rect x="122" y="-18" width="5" height="7" fill="#1e293b" />
-          <circle cx="133" cy="-5" r="2.5" fill="#fffbeb" />
-        </g>
-        <path d="M0 0 L470 0 L470 115 L435 115 L435 42 A22 22 0 0 0 391 42 L391 115 L355 115 L355 42 A22 22 0 0 0 311 42 L311 115 L275 115 L275 42 A22 22 0 0 0 231 42 L231 115 L195 115 L195 42 A22 22 0 0 0 151 42 L151 115 L115 115 L115 42 A22 22 0 0 0 71 42 L71 115 L0 115 Z" fill="#0f1d36" />
-        <rect x="0" y="0" width="470" height="5" fill="#1e3257" />
-      </g>
-
-      <!-- ICONIC HOGWARTS CASTLE SILHOUETTE ON ROCKY CRAG -->
-      <g transform="translate(505, 222)">
-        <path d="M-30 395 L35 288 L110 274 L215 262 L320 276 L415 292 L475 395 Z" fill="url(#hwCliff)" />
-        <g fill="#0d182e" stroke="#1d3258" stroke-width="1.2">
-          <rect x="42" y="168" width="38" height="122" />
-          <polygon points="36,168 61,108 86,168" fill="#142547" />
-          <rect x="80" y="196" width="56" height="92" />
-          <polygon points="76,196 108,158 140,196" fill="#142547" />
-          <rect x="134" y="182" width="114" height="104" />
-          <polygon points="128,182 191,134 254,182" fill="#162a4f" />
-          <rect x="185" y="102" width="12" height="36" />
-          <polygon points="182,102 191,72 200,102" fill="#1c3563" />
-          <rect x="242" y="92" width="52" height="192" />
-          <polygon points="234,92 268,14 302,92" fill="#193059" />
-          <rect x="228" y="128" width="18" height="72" />
-          <polygon points="224,128 237,96 250,128" fill="#1c3563" />
-          <rect x="290" y="136" width="18" height="76" />
-          <polygon points="286,136 299,102 312,136" fill="#1c3563" />
-          <rect x="308" y="118" width="44" height="168" />
-          <polygon points="301,118 330,44 359,118" fill="#182e54" />
-          <rect x="352" y="180" width="56" height="108" />
-          <polygon points="348,180 380,136 412,180" fill="#142547" />
-          <rect x="404" y="210" width="32" height="80" />
-          <polygon points="400,210 420,174 440,210" fill="#142547" />
-        </g>
-        <g class="hw-windows-a" fill="#ffd97d">
-          <rect x="148" y="206" width="11" height="24" rx="5.5" />
-          <rect x="168" y="206" width="11" height="24" rx="5.5" />
-          <rect x="188" y="206" width="11" height="24" rx="5.5" />
-          <rect x="208" y="206" width="11" height="24" rx="5.5" />
-          <rect x="228" y="206" width="11" height="24" rx="5.5" />
-          <rect x="262" y="116" width="10" height="18" rx="5" />
-          <rect x="255" y="156" width="9" height="16" rx="4.5" />
-          <rect x="272" y="156" width="9" height="16" rx="4.5" />
-          <rect x="262" y="204" width="11" height="20" rx="5.5" />
-          <rect x="56" y="192" width="9" height="15" rx="4.5" />
-          <rect x="96" y="218" width="8" height="14" rx="4" />
-          <rect x="112" y="218" width="8" height="14" rx="4" />
-          <rect x="324" y="142" width="10" height="18" rx="5" />
-          <rect x="324" y="184" width="10" height="18" rx="5" />
-          <rect x="372" y="206" width="10" height="17" rx="5" />
-          <rect x="415" y="232" width="8" height="13" rx="4" />
-        </g>
-        <g class="hw-windows-b" fill="#ffeaa7">
-          <rect x="56" y="226" width="9" height="15" rx="4.5" />
-          <rect x="234" y="148" width="6" height="10" rx="3" />
-          <rect x="296" y="158" width="6" height="10" rx="3" />
-          <rect x="324" y="224" width="9" height="15" rx="4.5" />
-          <rect x="388" y="206" width="8" height="15" rx="4" />
-        </g>
-      </g>
-
-      <!-- SHIMMERING BLACK LAKE & CASTLE REFLECTIONS -->
-      <rect x="0" y="610" width="1440" height="290" fill="url(#hwLake)" />
-      <g class="hw-lake-shimmer" opacity="0.45">
-        <ellipse cx="855" cy="646" rx="46" ry="5" fill="#fff5cc" opacity="0.55" />
-        <ellipse cx="855" cy="672" rx="34" ry="4" fill="#ffeaa7" opacity="0.4" />
-        <ellipse cx="855" cy="702" rx="22" ry="3" fill="#ffeaa7" opacity="0.28" />
-        <rect x="645" y="638" width="38" height="3.5" rx="2" fill="#ffd97d" opacity="0.42" />
-        <rect x="700" y="652" width="54" height="3.5" rx="2" fill="#ffd97d" opacity="0.38" />
-        <rect x="665" y="674" width="44" height="3" rx="2" fill="#ffd97d" opacity="0.3" />
-        <rect x="755" y="644" width="34" height="3" rx="2" fill="#ffd97d" opacity="0.36" />
-        <rect x="815" y="666" width="28" height="2.8" rx="2" fill="#ffd97d" opacity="0.28" />
-      </g>
-
-      <!-- TINY FIRST-YEAR LANTERN BOATS GLIDING ON THE BLACK LAKE -->
-      <g class="hw-boat-a">
-        <path d="M295 708 Q312 716 329 708 L324 715 L300 715 Z" fill="#091326" />
-        <circle cx="326" cy="704" r="3" fill="#fde68a" />
-        <circle cx="326" cy="704" r="8" fill="#fde68a" opacity="0.22" />
-      </g>
-      <g class="hw-boat-b">
-        <path d="M1085 724 Q1102 732 1119 724 L1114 731 L1090 731 Z" fill="#091326" />
-        <circle cx="1088" cy="720" r="3" fill="#fde68a" />
-        <circle cx="1088" cy="720" r="8" fill="#fde68a" opacity="0.22" />
-      </g>
-
-      <!-- ROLLING FOREGROUND PINE FORESTS -->
-      <g fill="url(#hwPine)">
-        <path d="M0 645 Q130 595 270 658 L270 900 L0 900 Z" />
-        <path d="M1140 652 Q1295 588 1440 638 L1440 900 L1140 900 Z" />
-        <polygon points="18,675 44,578 70,675" />
-        <polygon points="58,688 88,566 118,688" />
-        <polygon points="104,695 130,598 156,695" />
-        <polygon points="150,705 174,625 198,705" />
-        <polygon points="1245,700 1272,612 1299,700" />
-        <polygon points="1290,690 1322,576 1354,690" />
-        <polygon points="1342,684 1374,564 1406,684" />
-        <polygon points="1392,688 1420,588 1448,688" />
-      </g>
-
-      <!-- CUTE ANIMATED FLYING BROOMSTICK RIDERS -->
+      <!-- CUTE ANIMATED FLYING BROOMSTICK RIDERS ACROSS HOGWARTS SKY -->
       <g class="broom-rider broom-1">
-        <line x1="-58" y1="22" x2="-4" y2="22" stroke="url(#broomTrail)" stroke-width="2.5" stroke-linecap="round" />
-        <line x1="-4" y1="24" x2="48" y2="18" stroke="#c9975b" stroke-width="2.6" stroke-linecap="round" />
-        <path d="M-12 20 L0 24 L-11 29 L-6 24 Z" fill="#d4a359" />
-        <path class="scarf-flutter" d="M18 14 Q8 12 1 16" fill="none" stroke="#34d399" stroke-width="2.4" stroke-linecap="round" />
-        <path d="M16 21 C18 12 28 11 31 19 L25 22 Z" fill="#091326" />
-        <circle cx="25" cy="10" r="4.2" fill="#091326" />
-        <path d="M18 9 L26 0 L32 9 Z" fill="#091326" />
-        <line x1="17" y1="9" x2="33" y2="9" stroke="#091326" stroke-width="2" stroke-linecap="round" />
+        <line x1="-64" y1="22" x2="-4" y2="22" stroke="url(#broomTrail)" stroke-width="2.6" stroke-linecap="round" />
+        <line x1="-4" y1="24" x2="50" y2="18" stroke="#d4a359" stroke-width="2.6" stroke-linecap="round" />
+        <path d="M-13 20 L0 24 L-12 29 L-6 24 Z" fill="#e5b869" />
+        <path class="scarf-flutter" d="M18 14 Q8 12 1 16" fill="none" stroke="#34d399" stroke-width="2.6" stroke-linecap="round" />
+        <path d="M16 21 C18 12 28 11 31 19 L25 22 Z" fill="#070d1e" />
+        <circle cx="25" cy="10" r="4.3" fill="#070d1e" />
+        <path d="M18 9 L26 0 L32 9 Z" fill="#070d1e" />
+        <line x1="17" y1="9" x2="33" y2="9" stroke="#070d1e" stroke-width="2" stroke-linecap="round" />
       </g>
 
       <g class="broom-rider broom-2">
-        <line x1="54" y1="22" x2="108" y2="22" stroke="url(#broomTrailRev)" stroke-width="2.2" stroke-linecap="round" />
+        <line x1="54" y1="22" x2="112" y2="22" stroke="url(#broomTrailRev)" stroke-width="2.4" stroke-linecap="round" />
         <g transform="scale(-1,1) translate(-50,0)">
-          <line x1="-4" y1="24" x2="46" y2="18" stroke="#c9975b" stroke-width="2.4" stroke-linecap="round" />
-          <path d="M-11 20 L0 24 L-10 29 L-6 24 Z" fill="#d4a359" />
-          <path class="scarf-flutter" d="M18 14 Q9 12 2 15" fill="none" stroke="#fbbf24" stroke-width="2.2" stroke-linecap="round" />
-          <path d="M16 21 C18 12 28 11 31 19 L25 22 Z" fill="#091326" />
-          <circle cx="25" cy="10" r="4" fill="#091326" />
-          <path d="M18 9 L26 1 L32 9 Z" fill="#091326" />
-          <line x1="17" y1="9" x2="33" y2="9" stroke="#091326" stroke-width="1.8" stroke-linecap="round" />
+          <line x1="-4" y1="24" x2="46" y2="18" stroke="#d4a359" stroke-width="2.4" stroke-linecap="round" />
+          <path d="M-11 20 L0 24 L-10 29 L-6 24 Z" fill="#e5b869" />
+          <path class="scarf-flutter" d="M18 14 Q9 12 2 15" fill="none" stroke="#fbbf24" stroke-width="2.4" stroke-linecap="round" />
+          <path d="M16 21 C18 12 28 11 31 19 L25 22 Z" fill="#070d1e" />
+          <circle cx="25" cy="10" r="4" fill="#070d1e" />
+          <path d="M18 9 L26 1 L32 9 Z" fill="#070d1e" />
+          <line x1="17" y1="9" x2="33" y2="9" stroke="#070d1e" stroke-width="1.8" stroke-linecap="round" />
         </g>
       </g>
 
       <g class="broom-rider broom-3">
-        <circle cx="62" cy="11" r="2.8" fill="#fde68a" />
-        <circle cx="62" cy="11" r="7" fill="#fde68a" opacity="0.28" />
-        <line x1="-38" y1="21" x2="-3" y2="21" stroke="url(#broomTrail)" stroke-width="2" stroke-linecap="round" />
-        <line x1="-3" y1="22" x2="42" y2="16" stroke="#c9975b" stroke-width="2.2" stroke-linecap="round" />
-        <path d="M-10 19 L0 22 L-9 26 L-5 22 Z" fill="#d4a359" />
-        <path class="scarf-flutter" d="M15 14 Q7 12 1 15" fill="none" stroke="#f87171" stroke-width="2" stroke-linecap="round" />
-        <path d="M14 20 C17 12 26 11 29 18 L22 21 Z" fill="#091326" />
-        <circle cx="24" cy="10" r="3.6" fill="#091326" />
+        <circle cx="64" cy="11" r="3" fill="#fde68a" />
+        <circle cx="64" cy="11" r="8" fill="#fde68a" opacity="0.32" />
+        <line x1="-42" y1="21" x2="-3" y2="21" stroke="url(#broomTrail)" stroke-width="2.2" stroke-linecap="round" />
+        <line x1="-3" y1="22" x2="42" y2="16" stroke="#d4a359" stroke-width="2.2" stroke-linecap="round" />
+        <path d="M-10 19 L0 22 L-9 26 L-5 22 Z" fill="#e5b869" />
+        <path class="scarf-flutter" d="M15 14 Q7 12 1 15" fill="none" stroke="#f87171" stroke-width="2.2" stroke-linecap="round" />
+        <path d="M14 20 C17 12 26 11 29 18 L22 21 Z" fill="#070d1e" />
+        <circle cx="24" cy="10" r="3.8" fill="#070d1e" />
       </g>
 
-      <!-- BACKGROUND SNOWY OWL GLIDING IN THE DISTANCE -->
+      <!-- DISTANT SNOWY OWL GLIDING ACROSS THE TWILIGHT SKY -->
       <g class="hw-owl-fly">
         <ellipse cx="18" cy="14" rx="9" ry="5.5" fill="#f8fafc" />
         <circle cx="26" cy="12" r="4.5" fill="#ffffff" />
@@ -294,28 +100,29 @@
       </g>
 
       <!-- GENTLE FALLING CHRISTMAS SNOWFLAKES & GOLDEN FIREFLIES -->
-      <g class="hw-snow hw-snow-1" fill="#f8fafc" opacity="0.55">
-        <circle cx="110" cy="40" r="2.2" />
-        <circle cx="320" cy="120" r="1.8" />
-        <circle cx="540" cy="30" r="2.4" />
-        <circle cx="780" cy="80" r="1.9" />
-        <circle cx="1010" cy="50" r="2.3" />
-        <circle cx="1260" cy="110" r="2" />
-        <circle cx="1390" cy="35" r="1.7" />
+      <g class="hw-snow hw-snow-1" fill="#f8fafc" opacity="0.65">
+        <circle cx="110" cy="40" r="2.4" />
+        <circle cx="320" cy="120" r="2" />
+        <circle cx="540" cy="30" r="2.6" />
+        <circle cx="780" cy="80" r="2.1" />
+        <circle cx="1010" cy="50" r="2.4" />
+        <circle cx="1260" cy="110" r="2.2" />
+        <circle cx="1390" cy="35" r="1.9" />
       </g>
-      <g class="hw-snow hw-snow-2" fill="#e0f2fe" opacity="0.4">
-        <circle cx="210" cy="70" r="1.7" />
-        <circle cx="440" cy="15" r="2.1" />
-        <circle cx="660" cy="95" r="1.6" />
-        <circle cx="905" cy="25" r="2.2" />
-        <circle cx="1145" cy="85" r="1.8" />
-        <circle cx="1340" cy="65" r="2.1" />
+      <g class="hw-snow hw-snow-2" fill="#e0f2fe" opacity="0.48">
+        <circle cx="210" cy="70" r="1.9" />
+        <circle cx="440" cy="15" r="2.3" />
+        <circle cx="660" cy="95" r="1.8" />
+        <circle cx="905" cy="25" r="2.4" />
+        <circle cx="1145" cy="85" r="2" />
+        <circle cx="1340" cy="65" r="2.2" />
       </g>
       <g fill="#ffe082">
-        <circle class="firefly f1" cx="95" cy="540" r="3" />
-        <circle class="firefly f2" cx="220" cy="740" r="2.6" />
-        <circle class="firefly f3" cx="1215" cy="520" r="3" />
-        <circle class="firefly f4" cx="1335" cy="710" r="2.8" />
+        <circle class="firefly f1" cx="115" cy="580" r="3.2" />
+        <circle class="firefly f2" cx="255" cy="740" r="2.8" />
+        <circle class="firefly f3" cx="1195" cy="560" r="3.2" />
+        <circle class="firefly f4" cx="1325" cy="710" r="3" />
+        <circle class="firefly f2" cx="680" cy="730" r="2.6" />
       </g>
     </svg>
     <div class="hogwarts-scenic-vignette"></div>
@@ -377,9 +184,57 @@
         </div>
         <div class="env-front">
           <div class="env-stitch" aria-hidden="true"></div>
-          <div class="owl-postmark" aria-hidden="true">
-            <span>OWL POST</span>
-            <small>HOGSMEADE</small>
+          <div class="hp-postage-stamp" aria-hidden="true">
+            <svg viewBox="0 0 88 80" width="76" height="69" xmlns="http://www.w3.org/2000/svg">
+              <!-- Subtle inked postmark cancellation waves crossing stamp edge -->
+              <g stroke="rgba(42, 27, 16, 0.36)" stroke-width="1.2" fill="none" stroke-linecap="round">
+                <path d="M2 28 Q9 24 16 28 T30 28" />
+                <path d="M2 35 Q9 31 16 35 T30 35" />
+                <path d="M2 42 Q9 38 16 42 T30 42" />
+                <circle cx="14" cy="35" r="11" stroke-dasharray="2.5 2" />
+              </g>
+              <!-- Perforated postage stamp body (tilted gently) -->
+              <g transform="translate(26, 4) rotate(5)">
+                <defs>
+                  <linearGradient id="stampBg" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#133d27" />
+                    <stop offset="55%" stop-color="#0a2618" />
+                    <stop offset="100%" stop-color="#06170e" />
+                  </linearGradient>
+                </defs>
+                <!-- Cream stamp paper with scalloped perforated border -->
+                <rect x="0" y="0" width="54" height="64" rx="2" fill="#fbf3df" stroke="#b89862" stroke-width="1.2" stroke-dasharray="3.2 2.4" />
+                <!-- Engraved deep emerald stamp face -->
+                <rect x="4" y="4" width="46" height="56" rx="1.5" fill="url(#stampBg)" stroke="#d4af37" stroke-width="1.2" />
+                <rect x="6.5" y="6.5" width="41" height="51" fill="none" stroke="rgba(252, 246, 186, 0.45)" stroke-width="0.7" />
+                <!-- Top engraving: OWL POST & denomination -->
+                <text x="27" y="13.5" text-anchor="middle" fill="#fcf6ba" font-family="Cinzel, serif" font-size="5.2" font-weight="700" letter-spacing="0.8">OWL POST</text>
+                <!-- Crescent moon & stars -->
+                <path d="M38 18 a4 4 0 1 0 3 6.8 a3.3 3.3 0 1 1 -3 -6.8 Z" fill="#ffe699" />
+                <circle cx="15" cy="20" r="0.9" fill="#fcf6ba" />
+                <circle cx="22" cy="18" r="0.7" fill="#fcf6ba" />
+                <!-- Miniature Hogwarts spires -->
+                <g fill="#1c5637" stroke="#d4af37" stroke-width="0.45">
+                  <rect x="12" y="34" width="7" height="12" />
+                  <polygon points="11,34 15.5,27 20,34" />
+                  <rect x="20" y="29" width="8" height="17" />
+                  <polygon points="19,29 24,20 29,29" />
+                  <rect x="29" y="33" width="9" height="13" />
+                  <polygon points="28,33 33.5,25 39,33" />
+                </g>
+                <!-- Tiny golden castle windows -->
+                <rect x="23" y="34" width="2" height="3.5" rx="1" fill="#ffd97d" />
+                <rect x="14.5" y="37" width="1.8" height="3" rx="0.9" fill="#ffd97d" />
+                <rect x="32.5" y="37" width="1.8" height="3" rx="0.9" fill="#ffd97d" />
+                <!-- Engraved gliding owl silhouette in gold -->
+                <path d="M24 27 Q29 21 35 23 Q30 25 27 28 Q31 28 34 31 Q28 30 24 27 Z" fill="#fcf6ba" />
+                <circle cx="23.2" cy="27.2" r="1.4" fill="#fcf6ba" />
+                <!-- Bottom denomination banner -->
+                <line x1="9" y1="47.5" x2="45" y2="47.5" stroke="#d4af37" stroke-width="0.7" />
+                <text x="15" y="54.2" text-anchor="middle" fill="#fcf6ba" font-family="Cinzel, serif" font-size="6.4" font-weight="700">9¾</text>
+                <text x="34" y="53.8" text-anchor="middle" fill="#d4af37" font-family="Cinzel, serif" font-size="4.6" font-weight="700" letter-spacing="0.4">1 SICKLE</text>
+              </g>
+            </svg>
           </div>
           <div class="env-address">
             <span class="script-name">Marissa, Peter &amp; Family</span>
@@ -604,6 +459,6 @@
     </div>
   </section>
 
-  <script src="app.js"></script>
+  <script src="app.js?v=30"></script>
 </body>
 </html>

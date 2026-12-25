@@ -259,6 +259,7 @@ async function openEnvelope() {
 
   if (prefersReducedMotion) {
     openTimers.push(setTimeout(() => {
+      document.body.classList.add('keepsake-open');
       stageEnvelope.classList.remove('active', 'opening');
       stageKeepsake.classList.add('active');
       stageKeepsake.focus({ preventScroll: true });
@@ -278,6 +279,7 @@ async function openEnvelope() {
     const peekRect = envLetterSheet.getBoundingClientRect();
 
     // Keep the envelope fixed in place as it drops away beneath the unfolding letter
+    document.body.classList.add('keepsake-open');
     stageEnvelope.classList.add('exiting');
     stageKeepsake.classList.add('active', 'keepsake-entering');
     window.scrollTo(0, 0);
@@ -328,6 +330,7 @@ envelopeTrigger.addEventListener('keydown', (e) => {
 replayBtn.addEventListener('click', () => {
   clearOpenTimers();
   resetParchmentInlineStyles();
+  document.body.classList.remove('keepsake-open');
   envelope.classList.remove('opened', 'letter-rising', 'letter-handed-off');
   stageEnvelope.classList.remove('opening', 'exiting');
   stageKeepsake.classList.remove('active', 'keepsake-entering', 'keepsake-settled');
@@ -783,6 +786,6 @@ runOwlDelivery();
 
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js').catch(() => {});
+    navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).catch(() => {});
   });
 }
