@@ -20,9 +20,8 @@
 <body>
   <canvas id="sparkCanvas" aria-hidden="true"></canvas>
 
-  <!-- STAGE 1: THE SEALED OWL-POST ENVELOPE (RUSTIC / STORYBOOK VECTOR SCENE) -->
+  <!-- STAGE 1: THE SEALED OWL-POST ENVELOPE -->
   <main id="stage-envelope" class="stage active" aria-label="Sealed Hogwarts Envelope">
-    <!-- Kurzgesagt-inspired layered twilight & Hogwarts hills backdrop -->
     <div class="rustic-backdrop" aria-hidden="true">
       <svg class="backdrop-sky-svg" viewBox="0 0 430 780" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
         <defs>
@@ -45,11 +44,9 @@
           </linearGradient>
         </defs>
 
-        <!-- Crescent Moon & Glow -->
         <circle cx="338" cy="118" r="76" fill="url(#moonGlow)" />
         <path d="M350 84a34 34 0 1 0 22 60 28 28 0 1 1-22-60Z" fill="#ffe699" />
 
-        <!-- Geometric 4-point Kurzgesagt Stars -->
         <g class="star-twinkle star-a" fill="#fff3c4">
           <path d="M68 92l3 9 9 3-9 3-3 9-3-9-9-3 9-3Z" />
           <circle cx="145" cy="70" r="2.6" />
@@ -62,17 +59,14 @@
           <circle cx="382" cy="184" r="2.8" />
         </g>
 
-        <!-- Distant Whimsical Castle Silhouette -->
         <g transform="translate(232, 470)" fill="#13382c">
           <rect x="26" y="42" width="66" height="58" rx="3" />
           <rect x="10" y="54" width="24" height="46" rx="2" />
           <rect x="84" y="50" width="24" height="50" rx="2" />
           <rect x="46" y="18" width="26" height="46" rx="2" />
-          <!-- Pointed Turret Roofs -->
           <polygon points="8,54 22,26 36,54" fill="#1b4d3c" />
           <polygon points="43,18 59,-10 75,18" fill="#1b4d3c" />
           <polygon points="82,50 96,22 110,50" fill="#1b4d3c" />
-          <!-- Warm Golden Castle Windows -->
           <rect x="55" y="28" width="8" height="12" rx="4" fill="#ffd166" />
           <rect x="18" y="64" width="6" height="9" rx="3" fill="#ffd166" />
           <rect x="93" y="62" width="6" height="9" rx="3" fill="#ffd166" />
@@ -80,11 +74,9 @@
           <rect x="66" y="62" width="7" height="11" rx="3.5" fill="#ffe699" />
         </g>
 
-        <!-- Layered Rounded Storybook Hills -->
         <path d="M0 585 Q110 530 225 568 T430 555 L430 780 L0 780 Z" fill="url(#hillBack)" />
         <path d="M0 632 Q145 585 280 626 T430 612 L430 780 L0 780 Z" fill="url(#hillMid)" />
 
-        <!-- Cute Stylized Pine Trees -->
         <g fill="#0c2d22">
           <polygon points="36,640 54,586 72,640" />
           <polygon points="42,616 54,576 66,616" fill="#144233" />
@@ -96,7 +88,6 @@
 
         <path d="M0 688 Q125 654 245 685 T430 676 L430 780 L0 780 Z" fill="url(#hillFront)" />
 
-        <!-- Cozy Floating Fireflies -->
         <circle class="firefly f1" cx="72" cy="490" r="3.5" fill="#ffe082" />
         <circle class="firefly f2" cx="358" cy="440" r="3" fill="#a7f3d0" />
         <circle class="firefly f3" cx="122" cy="605" r="3.2" fill="#ffe082" />
@@ -111,41 +102,28 @@
 
     <div class="envelope-wrap" id="envelopeTrigger" role="button" tabindex="0" aria-label="Tap to break the wax seal and open your Hogwarts letter">
       <div class="envelope" id="envelope">
-        <!-- Cute Duolingo/Kurzgesagt Cartoon Owl Perched on Envelope -->
         <div class="cute-owl" aria-hidden="true">
           <svg viewBox="0 0 110 105" width="96" height="92" xmlns="http://www.w3.org/2000/svg">
-            <!-- Little Feet gripping the envelope top -->
             <path d="M40 90l-3 8M44 90v8M48 90l3 8" stroke="#f59e0b" stroke-width="3.5" stroke-linecap="round" />
             <path d="M62 90l-3 8M66 90v8M70 90l3 8" stroke="#f59e0b" stroke-width="3.5" stroke-linecap="round" />
-            <!-- Owl Body -->
             <ellipse cx="55" cy="56" rx="34" ry="36" fill="#9c6b43" stroke="#2a1b10" stroke-width="3.2" />
-            <!-- Ear Tufts -->
             <path d="M27 32 L20 16 L38 24 Z" fill="#845632" stroke="#2a1b10" stroke-width="3" stroke-linejoin="round" />
             <path d="M83 32 L90 16 L72 24 Z" fill="#845632" stroke="#2a1b10" stroke-width="3" stroke-linejoin="round" />
-            <!-- Warm Cream Belly -->
             <ellipse cx="55" cy="68" rx="22" ry="20" fill="#f7e6c4" />
-            <!-- Cute Belly Feather Marks -->
             <path d="M46 66q4 4 8 0M56 66q4 4 8 0M51 74q4 4 8 0" fill="none" stroke="#c9a97c" stroke-width="2.2" stroke-linecap="round" />
-            <!-- Folded Wings -->
             <path d="M21 52c-6 14 0 28 11 32 3-10 1-24-11-32Z" fill="#7d4f2d" stroke="#2a1b10" stroke-width="3" stroke-linejoin="round" />
             <path d="M89 52c6 14 0 28-11 32-3-10-1-24 11-32Z" fill="#7d4f2d" stroke="#2a1b10" stroke-width="3" stroke-linejoin="round" />
-            <!-- Eye Circles -->
             <circle cx="42" cy="40" r="14" fill="#fffaf0" stroke="#2a1b10" stroke-width="3" />
             <circle cx="68" cy="40" r="14" fill="#fffaf0" stroke="#2a1b10" stroke-width="3" />
-            <!-- Big Expressive Pupils -->
             <circle class="owl-eye" cx="44" cy="40" r="6.5" fill="#1e293b" />
             <circle class="owl-eye" cx="66" cy="40" r="6.5" fill="#1e293b" />
             <circle cx="46.5" cy="37.5" r="2.3" fill="#ffffff" />
             <circle cx="68.5" cy="37.5" r="2.3" fill="#ffffff" />
-            <!-- Rosy Cheeks -->
             <ellipse cx="30" cy="49" rx="4.5" ry="2.8" fill="#f48fb1" opacity="0.65" />
             <ellipse cx="80" cy="49" rx="4.5" ry="2.8" fill="#f48fb1" opacity="0.65" />
-            <!-- Cute Orange Beak -->
             <polygon points="50,43 60,43 55,52" fill="#fbbf24" stroke="#2a1b10" stroke-width="2.6" stroke-linejoin="round" />
-            <!-- Cozy Slytherin Scarf -->
             <path d="M27 56c16 8 40 8 56 0l-3 10c-16 7-34 7-50 0Z" fill="#1e6b3d" stroke="#2a1b10" stroke-width="2.8" stroke-linejoin="round" />
             <path d="M40 59l-2 9M55 61v9M70 59l2 9" stroke="#ffd166" stroke-width="3.2" stroke-linecap="round" />
-            <!-- Scarf Tail -->
             <path d="M68 64l10 20-10 3-8-21Z" fill="#1e6b3d" stroke="#2a1b10" stroke-width="2.6" stroke-linejoin="round" />
             <path d="M67 76l8-2" stroke="#ffd166" stroke-width="3" stroke-linecap="round" />
           </svg>
@@ -185,115 +163,75 @@
     </div>
   </main>
 
-  <!-- STAGE 2: HOGWARTS LETTER + FAMILY PORTRAIT SLIDESHOW -->
-  <section id="stage-letter" class="stage" aria-label="Hogwarts Acceptance Letter">
-    <div class="big-parchment" id="bigParchment">
-      <div class="hogwarts-letterhead">
-        <p class="letter-school">HOGWARTS SCHOOL of WITCHCRAFT and WIZARDRY</p>
-        <p class="letter-motto">Draco Dormiens Nunquam Titillandus</p>
-        <p class="letter-headmasters">Intended Parents: Ryan &amp; Lee Doan<br /><small>Order of Merlin, First Class • Chief Warlocks of NYC</small></p>
-      </div>
-
-      <p class="big-letter-body">
-        <strong>Dear Marissa, Peter &amp; Family,</strong><br />
-        By order of the <em>Ministry of Gratitude</em>, you are cordially invited to a <strong>Wizarding World Family Day</strong> at Universal Orlando.
-      </p>
-
-      <!-- MOVING WIZARDING PORTRAIT SLIDESHOW -->
-      <figure class="portrait-frame" aria-label="Hogwarts Family Portrait Slideshow">
-        <div class="portrait-stage">
-          <img src="assets/daily-prophet-family.jpg" alt="Marissa, Peter, McKynlee, Bryan, and Nicholas in Slytherin sweaters at Hogwarts" class="portrait-slide active" />
-          <img src="assets/daily-prophet-trevor.jpg" alt="Marissa, Trevor, McKynlee, and Bryan in Slytherin sweaters in the Great Hall" class="portrait-slide" />
-        </div>
-        <figcaption class="portrait-caption">THE ZAZALIARIS FAMILY • 2026</figcaption>
-      </figure>
-
-      <p class="big-letter-body">
-        Words cannot thank you enough for carrying our baby boy and giving our family the greatest gift imaginable. Whenever you’re ready after May 2027—so you can ride every coaster and enjoy every Butterbeer—park tickets for your whole crew are on us.
-      </p>
-
-      <p class="big-letter-sign">With endless gratitude,<br /><span class="script-sig">Ryan &amp; Lee</span></p>
-
-      <button id="revealGiftBtn" class="reveal-gift-btn" type="button">Open Your Park Tickets →</button>
-    </div>
-  </section>
-
-  <!-- STAGE 3: FAMILY PARK TICKETS & ENCLOSED INSERTS -->
-  <section id="stage-companion" class="stage" aria-label="Wizarding World Family Park Tickets">
+  <!-- STAGE 2: UNIFIED HUMAN-FIRST KEEPSAKE (LETTER + GIFT PASS) -->
+  <section id="stage-keepsake" class="stage" aria-label="Christmas 2026 Keepsake">
     <header class="top-bar">
-      <button id="backToLetterBtn" class="ghost-btn" type="button">← Letter</button>
-      <div class="brand-chip">SLYTHERIN • 2026</div>
+      <div class="brand-chip">OWL POST • CHRISTMAS 2026</div>
       <button id="replayBtn" class="ghost-btn" type="button">Replay Seal</button>
     </header>
 
-    <div class="ticket-main">
-      <div class="card-scene">
-        <div class="ticket-card" id="ticketCard" role="button" tabindex="0" aria-label="3D Wizarding World Park Tickets">
-          <div class="card-face card-front">
-            <div class="foil-glare"></div>
-            <div class="card-border">
-              <div class="card-header">
-                <span class="crest-badge">SLYTHERIN • LOYALTY</span>
-                <span class="pass-no">NO. 9¾-1225</span>
-              </div>
+    <div class="keepsake-layout">
+      <!-- LEFT / TOP PANE: THE HEART (MOVING FAMILY PORTRAIT + NOTE) -->
+      <article class="big-parchment">
+        <figure class="portrait-frame" aria-label="Hogwarts Family Portrait Slideshow">
+          <div class="portrait-stage">
+            <img src="assets/daily-prophet-family.jpg" alt="Marissa, Peter, McKynlee, Bryan, and Nicholas in Slytherin sweaters at Hogwarts" class="portrait-slide active" />
+            <img src="assets/daily-prophet-trevor.jpg" alt="Marissa, Trevor, McKynlee, and Bryan in Slytherin sweaters in the Great Hall" class="portrait-slide" />
+          </div>
+          <figcaption class="portrait-caption">THE ZAZALIARIS FAMILY • 2026</figcaption>
+        </figure>
 
-              <div class="card-title-block">
-                <img src="assets/slytherin-crest.jpg" alt="Slytherin and Hogwarts Express Crest" class="ticket-crest-img" />
-                <p class="card-kicker">FAMILY PARK TICKETS • UNIVERSAL ORLANDO</p>
-                <div class="scratch-box" id="scratchBox">
+        <p class="big-letter-body">
+          <strong>Dear Marissa, Peter &amp; Family,</strong>
+        </p>
+
+        <p class="big-letter-body">
+          Words cannot thank you enough for carrying our baby boy and giving our family the greatest gift imaginable. Whenever you’re ready after May 2027—so you can ride every coaster and enjoy every Butterbeer—a Wizarding World Family Day is on us.
+        </p>
+
+        <p class="big-letter-sign">With endless gratitude,<br /><span class="script-sig">Ryan &amp; Lee</span></p>
+      </article>
+
+      <!-- RIGHT / BOTTOM PANE: THE GIFT PASS + EFFORTLESS ACTION -->
+      <div class="supporting-pane">
+        <div class="card-scene">
+          <div class="ticket-card" id="ticketCard" role="button" tabindex="0" aria-label="Wizarding World Family Pass">
+            <div class="card-face card-front">
+              <div class="foil-glare"></div>
+              <div class="card-border">
+                <div class="card-header">
+                  <span class="crest-badge">SLYTHERIN • LOYALTY</span>
+                  <span class="pass-no">NO. 9¾-1225</span>
+                </div>
+
+                <div class="card-title-block">
+                  <img src="assets/slytherin-crest.jpg" alt="Slytherin and Hogwarts Express Crest" class="ticket-crest-img" />
+                  <p class="card-kicker">UNIVERSAL ORLANDO RESORT</p>
                   <h1>The Wizarding World<br />of Harry Potter</h1>
                   <p class="recipient-line">Marissa, Peter &amp; Crew</p>
-                  <canvas id="scratchCanvas" aria-label="Scratch off gold foil to reveal destination"></canvas>
-                  <button id="scratchFallbackBtn" class="scratch-fallback" type="button">Swipe foil or tap to reveal</button>
                 </div>
-              </div>
 
-              <div class="perforation"></div>
+                <div class="perforation"></div>
 
-              <div class="card-details">
-                <div class="detail-row">
-                  <span class="label">PARK</span>
-                  <span class="value">Universal Orlando Resort</span>
-                </div>
-                <div class="detail-row">
-                  <span class="label">TICKETS</span>
-                  <span class="value">Park-to-Park • Diagon Alley &amp; Hogsmeade</span>
-                </div>
-                <div class="detail-row">
-                  <span class="label">DATES</span>
-                  <span class="value">Your Choice (After May 2027)</span>
-                </div>
-                <div class="detail-row">
-                  <span class="label">EXPIRES</span>
-                  <span class="value gold-text">Never</span>
-                </div>
-              </div>
+                <p class="pass-promise">
+                  Park-to-Park tickets for all six of you &bull; Any day after May 2027 &bull; Never expires
+                </p>
 
-              <div class="card-footer">
-                <span>FROM RYAN &amp; LEE — WITH LOVE</span>
+                <div class="card-footer">
+                  <span>FROM RYAN &amp; LEE — WITH LOVE</span>
+                </div>
               </div>
             </div>
           </div>
         </div>
-      </div>
 
-      <div class="supporting-pane">
-        <!-- SIMPLE SEND YOUR OWL PANEL (NO DATE FORM) -->
-        <div class="stationery-panel">
-          <h2>Send Your Owl When Ready</h2>
-          <p class="panel-note">Pick any day after May 2027, send word, and we’ll book your tickets.</p>
-          <div class="action-grid">
-            <a id="owlSmsBtn" class="emerald-btn" href="#">Text Lee</a>
-            <a id="owlEmailBtn" class="gold-outline-btn" href="#">Email Lee</a>
+        <div class="owl-action-block">
+          <a id="owlSmsBtn" class="emerald-btn" href="#">Text Lee When You’re Ready</a>
+          <div class="secondary-links">
+            <a id="owlEmailBtn" class="quiet-link" href="#">or email Lee</a>
+            <span class="insert-sep" aria-hidden="true">•</span>
+            <button id="openGuideBtn" class="quiet-link" type="button">View our family park tips</button>
           </div>
-          <button id="copyOwlBtn" class="subtle-link-btn" type="button">Copy Owl Post Message</button>
-        </div>
-
-        <!-- BLENDED STATIONERY INSERTS (NO EMOJIS, NO APP BAR) -->
-        <div class="inserts-bar">
-          <button class="insert-link" data-modal="modalGuide" type="button">I. Crew Park Guide</button>
-          <span class="insert-sep" aria-hidden="true">•</span>
-          <button class="insert-link" data-modal="modalSpells" type="button">II. Family Spellbook</button>
         </div>
       </div>
     </div>
@@ -349,22 +287,6 @@
             <span>Diagon Alley • Butterbeer soft-serve &amp; Clotted Cream scoops in the shade.</span>
           </li>
         </ul>
-      </div>
-    </div>
-
-    <!-- MODAL: FAMILY SPELLBOOK -->
-    <div class="modal-backdrop modal-glass-bg" id="modalSpells" role="dialog" aria-modal="true" aria-label="Family Spellbook">
-      <div class="modal-sheet vault-modal center-text">
-        <button class="modal-close" type="button" aria-label="Close">×</button>
-        <h2>Family Spellbook</h2>
-        <p class="subcopy">Tap a spell to cast wand sparks over your tickets.</p>
-        <div class="spell-grid">
-          <button class="spell-btn" data-spell="lumos" data-name="Lumos" type="button">Lumos<small>Golden Starlight</small></button>
-          <button class="spell-btn" data-spell="serpensortia" data-name="Serpensortia" type="button">Serpensortia<small>Slytherin Emerald</small></button>
-          <button class="spell-btn" data-spell="expecto" data-name="Expecto Patronum" type="button">Expecto Patronum<small>Silver Mist</small></button>
-          <button class="spell-btn" data-spell="incendio" data-name="Incendio" type="button">Incendio<small>Dragon Ember</small></button>
-        </div>
-        <p id="spellStatus" class="spell-status">Tap any spell above to cast.</p>
       </div>
     </div>
   </section>
