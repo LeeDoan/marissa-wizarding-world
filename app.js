@@ -4,6 +4,8 @@ const stageEnvelope = document.getElementById('stage-envelope');
 const stageKeepsake = document.getElementById('stage-keepsake');
 const envelopeTrigger = document.getElementById('envelopeTrigger');
 const envelope = document.getElementById('envelope');
+const envLetterSheet = document.getElementById('envLetterSheet');
+const bigParchment = document.getElementById('bigParchment');
 const ticketCard = document.getElementById('ticketCard');
 const replayBtn = document.getElementById('replayBtn');
 
@@ -121,9 +123,27 @@ if (slides.length > 1) {
 }
 
 // --- STAGE TRANSITIONS ---
+let openTimers = [];
+
+function clearOpenTimers() {
+  openTimers.forEach((id) => clearTimeout(id));
+  openTimers = [];
+}
+
+function resetParchmentInlineStyles() {
+  bigParchment.style.transition = '';
+  bigParchment.style.transform = '';
+  bigParchment.style.transformOrigin = '';
+  bigParchment.style.clipPath = '';
+  bigParchment.style.opacity = '';
+  bigParchment.style.willChange = '';
+}
+
 async function openEnvelope() {
   if (envelope.classList.contains('opened')) return;
+  clearOpenTimers();
   envelope.classList.add('opened');
+  stageEnvelope.classList.add('opening');
   if (navigator.vibrate) navigator.vibrate([25, 20, 45]);
   playLumosChime(784, 1174.66);
   const rect = envelope.getBoundingClientRect();
@@ -139,11 +159,65 @@ async function openEnvelope() {
   }
 
   localStorage.setItem(STORAGE_UNLOCKED, '1');
-  setTimeout(() => {
-    stageEnvelope.classList.remove('active');
-    stageKeepsake.classList.add('active');
-    stageKeepsake.focus({ preventScroll: true });
-  }, prefersReducedMotion ? 100 : 950);
+
+  if (prefersReducedMotion) {
+    openTimers.push(setTimeout(() => {
+      stageEnvelope.classList.remove('active', 'opening');
+      stageKeepsake.classList.add('active');
+      stageKeepsake.focus({ preventScroll: true });
+    }, 100));
+    return;
+  }
+
+  // Beat 2: Letter slides upward out of the open envelope pocket
+  openTimers.push(setTimeout(() => {
+    envelope.classList.add('letter-rising');
+    const peekRect = envelope.getBoundingClientRect();
+    spawnSparks(peekRect.left + peekRect.width / 2, peekRect.top - 24, 24);
+  }, 260));
+
+  // Beat 3: Seamless FLIP unfold from the emerged letter into the full parchment
+  openTimers.push(setTimeout(() => {
+    const peekRect = envLetterSheet.getBoundingClientRect();
+
+    // Keep the envelope fixed in place as it drops away beneath the unfolding letter
+    stageEnvelope.classList.add('exiting');
+    stageKeepsake.classList.add('active', 'keepsake-entering');
+    window.scrollTo(0, 0);
+
+    const letterRect = bigParchment.getBoundingClientRect();
+    const scale = Math.max(0.55, Math.min(1, peekRect.width / letterRect.width));
+    const dx = (peekRect.left + peekRect.width / 2) - (letterRect.left + letterRect.width / 2);
+    const dy = peekRect.top - letterRect.top;
+    const visibleUnscaledH = peekRect.height / scale;
+    const clipBottomPct = Math.max(0, Math.min(76, (1 - visibleUnscaledH / letterRect.height) * 100));
+
+    // Place full parchment precisely over the emerged letter sheet
+    bigParchment.style.willChange = 'transform, clip-path, opacity';
+    bigParchment.style.transformOrigin = 'top center';
+    bigParchment.style.transition = 'none';
+    bigParchment.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0) scale(${scale.toFixed(4)})`;
+    bigParchment.style.clipPath = `inset(0 0 ${clipBottomPct.toFixed(1)}% 0 round 12px)`;
+    bigParchment.style.opacity = '0.96';
+
+    // Force layout flush before starting the smooth unfold
+    void bigParchment.offsetHeight;
+
+    envelope.classList.add('letter-handed-off');
+    stageKeepsake.classList.add('keepsake-settled');
+    bigParchment.style.transition =
+      'transform 0.76s cubic-bezier(0.22, 1, 0.36, 1), clip-path 0.76s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease';
+    bigParchment.style.transform = 'translate3d(0, 0, 0) scale(1)';
+    bigParchment.style.clipPath = 'inset(0 0 0% 0 round 16px)';
+    bigParchment.style.opacity = '1';
+
+    openTimers.push(setTimeout(() => {
+      stageEnvelope.classList.remove('active', 'opening', 'exiting');
+      stageKeepsake.classList.remove('keepsake-entering', 'keepsake-settled');
+      resetParchmentInlineStyles();
+      stageKeepsake.focus({ preventScroll: true });
+    }, 820));
+  }, 920));
 }
 
 envelopeTrigger.addEventListener('click', openEnvelope);
@@ -155,9 +229,13 @@ envelopeTrigger.addEventListener('keydown', (e) => {
 });
 
 replayBtn.addEventListener('click', () => {
-  envelope.classList.remove('opened');
-  stageKeepsake.classList.remove('active');
+  clearOpenTimers();
+  resetParchmentInlineStyles();
+  envelope.classList.remove('opened', 'letter-rising', 'letter-handed-off');
+  stageEnvelope.classList.remove('opening', 'exiting');
+  stageKeepsake.classList.remove('active', 'keepsake-entering', 'keepsake-settled');
   stageEnvelope.classList.add('active');
+  window.scrollTo(0, 0);
   envelopeTrigger.focus({ preventScroll: true });
 });
 

@@ -14,7 +14,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,600&family=Fredoka:wght@500;600;700&family=Pinyon+Script&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,600&family=Fredoka:wght@500;600;700&family=Pinyon+Script&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -130,8 +130,13 @@
         </div>
 
         <div class="env-back"></div>
-        <div class="env-letter-peek">
-          <span>HOGWARTS EXPRESS</span>
+        <div class="env-letter-peek" id="envLetterSheet" aria-hidden="true">
+          <div class="peek-inner">
+            <span class="peek-kicker">OWL POST • CHRISTMAS 2026</span>
+            <span class="peek-salutation">Dear Marissa, Peter, and Family,</span>
+            <span class="peek-body">Words cannot thank you enough for carrying our baby boy and giving our family the greatest gift imaginable…</span>
+            <span class="peek-sig">Ryan and Lee</span>
+          </div>
         </div>
         <div class="env-front">
           <div class="env-stitch" aria-hidden="true"></div>
@@ -171,7 +176,7 @@
 
     <div class="keepsake-layout">
       <!-- LEFT / TOP PANE: THE HEART (MOVING FAMILY PORTRAIT + NOTE) -->
-      <article class="big-parchment">
+      <article class="big-parchment" id="bigParchment">
         <figure class="portrait-frame" aria-label="Hogwarts Family Portrait Slideshow">
           <div class="portrait-stage">
             <img src="assets/daily-prophet-family.jpg" alt="Marissa, Peter, McKynlee, Bryan, and Nicholas in Slytherin sweaters at Hogwarts" class="portrait-slide active" />
@@ -181,14 +186,22 @@
         </figure>
 
         <p class="big-letter-body">
-          <strong>Dear Marissa, Peter &amp; Family,</strong>
+          <strong>Dear Marissa, Peter, and Family,</strong>
         </p>
 
         <p class="big-letter-body">
-          Words cannot thank you enough for carrying our baby boy and giving our family the greatest gift imaginable. Whenever you’re ready after May 2027—so you can ride every coaster and enjoy every Butterbeer—we would love to buy tickets for your family to The Wizarding World of Harry Potter.
+          Words cannot thank you enough for carrying our baby boy and giving our family the greatest gift imaginable.
         </p>
 
-        <p class="big-letter-sign">With endless gratitude,<br /><span class="script-sig">Ryan &amp; Lee</span></p>
+        <p class="big-letter-body">
+          Now we want to bring a little magic into your life! After the gummy bear is born (so you can ride the rides and drink the butterbeer!), we’d love to buy tickets for your family to the Wizarding World of Harry Potter.
+        </p>
+
+        <p class="big-letter-body">
+          We hope this brings a little extra joy to your Christmas!
+        </p>
+
+        <p class="big-letter-sign">With endless gratitude,<br /><span class="script-sig">Ryan and Lee</span></p>
       </article>
 
       <!-- RIGHT / BOTTOM PANE: THE GIFT PASS + EFFORTLESS ACTION -->
@@ -212,30 +225,92 @@
             </button>
           </div>
           <div id="snitchToast" class="snitch-toast" aria-live="polite"></div>
-          <div class="ticket-card" id="ticketCard" role="button" tabindex="0" aria-label="Wizarding World Family Pass (tap for golden sparks)">
+          <div class="ticket-card" id="ticketCard" role="button" tabindex="0" aria-label="Wizarding World Family Boarding Ticket (tap for golden sparks)">
             <div class="card-face card-front">
               <div class="foil-glare"></div>
               <div class="card-border">
                 <div class="card-header">
-                  <span class="crest-badge">SLYTHERIN • LOYALTY</span>
+                  <span class="crest-badge">HOGWARTS EXPRESS</span>
                   <span class="pass-no">NO. 9¾-1225</span>
                 </div>
 
                 <div class="card-title-block">
                   <img src="assets/slytherin-crest.jpg" alt="Slytherin and Hogwarts Express Crest" class="ticket-crest-img" />
-                  <p class="card-kicker">UNIVERSAL ORLANDO RESORT</p>
+                  <p class="card-kicker">UNIVERSAL ORLANDO RESORT • OFFICIAL PASSAGE</p>
                   <h1>The Wizarding World<br />of Harry Potter</h1>
                   <p class="recipient-line">Marissa, Peter &amp; Crew</p>
                 </div>
 
-                <div class="perforation"></div>
+                <div class="ticket-route" aria-label="Route from Diagon Alley to Hogsmeade">
+                  <div class="route-stop">
+                    <span class="route-code">KNG</span>
+                    <span class="route-name">Diagon Alley</span>
+                    <small class="route-sub">Platform 9¾</small>
+                  </div>
+                  <div class="route-bridge" aria-hidden="true">
+                    <span class="route-line"></span>
+                    <svg class="route-train-icon" viewBox="0 0 28 18" width="26" height="16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M2 13h22l2-3-3-4h-6V3h-3v3H8V5H4v8Z" fill="#fcf6ba" opacity="0.92"/>
+                      <circle cx="8" cy="14.5" r="2.1" fill="#bf953f" stroke="#041c13" stroke-width="1"/>
+                      <circle cx="15" cy="14.5" r="2.1" fill="#bf953f" stroke="#041c13" stroke-width="1"/>
+                      <circle cx="21" cy="14.5" r="2.1" fill="#bf953f" stroke="#041c13" stroke-width="1"/>
+                    </svg>
+                    <span class="route-line"></span>
+                  </div>
+                  <div class="route-stop route-stop-right">
+                    <span class="route-code">HGS</span>
+                    <span class="route-name">Hogsmeade</span>
+                    <small class="route-sub">Hogwarts Castle</small>
+                  </div>
+                </div>
 
-                <p class="pass-promise">
-                  Park-to-Park tickets (Hogwarts Express included!) &bull; Any day after May 2027 &bull; Never expires
-                </p>
+                <div class="ticket-manifest">
+                  <div class="manifest-cell">
+                    <span class="manifest-label">DEPARTURE</span>
+                    <strong class="manifest-val">11:00 AM Sharp</strong>
+                  </div>
+                  <div class="manifest-cell">
+                    <span class="manifest-label">CARRIAGE</span>
+                    <strong class="manifest-val">Coach 7 • Comp. C</strong>
+                  </div>
+                  <div class="manifest-cell">
+                    <span class="manifest-label">HOUSE SEAL</span>
+                    <strong class="manifest-val">Slytherin Loyalty</strong>
+                  </div>
+                  <div class="manifest-cell">
+                    <span class="manifest-label">LUGGAGE</span>
+                    <strong class="manifest-val">Owl, Wand &amp; Trunk</strong>
+                  </div>
+                  <div class="manifest-cell manifest-cell-wide">
+                    <span class="manifest-label">PASS TYPE &amp; VALIDITY</span>
+                    <strong class="manifest-val">Park-to-Park (Hogwarts Express Included) • Any Day After May 2027</strong>
+                  </div>
+                  <div class="ministry-stamp" aria-hidden="true">
+                    <span>MINISTRY</span>
+                    <strong>APPROVED</strong>
+                    <small>NO EXPIRY</small>
+                  </div>
+                </div>
+
+                <div class="perforation">
+                  <span class="perf-label">CONDUCTOR’S STUB</span>
+                </div>
+
+                <div class="ticket-stub">
+                  <div class="stub-col">
+                    <span class="stub-kicker">ENGINE NO. 5972</span>
+                    <span class="stub-text">Valid for Return Journey • Never Expires</span>
+                  </div>
+                  <div class="stub-badge">
+                    <span class="stub-admit">ADMIT</span>
+                    <strong class="stub-crew">FAMILY</strong>
+                  </div>
+                </div>
 
                 <div class="card-footer">
-                  <span>FROM RYAN &amp; LEE — WITH LOVE</span>
+                  <span class="punch-hole" aria-hidden="true"></span>
+                  <span>ISSUED BY RYAN &amp; LEE — OWL POST</span>
+                  <span class="punch-hole" aria-hidden="true"></span>
                 </div>
               </div>
             </div>
