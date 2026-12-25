@@ -8,12 +8,8 @@ const ticketCard = document.getElementById('ticketCard');
 const replayBtn = document.getElementById('replayBtn');
 
 const owlSmsBtn = document.getElementById('owlSmsBtn');
-const owlEmailBtn = document.getElementById('owlEmailBtn');
-const openGuideBtn = document.getElementById('openGuideBtn');
-const modalGuide = document.getElementById('modalGuide');
 
 const LEE_PHONE = '+14077708771';
-const LEE_EMAIL = 'lee.n.doan@gmail.com';
 const OWL_MESSAGE =
   'Owl Post from Marissa & Peter! We are ready to pick our Wizarding World of Harry Potter family day!';
 
@@ -172,32 +168,9 @@ function enableGyro() {
   });
 }
 
-// --- OWL POST LINKS ---
+// --- OWL POST LINK ---
 const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
 owlSmsBtn.href = `sms:${LEE_PHONE}${isIOS ? '&body=' : '?body='}${encodeURIComponent(OWL_MESSAGE)}`;
-owlEmailBtn.href = `mailto:${LEE_EMAIL}?subject=${encodeURIComponent('Owl Post: Wizarding World Family Day!')}&body=${encodeURIComponent(OWL_MESSAGE)}`;
-
-// --- CREW PARK GUIDE MODAL & FILTERS ---
-openGuideBtn.addEventListener('click', () => {
-  modalGuide.classList.add('open');
-});
-
-modalGuide.addEventListener('click', (e) => {
-  if (e.target === modalGuide || e.target.classList.contains('modal-close')) {
-    modalGuide.classList.remove('open');
-  }
-});
-
-document.querySelectorAll('.chip').forEach((chip) => {
-  chip.addEventListener('click', () => {
-    document.querySelectorAll('.chip').forEach((c) => c.classList.remove('active'));
-    chip.classList.add('active');
-    const f = chip.dataset.filter;
-    document.querySelectorAll('.guide-item').forEach((item) => {
-      item.classList.toggle('hidden', f !== 'all' && item.dataset.cat !== f);
-    });
-  });
-});
 
 // --- INIT & SERVICE WORKER ---
 if (localStorage.getItem(STORAGE_UNLOCKED) === '1') {
