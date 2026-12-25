@@ -881,11 +881,4 @@ openTriviaBtn.addEventListener('click', () => {
   openModal(modalTrivia);
 });
 
-// --- INIT & SERVICE WORKER ---
-runOwlDelivery();
-
-if ('serviceWorker' in navigator) {
-  window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).catch(() => {});
-  });
-}
+// --- INIT & SERVICE WORKER -
