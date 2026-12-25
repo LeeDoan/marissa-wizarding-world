@@ -1,13 +1,14 @@
-const CACHE_NAME = 'hogwarts-pass-v30';
+const CACHE_NAME = 'hogwarts-pass-v31';
 const ASSETS = [
   './',
   './index.html',
-  './styles.css?v=30',
-  './app.js?v=30',
+  './styles.css?v=31',
+  './app.js?v=31',
   './manifest.json',
   './icon.svg',
   './apple-touch-icon.png',
   './assets/hogwarts-bg.jpg',
+  './assets/doan-crest.jpg',
   './assets/slytherin-crest.jpg',
   './assets/daily-prophet-family.jpg',
   './assets/daily-prophet-trevor.jpg',

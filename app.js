@@ -7,6 +7,7 @@ const envelope = document.getElementById('envelope');
 const envLetterSheet = document.getElementById('envLetterSheet');
 const bigParchment = document.getElementById('bigParchment');
 const ticketCard = document.getElementById('ticketCard');
+const familyCrestBtn = document.getElementById('familyCrestBtn');
 const replayBtn = document.getElementById('replayBtn');
 
 const owlSmsBtn = document.getElementById('owlSmsBtn');
@@ -167,15 +168,104 @@ function animateParticles() {
   }
 }
 
-// --- MOVING WIZARDING PORTRAIT SLIDESHOW ---
+// --- SWIPEABLE + AUTO-SCROLLING WIZARDING PORTRAIT CAROUSEL ---
+const portraitStage = document.getElementById('portraitStage');
 const slides = document.querySelectorAll('.portrait-slide');
+const portraitDots = document.querySelectorAll('.portrait-dot');
 let slideIdx = 0;
+let slideAutoTimer = null;
+
+function showSlide(nextIdx) {
+  if (slides.length === 0) return;
+  const target = (nextIdx + slides.length) % slides.length;
+  slides[slideIdx].classList.remove('active');
+  if (portraitDots[slideIdx]) {
+    portraitDots[slideIdx].classList.remove('active');
+    portraitDots[slideIdx].setAttribute('aria-selected', 'false');
+  }
+  slideIdx = target;
+  slides[slideIdx].classList.add('active');
+  if (portraitDots[slideIdx]) {
+    portraitDots[slideIdx].classList.add('active');
+    portraitDots[slideIdx].setAttribute('aria-selected', 'true');
+  }
+}
+
+function resetSlideAutoTimer() {
+  clearInterval(slideAutoTimer);
+  if (slides.length > 1) {
+    slideAutoTimer = setInterval(() => showSlide(slideIdx + 1), 5000);
+  }
+}
+
 if (slides.length > 1) {
-  setInterval(() => {
-    slides[slideIdx].classList.remove('active');
-    slideIdx = (slideIdx + 1) % slides.length;
-    slides[slideIdx].classList.add('active');
-  }, 5500);
+  resetSlideAutoTimer();
+
+  portraitDots.forEach((dot, idx) => {
+    dot.addEventListener('click', () => {
+      showSlide(idx);
+      resetSlideAutoTimer();
+    });
+  });
+
+  if (portraitStage) {
+    let swipeStartX = 0;
+    let swipeStartY = 0;
+    let swipeActive = false;
+    let lastSwipeAt = 0;
+
+    const triggerSwipe = (dx, dy) => {
+      const now = Date.now();
+      if (now - lastSwipeAt < 250) return;
+      if (Math.abs(dx) >= 32 && Math.abs(dx) > Math.abs(dy)) {
+        lastSwipeAt = now;
+        showSlide(dx < 0 ? slideIdx + 1 : slideIdx - 1);
+        resetSlideAutoTimer();
+      }
+    };
+
+    portraitStage.addEventListener('pointerdown', (e) => {
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      swipeStartX = e.clientX;
+      swipeStartY = e.clientY;
+      swipeActive = true;
+    });
+
+    portraitStage.addEventListener('pointerup', (e) => {
+      if (!swipeActive) return;
+      swipeActive = false;
+      triggerSwipe(e.clientX - swipeStartX, e.clientY - swipeStartY);
+    });
+    portraitStage.addEventListener('pointercancel', () => { swipeActive = false; });
+
+    let touchStartX = 0;
+    let touchStartY = 0;
+    portraitStage.addEventListener('touchstart', (e) => {
+      if (e.touches.length !== 1) return;
+      touchStartX = e.touches[0].clientX;
+      touchStartY = e.touches[0].clientY;
+    }, { passive: true });
+    portraitStage.addEventListener('touchend', (e) => {
+      if (e.changedTouches.length !== 1) return;
+      swipeActive = false;
+      triggerSwipe(
+        e.changedTouches[0].clientX - touchStartX,
+        e.changedTouches[0].clientY - touchStartY
+      );
+    }, { passive: true });
+
+    portraitStage.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        showSlide(slideIdx + 1);
+        resetSlideAutoTimer();
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        showSlide(slideIdx - 1);
+        resetSlideAutoTimer();
+      }
+    });
+  }
 }
 
 // --- OWL DELIVERY ENTRANCE SEQUENCE ---
@@ -344,6 +434,14 @@ ticketCard.addEventListener('click', (e) => {
   spawnSparks(e.clientX, e.clientY, 18);
 });
 
+if (familyCrestBtn) {
+  familyCrestBtn.addEventListener('click', () => {
+    const r = familyCrestBtn.getBoundingClientRect();
+    playLumosChime(880, 1318.51);
+    spawnSparks(r.left + r.width / 2, r.top + r.height / 2, 32);
+  });
+}
+
 ticketCard.addEventListener('keydown', (e) => {
   if (e.key === 'Enter' || e.key === ' ') {
     e.preventDefault();
@@ -419,7 +517,7 @@ goldenSnitch.addEventListener('click', (e) => {
       snitchOrbit.classList.add('retired');
     }, 380);
 
-    snitchToast.textContent = 'CHAMPION SEEKER! 10/10 • +1,500 POINTS!';
+    snitchToast.textContent = 'You caught the Snitch 10x! +1,500 Points!';
     snitchToast.classList.add('show');
     clearTimeout(snitchTimer);
     snitchTimer = setTimeout(() => snitchToast.classList.remove('show'), 4800);
@@ -439,15 +537,13 @@ goldenSnitch.addEventListener('click', (e) => {
   }, 500);
 
   if (snitchCatches === 1) {
-    snitchToast.textContent = 'Caught the Snitch! +150 Points';
-  } else if (snitchCatches === 3) {
-    snitchToast.textContent = 'Seeker! 3 Catches • +450 Points';
+    snitchToast.textContent = 'You caught the Snitch! +150 Points';
   } else {
-    snitchToast.textContent = `Caught ${snitchCatches}x! +${snitchCatches * 150} Points`;
+    snitchToast.textContent = `You caught the Snitch! +150 Points (${snitchCatches}/10)`;
   }
   snitchToast.classList.add('show');
   clearTimeout(snitchTimer);
-  snitchTimer = setTimeout(() => snitchToast.classList.remove('show'), 2400);
+  snitchTimer = setTimeout(() => snitchToast.classList.remove('show'), 2600);
 });
 
 // --- ACCESSIBLE MODAL MANAGEMENT (FOCUS TRAP + ESCAPE) ---

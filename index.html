@@ -15,10 +15,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,600&family=Fredoka:wght@500;600;700&family=Pinyon+Script&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=30" />
+  <link rel="stylesheet" href="styles.css?v=31" />
 </head>
 <body>
   <canvas id="sparkCanvas" aria-hidden="true"></canvas>
+  <div id="snitchToast" class="snitch-toast" aria-live="polite"></div>
 
   <!-- UNIFIED EVER-PRESENT FULL-BLEED HOGWARTS BACKDROP + LIVE ANIMATIONS -->
   <div class="hogwarts-scenic-bg" aria-hidden="true">
@@ -275,13 +276,20 @@
         <div class="scroll-paper">
           <div class="scroll-inner-frame" aria-hidden="true"></div>
 
-          <figure class="portrait-frame" aria-label="Hogwarts Family Portrait Slideshow">
-            <div class="portrait-stage">
-              <img src="assets/daily-prophet-family.jpg" alt="Marissa, Peter, McKynlee, Bryan, and Nicholas in Slytherin sweaters at Hogwarts" class="portrait-slide active" />
-              <img src="assets/daily-prophet-trevor.jpg" alt="Marissa, Trevor, McKynlee, and Bryan in Slytherin sweaters in the Great Hall" class="portrait-slide" />
-              <img src="assets/daily-prophet-all6.jpg" alt="Marissa, Peter, Trevor, Nicholas, McKynlee, and Bryan in Slytherin Christmas sweaters at Hogwarts" class="portrait-slide" />
+          <figure class="portrait-frame" aria-label="Hogwarts Family Portrait Slideshow" aria-roledescription="carousel">
+            <div class="portrait-stage" id="portraitStage" tabindex="0" aria-label="Swipe left or right to browse family portraits">
+              <img src="assets/daily-prophet-family.jpg" alt="Marissa, Peter, McKynlee, Bryan, and Nicholas in Slytherin sweaters at Hogwarts" class="portrait-slide active" draggable="false" />
+              <img src="assets/daily-prophet-trevor.jpg" alt="Marissa, Trevor, McKynlee, and Bryan in Slytherin sweaters in the Great Hall" class="portrait-slide" draggable="false" />
+              <img src="assets/daily-prophet-all6.jpg" alt="Marissa, Peter, Trevor, Nicholas, McKynlee, and Bryan in Slytherin Christmas sweaters at Hogwarts" class="portrait-slide" draggable="false" />
             </div>
-            <figcaption class="portrait-caption">THE ZAZALIARIS FAMILY • 2026</figcaption>
+            <div class="portrait-controls">
+              <figcaption class="portrait-caption">THE ZAZALIARIS FAMILY • 2026</figcaption>
+              <div class="portrait-dots" id="portraitDots" role="tablist" aria-label="Select family portrait">
+                <button class="portrait-dot active" type="button" role="tab" aria-selected="true" aria-label="Portrait 1 of 3"></button>
+                <button class="portrait-dot" type="button" role="tab" aria-selected="false" aria-label="Portrait 2 of 3"></button>
+                <button class="portrait-dot" type="button" role="tab" aria-selected="false" aria-label="Portrait 3 of 3"></button>
+              </div>
+            </div>
           </figure>
 
           <p class="big-letter-body">
@@ -329,7 +337,6 @@
               </svg>
             </button>
           </div>
-          <div id="snitchToast" class="snitch-toast" aria-live="polite"></div>
           <div class="ticket-card" id="ticketCard" role="button" tabindex="0" aria-label="Wizarding World Family Admission Ticket (tap for golden sparks)">
             <div class="card-face card-front">
               <div class="foil-glare"></div>
@@ -437,6 +444,18 @@
       </div>
     </div>
 
+    <!-- BOTTOM CENTER: HOUSE OF DOAN FAMILY CREST / SEAL -->
+    <footer class="family-crest-footer" aria-label="House of Doan Family Seal">
+      <div class="crest-divider-row">
+        <span class="crest-rule" aria-hidden="true"></span>
+        <button id="familyCrestBtn" class="family-crest-medallion" type="button" aria-label="House of Doan Family Crest">
+          <img src="assets/doan-crest.jpg" alt="House of Doan embossed gold and emerald family crest" class="family-crest-img" />
+        </button>
+        <span class="crest-rule" aria-hidden="true"></span>
+      </div>
+      <p class="crest-footer-caption">RYAN &amp; LEE DOAN • CHRISTMAS 2026</p>
+    </footer>
+
     <!-- MODAL: THE SORTING HAT -->
     <div class="modal-backdrop" id="modalSorting" role="dialog" aria-modal="true" aria-label="The Sorting Hat">
       <div class="modal-sheet vault-modal">
@@ -459,6 +478,6 @@
     </div>
   </section>
 
-  <script src="app.js?v=30"></script>
+  <script src="app.js?v=31"></script>
 </body>
 </html>
