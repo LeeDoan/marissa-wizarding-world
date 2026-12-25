@@ -1,5 +1,7 @@
 const stageEnvelope = document.getElementById('stage-envelope');
 const stageKeepsake = document.getElementById('stage-keepsake');
+const deliveryOwl = document.getElementById('deliveryOwl');
+const sealHint = document.getElementById('sealHint');
 const envelopeTrigger = document.getElementById('envelopeTrigger');
 const envelope = document.getElementById('envelope');
 const envLetterSheet = document.getElementById('envLetterSheet');
@@ -66,25 +68,81 @@ window.addEventListener('resize', resizeCanvas);
 resizeCanvas();
 
 const GOLD_PALETTE = ['#fcf6ba', '#bf953f', '#ffffff'];
+const FIREWORK_PALETTES = [
+  ['#fcf6ba', '#ffd166', '#ffffff', '#f59e0b'],
+  ['#34d399', '#a7f3d0', '#fcf6ba', '#ffffff'],
+  ['#f87171', '#fca5a5', '#fde68a', '#ffffff'],
+  ['#60a5fa', '#bfdbfe', '#fcf6ba', '#ffffff'],
+  ['#fbbf24', '#fef08a', '#f472b6', '#ffffff']
+];
 
-function spawnSparks(x, y, count = 34) {
+function spawnSparks(x, y, count = 34, palette = GOLD_PALETTE, speedScale = 1) {
   if (prefersReducedMotion) return;
   for (let i = 0; i < count; i++) {
     const angle = Math.random() * Math.PI * 2;
-    const speed = 1.5 + Math.random() * 4.5;
+    const speed = (1.5 + Math.random() * 4.5) * speedScale;
     particles.push({
       x,
       y,
       vx: Math.cos(angle) * speed,
-      vy: Math.sin(angle) * speed - 0.8,
+      vy: Math.sin(angle) * speed - 0.8 * speedScale,
       life: 1,
-      size: 2 + Math.random() * 3.5,
-      color: GOLD_PALETTE[i % GOLD_PALETTE.length]
+      decay: speedScale > 1.1 ? 0.972 : 0.95,
+      gravity: speedScale > 1.1 ? 0.065 : 0.04,
+      size: (2 + Math.random() * 3.5) * (speedScale > 1.1 ? 1.1 : 1),
+      color: palette[i % palette.length]
     });
   }
   if (!animFrameId) {
     animFrameId = requestAnimationFrame(animateParticles);
   }
+}
+
+function launchSnitchFireworks(originX, originY) {
+  if (prefersReducedMotion) return;
+  // Immediate starburst where the Snitch explodes
+  spawnSparks(originX, originY, 85, FIREWORK_PALETTES[0], 1.55);
+
+  const w = window.innerWidth;
+  const h = window.innerHeight;
+  const bursts = [
+    { delay: 200, x: w * 0.24, y: h * 0.28, pal: FIREWORK_PALETTES[1], n: 64 },
+    { delay: 420, x: w * 0.76, y: h * 0.24, pal: FIREWORK_PALETTES[2], n: 64 },
+    { delay: 680, x: w * 0.5, y: h * 0.2, pal: FIREWORK_PALETTES[4], n: 78 },
+    { delay: 960, x: w * 0.3, y: h * 0.42, pal: FIREWORK_PALETTES[3], n: 60 },
+    { delay: 1220, x: w * 0.72, y: h * 0.38, pal: FIREWORK_PALETTES[0], n: 68 },
+    { delay: 1520, x: w * 0.5, y: h * 0.3, pal: FIREWORK_PALETTES[1], n: 90 }
+  ];
+  bursts.forEach((b) => {
+    setTimeout(() => {
+      spawnSparks(b.x, b.y, b.n, b.pal, 1.45);
+      playLumosChime(880 + Math.random() * 440, 1318.5 + Math.random() * 520);
+    }, b.delay);
+  });
+}
+
+function playFireworksFanfare() {
+  try {
+    const Ctx = window.AudioContext || window.webkitAudioContext;
+    if (!Ctx) return;
+    if (!audioCtx) audioCtx = new Ctx();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    const notes = [523.25, 659.25, 783.99, 1046.5, 1318.51, 1567.98];
+    notes.forEach((freq, idx) => {
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      const start = audioCtx.currentTime + idx * 0.08;
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(freq, start);
+      gain.gain.setValueAtTime(0.001, start);
+      gain.gain.exponentialRampToValueAtTime(0.09, start + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.72);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(start);
+      osc.stop(start + 0.75);
+    });
+  } catch (_) {}
 }
 
 function animateParticles() {
@@ -93,8 +151,8 @@ function animateParticles() {
   for (const p of particles) {
     p.x += p.vx;
     p.y += p.vy;
-    p.vy += 0.04;
-    p.life *= 0.95;
+    p.vy += p.gravity ?? 0.04;
+    p.life *= p.decay ?? 0.95;
     ctx.globalAlpha = p.life;
     ctx.fillStyle = p.color;
     ctx.beginPath();
@@ -118,6 +176,49 @@ if (slides.length > 1) {
     slideIdx = (slideIdx + 1) % slides.length;
     slides[slideIdx].classList.add('active');
   }, 5500);
+}
+
+// --- OWL DELIVERY ENTRANCE SEQUENCE ---
+let deliveryTimers = [];
+
+function clearDeliveryTimers() {
+  deliveryTimers.forEach((id) => clearTimeout(id));
+  deliveryTimers = [];
+}
+
+function runOwlDelivery() {
+  clearDeliveryTimers();
+  deliveryOwl.classList.remove('flying', 'dropped');
+  envelopeTrigger.classList.remove('awaiting-drop', 'dropping');
+  sealHint.classList.remove('visible');
+
+  if (prefersReducedMotion) {
+    sealHint.classList.add('visible');
+    return;
+  }
+
+  // Beat 0: Show scenic Hogwarts sky alone briefly before owl arrives
+  envelopeTrigger.classList.add('awaiting-drop');
+
+  // Beat 1: Delivery owl flies across from upper-left carrying the letter
+  deliveryTimers.push(setTimeout(() => {
+    void deliveryOwl.offsetWidth;
+    deliveryOwl.classList.add('flying');
+  }, 420));
+
+  // Beat 2: At center sky, owl releases the letter & golden dust sparkles
+  deliveryTimers.push(setTimeout(() => {
+    deliveryOwl.classList.add('dropped');
+    envelopeTrigger.classList.remove('awaiting-drop');
+    envelopeTrigger.classList.add('dropping');
+    spawnSparks(window.innerWidth / 2, window.innerHeight * 0.34, 26);
+  }, 1500));
+
+  // Beat 3: Soft words fade in after the letter settles
+  deliveryTimers.push(setTimeout(() => {
+    envelopeTrigger.classList.remove('dropping');
+    sealHint.classList.add('visible');
+  }, 2480));
 }
 
 // --- STAGE TRANSITIONS ---
@@ -232,7 +333,7 @@ replayBtn.addEventListener('click', () => {
   stageKeepsake.classList.remove('active', 'keepsake-entering', 'keepsake-settled');
   stageEnvelope.classList.add('active');
   window.scrollTo(0, 0);
-  envelopeTrigger.focus({ preventScroll: true });
+  runOwlDelivery();
 });
 
 // --- 3D TILT & TAP SPARKS ---
@@ -288,15 +389,42 @@ owlSmsBtn.href = `sms:${LEE_PHONE}${isIOS ? '&body=' : '?body='}${encodeURICompo
 
 // --- FLYING GOLDEN SNITCH ---
 let snitchCatches = 0;
+let snitchRetired = false;
 let snitchTimer = null;
 let snitchPauseTimer = null;
 
 goldenSnitch.addEventListener('click', (e) => {
   e.stopPropagation();
+  if (snitchRetired) return;
   snitchCatches += 1;
-  playLumosChime(1046.5, 1567.98);
   const r = goldenSnitch.getBoundingClientRect();
-  spawnSparks(r.left + r.width / 2, r.top + r.height / 2, 48);
+  const cx = r.left + r.width / 2;
+  const cy = r.top + r.height / 2;
+
+  if (snitchCatches >= 10) {
+    snitchRetired = true;
+    clearTimeout(snitchPauseTimer);
+    snitchOrbit.classList.add('paused');
+    goldenSnitch.classList.add('exploding');
+    goldenSnitch.disabled = true;
+    goldenSnitch.setAttribute('aria-hidden', 'true');
+    playFireworksFanfare();
+    if (navigator.vibrate) navigator.vibrate([30, 30, 45, 30, 90]);
+    launchSnitchFireworks(cx, cy);
+
+    setTimeout(() => {
+      snitchOrbit.classList.add('retired');
+    }, 380);
+
+    snitchToast.textContent = 'CHAMPION SEEKER! 10/10 • +1,500 POINTS!';
+    snitchToast.classList.add('show');
+    clearTimeout(snitchTimer);
+    snitchTimer = setTimeout(() => snitchToast.classList.remove('show'), 4800);
+    return;
+  }
+
+  playLumosChime(1046.5, 1567.98);
+  spawnSparks(cx, cy, 48);
   if (navigator.vibrate) navigator.vibrate([20, 20, 35]);
 
   snitchOrbit.classList.add('paused');
@@ -651,6 +779,8 @@ openTriviaBtn.addEventListener('click', () => {
 });
 
 // --- INIT & SERVICE WORKER ---
+runOwlDelivery();
+
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
     navigator.serviceWorker.register('./sw.js').catch(() => {});
