@@ -1,5 +1,3 @@
-const STORAGE_UNLOCKED = 'hogwarts_pass_unlocked_v1';
-
 const stageEnvelope = document.getElementById('stage-envelope');
 const stageKeepsake = document.getElementById('stage-keepsake');
 const envelopeTrigger = document.getElementById('envelopeTrigger');
@@ -158,8 +156,6 @@ async function openEnvelope() {
     enableGyro();
   }
 
-  localStorage.setItem(STORAGE_UNLOCKED, '1');
-
   if (prefersReducedMotion) {
     openTimers.push(setTimeout(() => {
       stageEnvelope.classList.remove('active', 'opening');
@@ -197,7 +193,7 @@ async function openEnvelope() {
     bigParchment.style.transformOrigin = 'top center';
     bigParchment.style.transition = 'none';
     bigParchment.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0) scale(${scale.toFixed(4)})`;
-    bigParchment.style.clipPath = `inset(0 0 ${clipBottomPct.toFixed(1)}% 0 round 12px)`;
+    bigParchment.style.clipPath = `inset(0 0 ${clipBottomPct.toFixed(1)}% 0 round 10px)`;
     bigParchment.style.opacity = '0.96';
 
     // Force layout flush before starting the smooth unfold
@@ -208,7 +204,7 @@ async function openEnvelope() {
     bigParchment.style.transition =
       'transform 0.76s cubic-bezier(0.22, 1, 0.36, 1), clip-path 0.76s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease';
     bigParchment.style.transform = 'translate3d(0, 0, 0) scale(1)';
-    bigParchment.style.clipPath = 'inset(0 0 0% 0 round 16px)';
+    bigParchment.style.clipPath = 'inset(0 0 0% 0 round 0px)';
     bigParchment.style.opacity = '1';
 
     openTimers.push(setTimeout(() => {
@@ -655,12 +651,6 @@ openTriviaBtn.addEventListener('click', () => {
 });
 
 // --- INIT & SERVICE WORKER ---
-if (localStorage.getItem(STORAGE_UNLOCKED) === '1') {
-  stageEnvelope.classList.remove('active');
-  stageKeepsake.classList.add('active');
-  enableGyro();
-}
-
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
     navigator.serviceWorker.register('./sw.js').catch(() => {});
